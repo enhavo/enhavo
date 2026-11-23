@@ -12,7 +12,8 @@
   },
   "workspaces": [
     "packages/*",
-    "playground/app"
+    "playground/app",
+    "playground/ui"
   ],
   "dependencies": {
     "jquery": "^3.4.0"
