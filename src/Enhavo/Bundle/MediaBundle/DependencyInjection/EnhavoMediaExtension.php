@@ -22,7 +22,7 @@ class EnhavoMediaExtension extends Extension implements PrependExtensionInterfac
 {
     use PrependExtensionTrait;
 
-    public function load(array $configs, ContainerBuilder $container)
+    public function load(array $configs, ContainerBuilder $container): void
     {
         $config = $this->processConfiguration(new Configuration(), $configs);
         $loader = new YamlFileLoader($container, new FileLocator(__DIR__.'/../Resources/config'));

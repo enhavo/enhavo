@@ -16,7 +16,7 @@ use Symfony\Component\Validator\ConstraintValidator;
 
 class VideoUrlValidator extends ConstraintValidator
 {
-    public function validate($value, Constraint $constraint)
+    public function validate($value, Constraint $constraint): void
     {
         $parsedUrl = parse_url($value);
         if (array_key_exists('host', $parsedUrl)) {

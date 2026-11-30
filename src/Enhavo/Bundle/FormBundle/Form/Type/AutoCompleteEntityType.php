@@ -38,7 +38,7 @@ class AutoCompleteEntityType extends AbstractType implements FormTypeDescribeAwa
     ) {
     }
 
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $repository = $this->entityManager->getRepository($options['class']);
         $propertyAccessor = $this->propertyAccessor;
@@ -125,7 +125,7 @@ class AutoCompleteEntityType extends AbstractType implements FormTypeDescribeAwa
         }
     }
 
-    public function finishView(FormView $view, FormInterface $form, array $options)
+    public function finishView(FormView $view, FormInterface $form, array $options): void
     {
         $view->vars['auto_complete_data'] = [
             'url' => $this->router->generate($options['route'], $options['route_parameters']),
@@ -208,7 +208,7 @@ class AutoCompleteEntityType extends AbstractType implements FormTypeDescribeAwa
         ]);
     }
 
-    public function getBlockPrefix()
+    public function getBlockPrefix(): string
     {
         return 'enhavo_auto_complete_entity';
     }

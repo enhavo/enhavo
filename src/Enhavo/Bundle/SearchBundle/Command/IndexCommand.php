@@ -36,7 +36,7 @@ class IndexCommand extends Command
         parent::__construct();
     }
 
-    protected function configure()
+    protected function configure(): void
     {
         $this
             ->addArgument('class', InputArgument::OPTIONAL, 'Class to index')

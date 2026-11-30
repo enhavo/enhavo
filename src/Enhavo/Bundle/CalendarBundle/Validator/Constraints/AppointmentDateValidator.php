@@ -31,7 +31,7 @@ class AppointmentDateValidator extends ConstraintValidator
         $this->container = $container;
     }
 
-    public function validate($appointment, Constraint $constraint)
+    public function validate($appointment, Constraint $constraint): void
     {
         $translator = $this->container->get('translator');
         $this->validateDate($appointment->getDateFrom(), $appointment->getDateTo(), $translator, $constraint);

@@ -53,7 +53,7 @@ class TranslationValidatorTest extends TestCase
         $validator = $this->createInstance($dependencies);
         $validator->initialize($dependencies->context);
         $this->expectException(RuntimeException::class);
-        $validator->validate(null, new Translation([]));
+        $validator->validate(null, new Translation());
     }
 
     public function testValidate()
@@ -79,12 +79,12 @@ class TranslationValidatorTest extends TestCase
 
         $validator->initialize($dependencies->context);
 
-        $constraint = new Translation([
-            'validateDefaultValue' => false,
-            'constraints' => [
+        $constraint = new Translation(
+            validateDefaultValue: false,
+            constraints: [
                 $constraint,
             ],
-        ]);
+        );
 
         $validator->validate(null, $constraint);
     }

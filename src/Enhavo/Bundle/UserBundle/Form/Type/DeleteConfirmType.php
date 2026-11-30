@@ -24,7 +24,7 @@ use Symfony\Component\Validator\Constraints\IsTrue;
 
 class DeleteConfirmType extends AbstractType
 {
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('email', TextType::class, [
             'translation_domain' => 'EnhavoUserBundle',
@@ -51,7 +51,7 @@ class DeleteConfirmType extends AbstractType
         ]);
     }
 
-    public function configureOptions(OptionsResolver $resolver)
+    public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
             'csrf_token_id' => 'delete_confirm',

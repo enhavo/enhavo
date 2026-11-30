@@ -18,7 +18,7 @@ use Symfony\Component\Form\Test\TypeTestCase;
 
 class VueTypeExtensionTest extends TypeTestCase
 {
-    protected function getTypeExtensions()
+    protected function getTypeExtensions(): array
     {
         return [
             new VueTypeExtension(),

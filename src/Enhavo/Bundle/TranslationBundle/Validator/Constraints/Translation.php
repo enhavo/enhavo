@@ -15,8 +15,20 @@ use Symfony\Component\Validator\Constraint;
 
 class Translation extends Constraint
 {
-    public $constraints;
+    public $constraints = [];
     public $validateDefaultValue = false;
+
+    public function __construct(
+        array $constraints = [],
+        bool $validateDefaultValue = false,
+        ?array $groups = null,
+        mixed $payload = null,
+    ) {
+        parent::__construct(null, $groups, $payload);
+
+        $this->constraints = $constraints;
+        $this->validateDefaultValue = $validateDefaultValue;
+    }
 
     public function validatedBy(): string
     {

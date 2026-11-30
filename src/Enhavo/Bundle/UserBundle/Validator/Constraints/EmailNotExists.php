@@ -16,4 +16,14 @@ use Symfony\Component\Validator\Constraint;
 class EmailNotExists extends Constraint
 {
     public $message = 'enhavo_user.email.exists';
+
+    public function __construct(
+        mixed $message = null,
+        ?array $groups = null,
+        mixed $payload = null,
+    ) {
+        parent::__construct(null, $groups, $payload);
+
+        $this->message = $message ?? $this->message;
+    }
 }

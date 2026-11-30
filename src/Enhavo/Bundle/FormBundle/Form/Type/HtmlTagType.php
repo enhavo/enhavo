@@ -20,7 +20,7 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class HtmlTagType extends AbstractType
 {
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('text', TextType::class);
 
@@ -105,7 +105,7 @@ class HtmlTagType extends AbstractType
         $resolver->setAllowedTypes('class_fallback_tag', 'string');
     }
 
-    public function getBlockPrefix()
+    public function getBlockPrefix(): string
     {
         return 'html_tag';
     }

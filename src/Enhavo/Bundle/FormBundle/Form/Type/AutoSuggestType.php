@@ -25,12 +25,12 @@ class AutoSuggestType extends AbstractType
         $view->vars['suggestions'] = array_values(array_unique($options['suggestions']));
     }
 
-    public function getParent()
+    public function getParent(): ?string
     {
         return TextType::class;
     }
 
-    public function getBlockPrefix()
+    public function getBlockPrefix(): string
     {
         return 'auto_suggest';
     }

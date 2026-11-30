@@ -31,7 +31,7 @@ use Symfony\Component\DependencyInjection\Reference;
 
 class EnhavoFrameworkBundle extends Bundle
 {
-    public function build(ContainerBuilder $container)
+    public function build(ContainerBuilder $container): void
     {
         $container->addCompilerPass(new TemplateResolverPass());
 

@@ -18,7 +18,7 @@ use Symfony\Component\DependencyInjection\Reference;
 
 class RolesProviderCompilerPass implements CompilerPassInterface
 {
-    public function process(ContainerBuilder $container)
+    public function process(ContainerBuilder $container): void
     {
         $definition = $container->getDefinition('security.roles.provider');
         $definition->addMethodCall('addProvider', [

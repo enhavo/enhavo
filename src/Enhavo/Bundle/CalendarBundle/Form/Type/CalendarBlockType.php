@@ -17,12 +17,12 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class CalendarBlockType extends AbstractType
 {
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         // TODO: Insert form fields
     }
 
-    public function configureOptions(OptionsResolver $resolver)
+    public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
             'data_class' => 'Enhavo\Bundle\CalendarBundle\Entity\CalendarBlock',

@@ -26,7 +26,7 @@ use Symfony\Component\Yaml\Yaml;
 )]
 class MetadataCommand extends Command
 {
-    protected function configure()
+    protected function configure(): void
     {
         $this
             ->addArgument('yamlPath', InputArgument::REQUIRED, 'Path to the search.yaml file');

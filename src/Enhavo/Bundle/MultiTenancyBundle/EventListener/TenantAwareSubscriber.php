@@ -27,7 +27,7 @@ class TenantAwareSubscriber implements EventSubscriberInterface
         $this->manager = $manager;
     }
 
-    public static function getSubscribedEvents()
+    public static function getSubscribedEvents(): array
     {
         return [
             ResourceEvents::PRE_CREATE => ['preCreate', 10],    // Needs to run before RoutingBundle AutoGenerators

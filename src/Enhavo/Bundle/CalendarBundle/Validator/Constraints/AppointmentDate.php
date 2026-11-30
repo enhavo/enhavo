@@ -23,6 +23,16 @@ class AppointmentDate extends Constraint
 {
     public $datesDoNotMatch = 'appointment.validator.error.dates';
 
+    public function __construct(
+        mixed $datesDoNotMatch = null,
+        ?array $groups = null,
+        mixed $payload = null,
+    ) {
+        parent::__construct(null, $groups, $payload);
+
+        $this->datesDoNotMatch = $datesDoNotMatch ?? $this->datesDoNotMatch;
+    }
+
     public function validatedBy(): string
     {
         return 'valid_appointment_date';

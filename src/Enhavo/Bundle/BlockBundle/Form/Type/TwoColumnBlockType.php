@@ -18,7 +18,7 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class TwoColumnBlockType extends AbstractType
 {
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('columnOne', BlockNodeType::class, [
             'label' => 'column.label.column_one',
@@ -35,19 +35,19 @@ class TwoColumnBlockType extends AbstractType
         ]);
     }
 
-    public function configureOptions(OptionsResolver $resolver)
+    public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
             'data_class' => TwoColumnBlock::class,
         ]);
     }
 
-    public function getParent()
+    public function getParent(): ?string
     {
         return ColumnType::class;
     }
 
-    public function getBlockPrefix()
+    public function getBlockPrefix(): string
     {
         return 'enhavo_block_block_two_column';
     }

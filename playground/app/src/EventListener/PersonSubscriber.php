@@ -25,7 +25,7 @@ class PersonSubscriber implements EventSubscriberInterface
     ) {
     }
 
-    public static function getSubscribedEvents()
+    public static function getSubscribedEvents(): array
     {
         return [
             'enhavo_resource.post_update' => 'saveRevision',

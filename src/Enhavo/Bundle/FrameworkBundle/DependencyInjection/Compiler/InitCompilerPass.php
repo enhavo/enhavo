@@ -22,7 +22,7 @@ use Symfony\Component\DependencyInjection\Reference;
  */
 class InitCompilerPass implements CompilerPassInterface
 {
-    public function process(ContainerBuilder $container)
+    public function process(ContainerBuilder $container): void
     {
         $initManager = $container->findDefinition(InitManager::class);
 

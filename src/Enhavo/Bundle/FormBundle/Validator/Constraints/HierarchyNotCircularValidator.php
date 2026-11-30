@@ -17,7 +17,7 @@ use Symfony\Component\Validator\ConstraintValidator;
 
 class HierarchyNotCircularValidator extends ConstraintValidator
 {
-    public function validate($value, Constraint $constraint)
+    public function validate($value, Constraint $constraint): void
     {
         $propertyAccessor = PropertyAccess::createPropertyAccessor();
 

@@ -16,7 +16,7 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 
 class UserManagerCompilerPass implements CompilerPassInterface
 {
-    public function process(ContainerBuilder $container)
+    public function process(ContainerBuilder $container): void
     {
         $userManagerService = $container->getParameter('enhavo_user.user_manager');
         $container->addAliases(['enhavo_user.user.manager' => $userManagerService]);

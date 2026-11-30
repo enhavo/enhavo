@@ -15,8 +15,8 @@
     "php": "^8.4",
     "enhavo/app-bundle": "^0.16",
     "enhavo/form-bundle": "^0.16",
-    "symfony/security-bundle": "^7.4",
-    "symfony/password-hasher": "^7.4"
+    "symfony/security-bundle": "^8.2",
+    "symfony/password-hasher": "^8.2"
   },
   "autoload": {
     "psr-4": { "Enhavo\\Bundle\\UserBundle\\": "" }

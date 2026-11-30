@@ -17,7 +17,7 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 
 class ResolverCompilerPass implements CompilerPassInterface
 {
-    public function process(ContainerBuilder $container)
+    public function process(ContainerBuilder $container): void
     {
         $container->addAliases([
             'enhavo_multi_tenancy.resolver' => $container->getParameter('enhavo_multi_tenancy.resolver'),

@@ -29,7 +29,7 @@ class PermissionType extends AbstractType
     ) {
     }
 
-    public function configureOptions(OptionsResolver $resolver)
+    public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
             'choices' => $this->rolesProvider->getRoles(),
@@ -40,7 +40,7 @@ class PermissionType extends AbstractType
         ]);
     }
 
-    public function finishView(FormView $view, FormInterface $form, array $options)
+    public function finishView(FormView $view, FormInterface $form, array $options): void
     {
         $choices = $view->vars['choices'];
         $groups = [];

@@ -27,7 +27,7 @@ class TermAutoCompleteChoiceType extends AbstractType
         $this->dataClass = $dataClass;
     }
 
-    public function configureOptions(OptionsResolver $resolver)
+    public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
             'class' => $this->dataClass,
@@ -38,7 +38,7 @@ class TermAutoCompleteChoiceType extends AbstractType
         ]);
     }
 
-    public function getParent()
+    public function getParent(): ?string
     {
         return AutoCompleteEntityType::class;
     }

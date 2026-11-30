@@ -34,7 +34,7 @@ class ConditionalType extends AbstractVueType implements DataMapperInterface
     ) {
     }
 
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $prototypes = [];
         foreach ($options['entry_types'] as $key => $type) {

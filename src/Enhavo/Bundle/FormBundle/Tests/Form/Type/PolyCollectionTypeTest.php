@@ -27,7 +27,7 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class PolyCollectionTypeTest extends TypeTestCase
 {
-    protected function getExtensions()
+    protected function getExtensions(): array
     {
         return [
             PreloadExtensionFactory::createPolyCollectionTypeExtension(),
@@ -350,7 +350,7 @@ class PolyCollectionTypeTest extends TypeTestCase
 
 class UuidType extends AbstractType
 {
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         if ($options['uuid_field']) {
             $builder->add('uuid', TextType::class);
@@ -367,12 +367,12 @@ class UuidType extends AbstractType
 
 class FirstType extends AbstractType
 {
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('name', TextType::class);
     }
 
-    public function getParent()
+    public function getParent(): ?string
     {
         return UuidType::class;
     }
@@ -380,12 +380,12 @@ class FirstType extends AbstractType
 
 class SecondType extends AbstractType
 {
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('label', TextType::class);
     }
 
-    public function getParent()
+    public function getParent(): ?string
     {
         return UuidType::class;
     }
@@ -393,7 +393,7 @@ class SecondType extends AbstractType
 
 class NestedType extends AbstractType
 {
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('children', PolyCollectionType::class, [
             'entry_types' => ['nested' => NestedType::class, 'first' => FirstType::class, 'second' => SecondType::class],
@@ -407,7 +407,7 @@ class NestedType extends AbstractType
 
 class ContainerDataType extends AbstractType
 {
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('data', $options['type']);
     }

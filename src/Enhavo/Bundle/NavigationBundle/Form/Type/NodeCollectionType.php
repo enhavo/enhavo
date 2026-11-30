@@ -38,7 +38,7 @@ class NodeCollectionType extends AbstractType
         $this->navItemManager = $navItemManager;
     }
 
-    public function configureOptions(OptionsResolver $resolver)
+    public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
             'label' => 'node.label.items',
@@ -57,7 +57,7 @@ class NodeCollectionType extends AbstractType
         ]);
     }
 
-    public function getParent()
+    public function getParent(): ?string
     {
         return PolyCollectionType::class;
     }

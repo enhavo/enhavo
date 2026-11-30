@@ -23,7 +23,7 @@ class UuidType extends AbstractVueType
         $data['uuid'] = true;
     }
 
-    public function getParent()
+    public function getParent(): ?string
     {
         return HiddenType::class;
     }

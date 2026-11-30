@@ -25,7 +25,7 @@ use Symfony\Component\Yaml\Yaml;
  */
 class EnhavoApiExtension extends Extension implements PrependExtensionInterface
 {
-    public function load(array $configs, ContainerBuilder $container)
+    public function load(array $configs, ContainerBuilder $container): void
     {
         $configuration = new Configuration();
         $config = $this->processConfiguration($configuration, $configs);
@@ -37,7 +37,7 @@ class EnhavoApiExtension extends Extension implements PrependExtensionInterface
         $loader->load('services/endpoint.yaml');
     }
 
-    public function prepend(ContainerBuilder $container)
+    public function prepend(ContainerBuilder $container): void
     {
         $configs = Yaml::parse(file_get_contents(__DIR__.'/../Resources/config/app/config.yaml'));
         foreach ($configs as $name => $config) {

@@ -24,14 +24,14 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class ConditionalTypeTest extends TypeTestCase
 {
-    protected function getTypeExtensions()
+    protected function getTypeExtensions(): array
     {
         return [
             new VueTypeExtension(),
         ];
     }
 
-    protected function getExtensions()
+    protected function getExtensions(): array
     {
         return [
             new PreloadedExtension([new ConditionalType(new VueForm())], []),
@@ -219,7 +219,7 @@ class ConditionalTypeTest extends TypeTestCase
 
 class FormAType extends AbstractType
 {
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('a', TextType::class);
     }
@@ -227,7 +227,7 @@ class FormAType extends AbstractType
 
 class FormBType extends AbstractType
 {
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('b', TextType::class);
     }
@@ -265,7 +265,7 @@ class Bike
 
 class CarType extends AbstractType
 {
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('motor', TextType::class);
     }
@@ -278,7 +278,7 @@ class CarType extends AbstractType
 
 class BikeType extends AbstractType
 {
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('pedals', TextType::class);
     }

@@ -39,7 +39,7 @@ class SendNewsletterCommand extends Command
         parent::__construct();
     }
 
-    protected function configure()
+    protected function configure(): void
     {
         $this
             ->addOption('limit', null, InputOption::VALUE_REQUIRED, 'The number of emails that should be sent at max', null);

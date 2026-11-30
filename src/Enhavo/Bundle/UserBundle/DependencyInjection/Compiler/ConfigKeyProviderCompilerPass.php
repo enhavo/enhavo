@@ -16,7 +16,7 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 
 class ConfigKeyProviderCompilerPass implements CompilerPassInterface
 {
-    public function process(ContainerBuilder $container)
+    public function process(ContainerBuilder $container): void
     {
         $userManagerService = $container->getParameter('enhavo_user.config_key_provider');
         $container->addAliases(['enhavo_user.config_key_provider' => $userManagerService]);

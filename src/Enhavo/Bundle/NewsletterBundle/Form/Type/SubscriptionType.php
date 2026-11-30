@@ -29,7 +29,7 @@ class SubscriptionType extends AbstractType
         $this->subscriptionManager = $subscriptionManager;
     }
 
-    public function configureOptions(OptionsResolver $resolver)
+    public function configureOptions(OptionsResolver $resolver): void
     {
         $subscriptions = $this->subscriptionManager->getSubscriptions();
         $choices = [];
@@ -45,12 +45,12 @@ class SubscriptionType extends AbstractType
         ]);
     }
 
-    public function getParent()
+    public function getParent(): ?string
     {
         return ChoiceType::class;
     }
 
-    public function getBlockPrefix()
+    public function getBlockPrefix(): string
     {
         return 'enhavo_newsletter_subscription';
     }

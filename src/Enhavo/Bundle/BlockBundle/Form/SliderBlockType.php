@@ -17,12 +17,12 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class SliderBlockType extends AbstractType
 {
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         // TODO: Insert form fields
     }
 
-    public function configureOptions(OptionsResolver $resolver)
+    public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
             'data_class' => 'Enhavo\Bundle\SliderBundle\Entity\SliderBlock',

@@ -26,7 +26,7 @@ class ContactFormType extends AbstractType
         $this->dataClass = $dataClass;
     }
 
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('email', TextType::class);
         $builder->add('firstName', TextType::class);
@@ -34,14 +34,14 @@ class ContactFormType extends AbstractType
         $builder->add('message', TextareaType::class);
     }
 
-    public function configureOptions(OptionsResolver $resolver)
+    public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
             'data_class' => $this->dataClass,
         ]);
     }
 
-    public function getBlockPrefix()
+    public function getBlockPrefix(): string
     {
         return 'enhavo_contact_contact';
     }

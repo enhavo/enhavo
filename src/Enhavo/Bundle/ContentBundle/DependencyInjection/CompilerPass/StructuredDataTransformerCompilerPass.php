@@ -10,7 +10,7 @@ use Symfony\Component\DependencyInjection\Reference;
 
 class StructuredDataTransformerCompilerPass implements CompilerPassInterface
 {
-    public function process(ContainerBuilder $container)
+    public function process(ContainerBuilder $container): void
     {
         $transformer = $container->findDefinition(StructuredDataTransformer::class);
 

@@ -30,7 +30,7 @@ class MediaType extends AbstractType
     ) {
     }
 
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->addEventListener(FormEvents::PRE_SET_DATA, function (FormEvent $event) use ($options): void {
             $data = $event->getData();
@@ -129,12 +129,12 @@ class MediaType extends AbstractType
         $resolver->setAllowedValues('config', array_keys($this->formConfigurations));
     }
 
-    public function getBlockPrefix()
+    public function getBlockPrefix(): string
     {
         return 'enhavo_media';
     }
 
-    public function getParent()
+    public function getParent(): ?string
     {
         return ListType::class;
     }

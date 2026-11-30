@@ -18,6 +18,18 @@ class TermUnique extends Constraint
     public $message = 'term.validation.term_unique.message';
     public $translationDomain = 'EnhavoTaxonomyBundle';
 
+    public function __construct(
+        mixed $message = null,
+        mixed $translationDomain = null,
+        ?array $groups = null,
+        mixed $payload = null,
+    ) {
+        parent::__construct(null, $groups, $payload);
+
+        $this->message = $message ?? $this->message;
+        $this->translationDomain = $translationDomain ?? $this->translationDomain;
+    }
+
     /**
      * @return string
      */

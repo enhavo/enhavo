@@ -28,7 +28,7 @@ class EmailNotExistsValidator extends ConstraintValidator
         $this->userRepository = $userRepository;
     }
 
-    public function validate($value, Constraint $constraint)
+    public function validate($value, Constraint $constraint): void
     {
         if (is_string($value)) {
             $user = $this->userRepository->findByEmail($value);

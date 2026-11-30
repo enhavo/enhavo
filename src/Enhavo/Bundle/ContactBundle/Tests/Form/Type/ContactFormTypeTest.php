@@ -18,7 +18,7 @@ use Symfony\Component\Form\Test\TypeTestCase;
 
 class ContactFormTypeTest extends TypeTestCase
 {
-    protected function getExtensions()
+    protected function getExtensions(): array
     {
         $type = new ContactFormType(Contact::class);
 

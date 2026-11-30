@@ -22,7 +22,7 @@ class TypeExtensionCompilerPass implements CompilerPassInterface
     ) {
     }
 
-    public function process(ContainerBuilder $container)
+    public function process(ContainerBuilder $container): void
     {
         $registryDefinitionId = sprintf('%s[%s]', RegistryInterface::class, $this->namespace);
         $registryDefinition = $container->getDefinition($registryDefinitionId);

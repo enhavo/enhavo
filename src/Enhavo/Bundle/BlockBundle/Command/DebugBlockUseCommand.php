@@ -53,7 +53,7 @@ class DebugBlockUseCommand extends Command
         $this->blockManager = $blockManager;
     }
 
-    protected function configure()
+    protected function configure(): void
     {
         $this
             ->addArgument('type', InputArgument::OPTIONAL, '(Optional) block type to search for')

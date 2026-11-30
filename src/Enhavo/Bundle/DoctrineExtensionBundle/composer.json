@@ -15,7 +15,7 @@
     "php": "^8.4",
     "enhavo/metadata": "^0.16",
     "doctrine/orm": "^3.6",
-    "symfony/var-exporter": "^7.4"
+    "symfony/var-exporter": "^8.2"
   },
   "autoload": {
     "psr-4": { "Enhavo\\Bundle\\DoctrineExtensionBundle\\": "" }

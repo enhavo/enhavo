@@ -34,7 +34,7 @@ class TermChoiceType extends AbstractType
         $this->repository = $repository;
     }
 
-    public function configureOptions(OptionsResolver $resolver)
+    public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
             'class' => $this->dataClass,
@@ -55,7 +55,7 @@ class TermChoiceType extends AbstractType
         });
     }
 
-    public function getParent()
+    public function getParent(): ?string
     {
         return EntityType::class;
     }

@@ -45,12 +45,12 @@ class DateTimeType extends AbstractType implements FormTypeDescribeAwareInterfac
         $view->vars['allowClear'] = $options['allow_clear'];
     }
 
-    public function getBlockPrefix()
+    public function getBlockPrefix(): string
     {
         return 'enhavo_datetime';
     }
 
-    public function getParent()
+    public function getParent(): ?string
     {
         return DateType::class;
     }

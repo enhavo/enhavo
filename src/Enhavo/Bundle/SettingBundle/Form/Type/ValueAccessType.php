@@ -18,12 +18,12 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class ValueAccessType extends AbstractType
 {
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('value', $options['form_type'], $options['form_options']);
     }
 
-    public function configureOptions(OptionsResolver $resolver)
+    public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
             'form_options' => [],
@@ -34,7 +34,7 @@ class ValueAccessType extends AbstractType
         ]);
     }
 
-    public function getBlockPrefix()
+    public function getBlockPrefix(): string
     {
         return 'enhavo_setting_value_access';
     }

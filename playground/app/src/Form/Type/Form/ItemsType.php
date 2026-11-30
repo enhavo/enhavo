@@ -18,7 +18,7 @@ use Symfony\Component\Form\FormBuilderInterface;
 
 class ItemsType extends AbstractType
 {
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('name', TextType::class, []);
         $builder->add('position', PositionType::class, []);

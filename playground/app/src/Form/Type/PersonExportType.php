@@ -17,7 +17,7 @@ use Symfony\Component\Form\FormBuilderInterface;
 
 class PersonExportType extends AbstractType
 {
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('from', DateType::class, []);
         $builder->add('to', DateType::class, []);

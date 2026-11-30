@@ -39,7 +39,7 @@ class WysiwygType extends AbstractType implements FormTypeDescribeAwareInterface
         ]);
     }
 
-    public function getParent()
+    public function getParent(): ?string
     {
         return TextareaType::class;
     }

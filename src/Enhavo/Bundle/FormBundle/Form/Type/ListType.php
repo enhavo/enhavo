@@ -24,7 +24,7 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class ListType extends AbstractType
 {
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->addEventSubscriber(new MapSubmittedUuidDataListener($options['uuid_property']));
         $builder->addEventSubscriber(new SortableArrayFormListener());
@@ -76,7 +76,7 @@ class ListType extends AbstractType
         });
     }
 
-    public function getParent()
+    public function getParent(): ?string
     {
         return CollectionType::class;
     }

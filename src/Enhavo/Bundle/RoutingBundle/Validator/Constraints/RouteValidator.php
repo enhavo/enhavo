@@ -28,7 +28,7 @@ class RouteValidator extends ConstraintValidator
         $this->router = $router;
     }
 
-    public function validate($value, Constraint $constraint)
+    public function validate($value, Constraint $constraint): void
     {
         if ($value === null) {
             return;

@@ -32,7 +32,7 @@ class HeadLineType extends AbstractType
         ]);
     }
 
-    public function getParent()
+    public function getParent(): ?string
     {
         return HtmlTagType::class;
     }

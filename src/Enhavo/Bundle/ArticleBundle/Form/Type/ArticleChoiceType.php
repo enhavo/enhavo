@@ -18,12 +18,12 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class ArticleChoiceType extends AbstractType
 {
-    public function getParent()
+    public function getParent(): ?string
     {
         return AutoCompleteEntityType::class;
     }
 
-    public function configureOptions(OptionsResolver $resolver)
+    public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
             'class' => Article::class,

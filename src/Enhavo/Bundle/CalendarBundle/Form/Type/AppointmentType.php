@@ -28,7 +28,7 @@ class AppointmentType extends AbstractType
     ) {
     }
 
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('teaser', TextareaType::class, [
             'label' => 'form.label.teaser',
@@ -118,12 +118,12 @@ class AppointmentType extends AbstractType
         ]);
     }
 
-    public function getParent()
+    public function getParent(): ?string
     {
         return ContentType::class;
     }
 
-    public function getBlockPrefix()
+    public function getBlockPrefix(): string
     {
         return 'enhavo_calendar_appointment';
     }

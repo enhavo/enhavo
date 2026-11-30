@@ -83,7 +83,7 @@ class BlockCollectionTypeTest extends TypeTestCase
         $this->assertEquals(['text'], $view->vars['poly_collection_config']['entryKeys']);
     }
 
-    protected function getExtensions()
+    protected function getExtensions(): array
     {
         $columnBlock = $this->getMockBuilder(Block::class)->disableOriginalConstructor()->getMock();
         $columnBlock->method('getForm')->willReturn(ColumnBlockMockType::class);

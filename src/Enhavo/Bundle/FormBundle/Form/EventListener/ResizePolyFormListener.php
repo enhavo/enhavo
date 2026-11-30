@@ -16,8 +16,9 @@ use Enhavo\Bundle\FormBundle\Prototype\PrototypeManager;
 use Symfony\Component\Form\Exception\InvalidArgumentException;
 use Symfony\Component\Form\Exception\InvalidConfigurationException;
 use Symfony\Component\Form\Exception\UnexpectedTypeException;
-use Symfony\Component\Form\Extension\Core\EventListener\ResizeFormListener;
+use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\Form\FormEvent;
+use Symfony\Component\Form\FormEvents;
 use Symfony\Component\Form\FormTypeInterface;
 use Symfony\Component\PropertyAccess\PropertyAccess;
 use Symfony\Component\PropertyAccess\PropertyAccessor;
@@ -29,7 +30,7 @@ use Symfony\Component\PropertyAccess\PropertyAccessor;
  *
  * @author gseidel
  */
-class ResizePolyFormListener extends ResizeFormListener
+class ResizePolyFormListener implements EventSubscriberInterface
 {
     /** @var array Stores an array of Types with the Type name as the key. */
     private $typeMap = [];
@@ -82,8 +83,15 @@ class ResizePolyFormListener extends ResizeFormListener
         $this->typeFieldName = $typeFieldName;
         $this->entryTypeResolver = $entryTypeResolver;
         $this->propertyAccessor = PropertyAccess::createPropertyAccessor();
+    }
 
-        parent::__construct('', $options, $allowAdd, $allowDelete);
+    public static function getSubscribedEvents(): array
+    {
+        return [
+            FormEvents::PRE_SET_DATA => 'preSetData',
+            FormEvents::PRE_SUBMIT => 'preSubmit',
+            FormEvents::SUBMIT => ['onSubmit', 50],
+        ];
     }
 
     private function loadMap()
@@ -210,5 +218,44 @@ class ResizePolyFormListener extends ResizeFormListener
                 }
             }
         }
+    }
+
+    public function onSubmit(FormEvent $event): void
+    {
+        $form = $event->getForm();
+        $data = $event->getData();
+
+        // the entry forms are named after the keys of the view data, so entries are removed from the view data
+        $viewTransformers = $form->getConfig()->getViewTransformers();
+        foreach ($viewTransformers as $transformer) {
+            $data = $transformer->transform($data);
+        }
+
+        $data ??= [];
+
+        if (!is_array($data) && !($data instanceof \Traversable && $data instanceof \ArrayAccess)) {
+            throw new UnexpectedTypeException($data, 'array or (\Traversable and \ArrayAccess)');
+        }
+
+        // The data mapper only adds, but does not remove items, so do this here
+        if ($this->allowDelete) {
+            $toDelete = [];
+
+            foreach ($data as $name => $child) {
+                if (!$form->has($name)) {
+                    $toDelete[] = $name;
+                }
+            }
+
+            foreach ($toDelete as $name) {
+                unset($data[$name]);
+            }
+        }
+
+        for ($i = count($viewTransformers) - 1; $i >= 0; --$i) {
+            $data = $viewTransformers[$i]->reverseTransform($data);
+        }
+
+        $event->setData($data);
     }
 }

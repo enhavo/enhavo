@@ -25,7 +25,7 @@ use Symfony\Component\Console\Question\Question;
 )]
 class RoleCommand extends AbstractUserCommand
 {
-    protected function configure()
+    protected function configure(): void
     {
         $definitions = $this->getPropertyDefinitions();
         $definitions[] = new InputArgument('role', InputArgument::REQUIRED, 'The role');
@@ -72,7 +72,7 @@ EOT
         return Command::SUCCESS;
     }
 
-    protected function interact(InputInterface $input, OutputInterface $output)
+    protected function interact(InputInterface $input, OutputInterface $output): void
     {
         parent::interact($input, $output);
 

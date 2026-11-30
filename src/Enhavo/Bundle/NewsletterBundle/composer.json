@@ -16,8 +16,8 @@
     "enhavo/app-bundle": "^0.16",
     "enhavo/form-bundle": "^0.16",
     "enhavo/block-bundle": "^0.16",
-    "symfony/lock": "^7.4",
-    "symfony/http-client": "^7.4",
+    "symfony/lock": "^8.2",
+    "symfony/http-client": "^8.2",
     "enhavo/cleverreach": "^0.16",
     "mailjet/mailjet-apiv3-php": "^1.5",
     "mailchimp/marketing": "^3.0"

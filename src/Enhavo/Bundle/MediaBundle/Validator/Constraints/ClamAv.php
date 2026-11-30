@@ -18,6 +18,18 @@ class ClamAv extends Constraint
     public string $message = 'The file did not pass the virus scanner: {{reason}}';
     public ?string $clamscanPath = null;
 
+    public function __construct(
+        ?string $message = null,
+        ?string $clamscanPath = null,
+        ?array $groups = null,
+        mixed $payload = null,
+    ) {
+        parent::__construct(null, $groups, $payload);
+
+        $this->message = $message ?? $this->message;
+        $this->clamscanPath = $clamscanPath ?? $this->clamscanPath;
+    }
+
     public function getTargets(): array|string
     {
         return self::CLASS_CONSTRAINT;

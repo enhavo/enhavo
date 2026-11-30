@@ -31,7 +31,7 @@ class SubscriberExistsValidator extends ConstraintValidator
         $this->manager = $manager;
     }
 
-    public function validate($value, Constraint $constraint)
+    public function validate($value, Constraint $constraint): void
     {
         if ($value instanceof SubscriberInterface) {
             $subscription = $this->manager->getSubscription($value->getSubscription());

@@ -13,7 +13,7 @@
   ],
   "require": {
     "php": "^8.4",
-    "symfony/form": "^7.4"
+    "symfony/form": "^8.2"
   },
   "autoload": {
     "psr-4": { "Enhavo\\Bundle\\VueFormBundle\\": "" }

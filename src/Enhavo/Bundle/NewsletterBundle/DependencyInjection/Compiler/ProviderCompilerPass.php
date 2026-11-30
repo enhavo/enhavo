@@ -16,7 +16,7 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 
 class ProviderCompilerPass implements CompilerPassInterface
 {
-    public function process(ContainerBuilder $container)
+    public function process(ContainerBuilder $container): void
     {
         $container->addAliases([
             'enhavo_newsletter.newsletter.provider' => $container->getParameter('enhavo_newsletter.newsletter.provider'),

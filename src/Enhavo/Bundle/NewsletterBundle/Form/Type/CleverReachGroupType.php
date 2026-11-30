@@ -31,7 +31,7 @@ class CleverReachGroupType extends AbstractType
         $this->subscriptionManager = $subscriptionManager;
     }
 
-    public function configureOptions(OptionsResolver $resolver)
+    public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
             'label' => 'subscriber.form.label.groups',
@@ -64,12 +64,12 @@ class CleverReachGroupType extends AbstractType
         });
     }
 
-    public function getParent()
+    public function getParent(): ?string
     {
         return ChoiceType::class;
     }
 
-    public function getBlockPrefix()
+    public function getBlockPrefix(): string
     {
         return 'enhavo_newsletter_clever_reach_group';
     }

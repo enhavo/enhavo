@@ -20,7 +20,7 @@
     "enhavo/metadata": "^0.16",
     "enhavo/routing-bundle": "^0.16",
     "league/uri-components": "^2.4",
-    "symfony/options-resolver": "^7.4"
+    "symfony/options-resolver": "^8.2"
   },
   "autoload": {
     "psr-4": { "Enhavo\\Bundle\\TranslationBundle\\": "" }

@@ -17,7 +17,7 @@ use Symfony\Component\Form\Test\TypeTestCase;
 
 class WysiwygTypeTest extends TypeTestCase
 {
-    protected function getExtensions()
+    protected function getExtensions(): array
     {
         $type = new WysiwygType('entrypoint', 'build');
 

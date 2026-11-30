@@ -38,7 +38,7 @@ class TermTypeTest extends TypeTestCase
         $this->assertEquals('food', $term->getSlug());
     }
 
-    public function getExtensions()
+    public function getExtensions(): array
     {
         $type = new TermType(Term::class);
 

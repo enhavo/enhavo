@@ -18,13 +18,13 @@ use Symfony\Component\Form\FormBuilderInterface;
 
 class NavigationPageConfigurationType extends AbstractType
 {
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('anker', TextType::class, []);
         $builder->add('target', TargetType::class, []);
     }
 
-    public function getBlockPrefix()
+    public function getBlockPrefix(): string
     {
         return 'enhavo_page_navigation_page_configuration';
     }

@@ -19,7 +19,7 @@ use Symfony\Component\DependencyInjection\Reference;
 
 class ChainFileNotFoundHandlerServicePass implements CompilerPassInterface
 {
-    public function process(ContainerBuilder $container)
+    public function process(ContainerBuilder $container): void
     {
         $chainHandler = $container->findDefinition(ChainFileNotFoundHandler::class);
 

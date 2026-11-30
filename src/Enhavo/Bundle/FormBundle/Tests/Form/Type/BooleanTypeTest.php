@@ -29,7 +29,7 @@ class BooleanTypeTest extends TypeTestCase
         parent::setUp();
     }
 
-    protected function getExtensions()
+    protected function getExtensions(): array
     {
         $type = new BooleanType($this->translator);
 

@@ -18,7 +18,7 @@ use Symfony\Component\DependencyInjection\Reference;
 
 class TenantResolverAwareCompilerPass implements CompilerPassInterface
 {
-    public function process(ContainerBuilder $container)
+    public function process(ContainerBuilder $container): void
     {
         $resources = $container->getParameter('enhavo_resource.resources');
         foreach ($resources as $resourceName => $resourceConfig) {

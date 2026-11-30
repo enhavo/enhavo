@@ -40,10 +40,10 @@ class TypeCompilerPass implements CompilerPassInterface
         $this->tagName = $tagName;
     }
 
-    public function process(ContainerBuilder $container)
+    public function process(ContainerBuilder $container): void
     {
         if (!$container->hasDefinition($this->collectorServiceId)) {
-            return null;
+            return;
         }
 
         $definition = $container->getDefinition(

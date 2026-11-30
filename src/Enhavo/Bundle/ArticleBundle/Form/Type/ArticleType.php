@@ -29,7 +29,7 @@ class ArticleType extends AbstractType
     ) {
     }
 
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('teaser', WysiwygType::class, [
             'label' => 'form.label.teaser',
@@ -81,7 +81,7 @@ class ArticleType extends AbstractType
         ]);
     }
 
-    public function getParent()
+    public function getParent(): ?string
     {
         return ContentType::class;
     }

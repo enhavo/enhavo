@@ -16,7 +16,7 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 
 class StrategyCompilerPass implements CompilerPassInterface
 {
-    public function process(ContainerBuilder $container)
+    public function process(ContainerBuilder $container): void
     {
         $container->addAliases([
             'enhavo_comment.publish_strategy' => $container->getParameter('enhavo_comment.publish_strategy.strategy'),

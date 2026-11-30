@@ -47,7 +47,7 @@ class NewsletterType extends AbstractType
         $this->templates = $templates;
     }
 
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('slug', TextType::class, [
             'label' => 'newsletter.form.label.slug',
@@ -114,14 +114,14 @@ class NewsletterType extends AbstractType
         }
     }
 
-    public function configureOptions(OptionsResolver $resolver)
+    public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
             'data_class' => $this->dataClass,
         ]);
     }
 
-    public function getBlockPrefix()
+    public function getBlockPrefix(): string
     {
         return 'enhavo_newsletter_newsletter';
     }

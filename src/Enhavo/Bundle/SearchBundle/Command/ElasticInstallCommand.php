@@ -42,7 +42,7 @@ class ElasticInstallCommand extends Command
         $this->version = $version;
     }
 
-    protected function configure()
+    protected function configure(): void
     {
         $this
             ->addArgument('version', InputArgument::OPTIONAL, 'Elasticsearch version', $this->version)

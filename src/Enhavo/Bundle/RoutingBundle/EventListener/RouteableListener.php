@@ -30,7 +30,7 @@ class RouteableListener implements EventSubscriberInterface
         $this->routeManager = $routeManager;
     }
 
-    public static function getSubscribedEvents()
+    public static function getSubscribedEvents(): array
     {
         return [
             ResourceEvents::PRE_CREATE => 'preSave',

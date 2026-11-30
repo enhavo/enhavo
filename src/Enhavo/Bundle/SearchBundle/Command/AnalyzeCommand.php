@@ -39,7 +39,7 @@ class AnalyzeCommand extends Command
         parent::__construct();
     }
 
-    protected function configure()
+    protected function configure(): void
     {
         $this
             ->addArgument('entity', InputArgument::REQUIRED, 'FQCN or resource name')

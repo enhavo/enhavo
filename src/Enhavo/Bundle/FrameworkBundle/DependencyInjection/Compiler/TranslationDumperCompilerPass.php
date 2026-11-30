@@ -21,7 +21,7 @@ class TranslationDumperCompilerPass implements CompilerPassInterface
 {
     public const SERVICE = TranslationDumper::class;
 
-    public function process(ContainerBuilder $container)
+    public function process(ContainerBuilder $container): void
     {
         $this->addLoaders($container);
         $this->replaceArgument($container);

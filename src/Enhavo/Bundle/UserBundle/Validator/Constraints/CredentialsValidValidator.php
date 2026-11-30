@@ -25,7 +25,7 @@ class CredentialsValidValidator extends ConstraintValidator
     /**
      * @param CredentialsValid $constraint
      */
-    public function validate($value, Constraint $constraint)
+    public function validate($value, Constraint $constraint): void
     {
         $error = $this->authenticationError->getError();
 

@@ -22,7 +22,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 )]
 class ActivateUserCommand extends AbstractUserCommand
 {
-    protected function configure()
+    protected function configure(): void
     {
         $definitions = $this->getPropertyDefinitions();
 

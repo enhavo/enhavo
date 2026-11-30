@@ -22,7 +22,7 @@ class FileUploadSubscriber implements EventSubscriberInterface
     ) {
     }
 
-    public static function getSubscribedEvents()
+    public static function getSubscribedEvents(): array
     {
         return [
             PostUploadEvent::DEFAULT_EVENT_NAME => 'defaultPostUpload',

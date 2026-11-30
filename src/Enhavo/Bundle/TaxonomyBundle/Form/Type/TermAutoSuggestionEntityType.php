@@ -32,7 +32,7 @@ class TermAutoSuggestionEntityType extends AbstractType
         $this->termFactory = $termFactory;
     }
 
-    public function configureOptions(OptionsResolver $resolver)
+    public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
             'class' => $this->dataClass,
@@ -60,7 +60,7 @@ class TermAutoSuggestionEntityType extends AbstractType
         $resolver->setRequired('taxonomy');
     }
 
-    public function getParent()
+    public function getParent(): ?string
     {
         return AutoSuggestEntityType::class;
     }

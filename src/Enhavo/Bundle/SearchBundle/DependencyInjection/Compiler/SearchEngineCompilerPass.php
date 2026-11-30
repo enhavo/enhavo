@@ -17,7 +17,7 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 
 class SearchEngineCompilerPass implements CompilerPassInterface
 {
-    public function process(ContainerBuilder $container)
+    public function process(ContainerBuilder $container): void
     {
         $dsn = $container->getParameter('enhavo_search.search.dsn');
         $dsn = $container->resolveEnvPlaceholders($dsn, true);

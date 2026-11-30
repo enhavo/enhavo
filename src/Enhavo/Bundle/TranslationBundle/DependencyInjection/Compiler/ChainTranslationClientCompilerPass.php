@@ -17,7 +17,7 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 
 class ChainTranslationClientCompilerPass implements CompilerPassInterface
 {
-    public function process(ContainerBuilder $container)
+    public function process(ContainerBuilder $container): void
     {
         $clients = $container->getParameter('enhavo_translation.translation_client.chain.clients');
         $chain = $container->getDefinition(ChainTranslationClient::class);

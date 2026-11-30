@@ -25,7 +25,7 @@ class VueFormTest extends TypeTestCase
 {
     use VueDataHelperTrait;
 
-    protected function getTypeExtensions()
+    protected function getTypeExtensions(): array
     {
         return [
             new VueTypeExtension(),
@@ -84,7 +84,7 @@ class VueFormDependencies
 
 class TestType extends AbstractType
 {
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('property_one', TextType::class);
         $builder->add('property_two', SubTestType::class);
@@ -93,7 +93,7 @@ class TestType extends AbstractType
 
 class SubTestType extends AbstractType
 {
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('sub_property_one', TextType::class);
         $builder->add('sub_property_two', TextType::class);

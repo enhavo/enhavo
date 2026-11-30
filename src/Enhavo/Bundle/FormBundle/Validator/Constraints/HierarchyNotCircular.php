@@ -22,6 +22,18 @@ class HierarchyNotCircular extends Constraint
 
     public $parentProperty = 'parent';
 
+    public function __construct(
+        mixed $message = null,
+        mixed $parentProperty = null,
+        ?array $groups = null,
+        mixed $payload = null,
+    ) {
+        parent::__construct(null, $groups, $payload);
+
+        $this->message = $message ?? $this->message;
+        $this->parentProperty = $parentProperty ?? $this->parentProperty;
+    }
+
     /**
      * @return string
      */

@@ -29,7 +29,7 @@ class UserEmailValidator extends ConstraintValidator
         $this->tokenStorage = $tokenStorage;
     }
 
-    public function validate($value, Constraint $constraint)
+    public function validate($value, Constraint $constraint): void
     {
         $token = $this->tokenStorage->getToken();
         if (null === $token) {

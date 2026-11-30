@@ -34,14 +34,14 @@ class TranslationTypeTest extends TypeTestCase
     private $accessControl;
     private $formRenderer;
 
-    protected function getExtensions()
+    protected function getExtensions(): array
     {
         return [
             new PreloadedExtension([new TranslationType($this->translationManager, new FormLocaleResolver($this->translationManager))], []),
         ];
     }
 
-    protected function getTypeExtensions()
+    protected function getTypeExtensions(): array
     {
         $this->accessControl->method('isAccess')->willReturn(true);
 
@@ -206,12 +206,12 @@ class MockTranslationModel
 
 class MockTranslationFormType extends AbstractType
 {
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('text', TextType::class);
     }
 
-    public function configureOptions(OptionsResolver $resolver)
+    public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
             'data_class' => MockTranslationModel::class,

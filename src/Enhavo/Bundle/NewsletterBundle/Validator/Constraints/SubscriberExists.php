@@ -20,6 +20,16 @@ class SubscriberExists extends Constraint
      */
     public $message = 'enhavo_newsletter.subscriber.exists';
 
+    public function __construct(
+        mixed $message = null,
+        ?array $groups = null,
+        mixed $payload = null,
+    ) {
+        parent::__construct(null, $groups, $payload);
+
+        $this->message = $message ?? $this->message;
+    }
+
     /**
      * @return string
      */

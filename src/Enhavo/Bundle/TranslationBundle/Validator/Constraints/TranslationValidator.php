@@ -40,7 +40,7 @@ class TranslationValidator extends ConstraintValidator
         $this->validator = $validator;
     }
 
-    public function validate($value, Constraint $constraint)
+    public function validate($value, Constraint $constraint): void
     {
         $metadata = $this->context->getMetadata();
 

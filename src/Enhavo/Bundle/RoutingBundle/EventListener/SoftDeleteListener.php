@@ -23,7 +23,7 @@ class SoftDeleteListener implements EventSubscriberInterface
     ) {
     }
 
-    public static function getSubscribedEvents()
+    public static function getSubscribedEvents(): array
     {
         return [
             'enhavo_resource.pre_soft_delete' => 'preSoftDelete',

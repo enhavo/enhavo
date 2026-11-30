@@ -20,7 +20,7 @@ class TimestampableSubscriber implements EventSubscriberInterface
     // referenced as string, so the framework bundle is not required
     private const TIMESTAMPABLE = 'Enhavo\\Bundle\\FrameworkBundle\\Model\\Timestampable';
 
-    public static function getSubscribedEvents()
+    public static function getSubscribedEvents(): array
     {
         return [
             ResourceEvents::PRE_CREATE => 'preSave',

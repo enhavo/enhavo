@@ -32,7 +32,7 @@ class SubscriberType extends AbstractType
         $this->router = $router;
     }
 
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('email', EmailType::class, [
             'label' => 'subscriber.form.label.email',
@@ -40,7 +40,7 @@ class SubscriberType extends AbstractType
         ]);
     }
 
-    public function configureOptions(OptionsResolver $resolver)
+    public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
             'groups' => null,
@@ -55,7 +55,7 @@ class SubscriberType extends AbstractType
             $options['action'] : $this->router->generate($options['route'], ['type' => $options['subscription']]);
     }
 
-    public function getBlockPrefix()
+    public function getBlockPrefix(): string
     {
         return 'enhavo_newsletter_subscriber';
     }

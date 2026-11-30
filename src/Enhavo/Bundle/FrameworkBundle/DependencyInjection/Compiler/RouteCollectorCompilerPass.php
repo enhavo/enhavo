@@ -20,7 +20,7 @@ use Symfony\Component\DependencyInjection\Reference;
  */
 class RouteCollectorCompilerPass implements CompilerPassInterface
 {
-    public function process(ContainerBuilder $container)
+    public function process(ContainerBuilder $container): void
     {
         $routeCollector = $container->getDefinition('enhavo_framework.route_collector');
 

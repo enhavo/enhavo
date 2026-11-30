@@ -31,7 +31,7 @@ class PendingSubscriberType extends AbstractType
     ) {
     }
 
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('email', TextType::class, [
             'label' => 'subscriber.form.label.email',

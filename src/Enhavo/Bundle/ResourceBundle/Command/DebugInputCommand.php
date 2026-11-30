@@ -30,7 +30,7 @@ class DebugInputCommand extends Command
         parent::__construct();
     }
 
-    protected function configure()
+    protected function configure(): void
     {
         $this
             ->addArgument('name', InputArgument::OPTIONAL, 'Name of the input')

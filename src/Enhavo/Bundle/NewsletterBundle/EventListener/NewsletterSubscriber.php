@@ -32,7 +32,7 @@ class NewsletterSubscriber implements EventSubscriberInterface
         $this->newsletterManager = $newsletterManager;
     }
 
-    public static function getSubscribedEvents()
+    public static function getSubscribedEvents(): array
     {
         return [
             ResourceEvents::PRE_CREATE => 'preSave',

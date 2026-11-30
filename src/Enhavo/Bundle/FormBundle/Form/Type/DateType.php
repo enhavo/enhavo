@@ -45,12 +45,12 @@ class DateType extends AbstractType implements FormTypeDescribeAwareInterface
         $view->vars['allowClear'] = $options['allow_clear'];
     }
 
-    public function getBlockPrefix()
+    public function getBlockPrefix(): string
     {
         return 'enhavo_date';
     }
 
-    public function getParent()
+    public function getParent(): ?string
     {
         return \Symfony\Component\Form\Extension\Core\Type\DateType::class;
     }

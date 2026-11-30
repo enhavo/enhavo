@@ -18,7 +18,7 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 
 class LocaleResolverCompilerPass implements CompilerPassInterface
 {
-    public function process(ContainerBuilder $container)
+    public function process(ContainerBuilder $container): void
     {
         $resolver = $container->getParameter('enhavo_framework.locale_resolver');
         $container->setAlias('enhavo_framework.locale_resolver', new Alias($resolver, true));

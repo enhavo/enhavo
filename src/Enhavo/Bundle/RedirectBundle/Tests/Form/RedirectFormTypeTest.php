@@ -17,7 +17,7 @@ use Symfony\Component\Form\Test\TypeTestCase;
 
 class RedirectFormTypeTest extends TypeTestCase
 {
-    protected function getTypes()
+    protected function getTypes(): array
     {
         return [
             new RedirectType(Redirect::class),

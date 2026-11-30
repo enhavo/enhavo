@@ -34,7 +34,7 @@ class ProfileType extends AbstractType
         $this->dataClass = $dataClass;
     }
 
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('firstName', TextType::class, [
             'label' => 'user.form.label.firstName',
@@ -47,14 +47,14 @@ class ProfileType extends AbstractType
         ]);
     }
 
-    public function configureOptions(OptionsResolver $optionsResolver)
+    public function configureOptions(OptionsResolver $optionsResolver): void
     {
         $optionsResolver->setDefaults([
             'data_class' => $this->dataClass,
         ]);
     }
 
-    public function getBlockPrefix()
+    public function getBlockPrefix(): string
     {
         return 'enhavo_user_profile';
     }

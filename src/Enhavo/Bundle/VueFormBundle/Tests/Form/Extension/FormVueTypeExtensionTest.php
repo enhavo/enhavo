@@ -21,7 +21,7 @@ use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
 class FormVueTypeExtensionTest extends TypeTestCase
 {
-    protected function getTypeExtensions()
+    protected function getTypeExtensions(): array
     {
         $normalizerMock = $this->getMockBuilder(NormalizerInterface::class)->getMock();
         $normalizerMock->method('normalize')->willReturn('normalizedValue');

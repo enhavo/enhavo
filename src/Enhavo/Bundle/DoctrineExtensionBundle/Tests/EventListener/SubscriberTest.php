@@ -42,6 +42,7 @@ abstract class SubscriberTest extends TestCase
         }
 
         $config = ORMSetup::createAttributeMetadataConfiguration([$entityDir], true, __DIR__.'/../Fixtures/Proxy');
+        $config->enableNativeLazyObjects(true);
 
         $dsnParser = new DsnParser();
         $connectionParams = $dsnParser->parse('pdo-sqlite:///:memory:');

@@ -31,7 +31,7 @@ class BlockNodeTypeTest extends TypeTestCase
         $this->assertArrayHasKey('multipart', $view->vars);
     }
 
-    protected function getExtensions()
+    protected function getExtensions(): array
     {
         $textBlock = $this->getMockBuilder(Block::class)->disableOriginalConstructor()->getMock();
         $textBlock->method('getForm')->willReturn(TextBlockMockType::class);

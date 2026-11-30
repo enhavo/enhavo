@@ -19,7 +19,7 @@ use Symfony\Component\DependencyInjection\Reference;
 
 class ConditionUrlMatcherCompilerPass implements CompilerPassInterface
 {
-    public function process(ContainerBuilder $container)
+    public function process(ContainerBuilder $container): void
     {
         if ($container->hasDefinition('cmf_routing.final_matcher')) {
             $definition = $container->getDefinition('cmf_routing.final_matcher');

@@ -20,7 +20,7 @@ use Symfony\Component\DependencyInjection\Reference;
  */
 class TemplateExpressionLanguageCompilerPass implements CompilerPassInterface
 {
-    public function process(ContainerBuilder $container)
+    public function process(ContainerBuilder $container): void
     {
         $routeCollector = $container->getDefinition('enhavo_app.endpoint.template_expression_language');
 

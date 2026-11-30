@@ -24,7 +24,7 @@ class TranslationTest extends TestCase
 
     private function createInstance($options)
     {
-        return new Translation($options);
+        return new Translation(...$options);
     }
 
     public function testValidatedBy()

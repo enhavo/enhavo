@@ -18,21 +18,21 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class SubmenuType extends AbstractType
 {
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('nodes', NodeCollectionType::class, [
             'prototype' => false,
         ]);
     }
 
-    public function configureOptions(OptionsResolver $resolver)
+    public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
             'data_class' => Submenu::class,
         ]);
     }
 
-    public function getBlockPrefix()
+    public function getBlockPrefix(): string
     {
         return 'enhavo_navigation_submenu';
     }

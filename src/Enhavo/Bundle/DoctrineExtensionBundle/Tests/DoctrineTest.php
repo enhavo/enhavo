@@ -55,6 +55,7 @@ abstract class DoctrineTest extends TestCase
         }
 
         $config = ORMSetup::createAttributeMetadataConfiguration([$this->entityDir], true, $this->proxyDir ?? $this->proxyDir);
+        $config->enableNativeLazyObjects(true);
 
         $dsnParser = new DsnParser();
         $connectionParams = $dsnParser->parse('pdo-sqlite:///:memory:');

@@ -19,7 +19,7 @@ use Symfony\Component\DependencyInjection\Reference;
 
 class ResourceManagerCompilerPass implements CompilerPassInterface
 {
-    public function process(ContainerBuilder $container)
+    public function process(ContainerBuilder $container): void
     {
         $resources = $container->getParameter('enhavo_resource.resources');
 

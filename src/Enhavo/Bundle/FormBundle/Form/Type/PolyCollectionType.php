@@ -33,7 +33,7 @@ class PolyCollectionType extends AbstractType
     ) {
     }
 
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         if ($options['prototype']) {
             if (!$this->prototypeManager->hasStorage($options['prototype_storage'])) {
@@ -126,7 +126,7 @@ class PolyCollectionType extends AbstractType
         $this->prototypeManager->buildView($view, $form, $options);
     }
 
-    public function getBlockPrefix()
+    public function getBlockPrefix(): string
     {
         return 'enhavo_poly_collection';
     }

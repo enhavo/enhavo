@@ -29,7 +29,7 @@ class LoginType extends AbstractType
     ) {
     }
 
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('userIdentifier', TextType::class, [
             'label' => $options['identifier_label'],
@@ -50,7 +50,7 @@ class LoginType extends AbstractType
         $builder->addEventSubscriber($this->credentialsEventSubscriber);
     }
 
-    public function configureOptions(OptionsResolver $resolver)
+    public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
             'identifier_label' => 'security.login.email',

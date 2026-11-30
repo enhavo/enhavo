@@ -17,7 +17,7 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 
 class VoterCompilerPass implements CompilerPassInterface
 {
-    public function process(ContainerBuilder $container)
+    public function process(ContainerBuilder $container): void
     {
         $managerService = $container->getDefinition(NavigationManager::class);
         $taggedServices = $container->findTaggedServiceIds('enhavo_navigation.voter');

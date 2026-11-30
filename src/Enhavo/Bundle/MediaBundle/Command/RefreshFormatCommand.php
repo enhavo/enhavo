@@ -36,7 +36,7 @@ class RefreshFormatCommand extends Command
         parent::__construct();
     }
 
-    protected function configure()
+    protected function configure(): void
     {
         $this
             ->addOption('format', 'format', InputOption::VALUE_OPTIONAL, 'format to refresh')

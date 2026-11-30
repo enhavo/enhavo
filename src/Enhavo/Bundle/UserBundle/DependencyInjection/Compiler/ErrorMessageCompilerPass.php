@@ -19,7 +19,7 @@ class ErrorMessageCompilerPass implements CompilerPassInterface
 {
     public const TAG = 'enhavo_user.error_message';
 
-    public function process(ContainerBuilder $container)
+    public function process(ContainerBuilder $container): void
     {
         $targetService = $container->getDefinition(AuthenticationError::class);
         $definitions = $container->findTaggedServiceIds(self::TAG);

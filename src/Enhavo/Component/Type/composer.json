@@ -13,7 +13,7 @@
   ],
   "require": {
     "php": "^8.4",
-    "symfony/dependency-injection": "^7.4"
+    "symfony/dependency-injection": "^8.2"
   },
   "autoload": {
     "psr-4": { "Enhavo\\Component\\Type\\": "" }

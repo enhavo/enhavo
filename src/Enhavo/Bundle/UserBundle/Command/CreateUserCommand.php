@@ -47,7 +47,7 @@ class CreateUserCommand extends AbstractUserCommand
         parent::__construct($userManager, $userRepository, $resolver, $userClass);
     }
 
-    protected function configure()
+    protected function configure(): void
     {
         $definitions = $this->getPropertyDefinitions();
         $definitions[] = new InputArgument('password', InputArgument::REQUIRED, 'The password');
@@ -119,7 +119,7 @@ EOT
         }
     }
 
-    protected function interact(InputInterface $input, OutputInterface $output)
+    protected function interact(InputInterface $input, OutputInterface $output): void
     {
         parent::interact($input, $output);
         $this->addPasswordQuestion($input, $output);

@@ -115,7 +115,7 @@ abstract class AbstractUserCommand extends Command
         return $properties;
     }
 
-    protected function interact(InputInterface $input, OutputInterface $output)
+    protected function interact(InputInterface $input, OutputInterface $output): void
     {
         $questions = $this->getMissingPropertyQuestions($input);
 

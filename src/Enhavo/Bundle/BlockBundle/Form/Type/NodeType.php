@@ -21,7 +21,7 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class NodeType extends AbstractType
 {
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('position', PositionType::class);
         $builder->add('uuid', UuidType::class);
@@ -29,7 +29,7 @@ class NodeType extends AbstractType
         $builder->add('block', $options['block_type'], $options['block_type_options']);
     }
 
-    public function configureOptions(OptionsResolver $resolver)
+    public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
             'data_class' => Node::class,
@@ -40,7 +40,7 @@ class NodeType extends AbstractType
         $resolver->setRequired(['block_type']);
     }
 
-    public function getBlockPrefix()
+    public function getBlockPrefix(): string
     {
         return 'enhavo_block_node';
     }

@@ -28,13 +28,13 @@ class ColumnType extends AbstractType
         $this->styleForm = $styleForm;
     }
 
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('width', $this->widthForm);
         $builder->add('style', $this->styleForm);
     }
 
-    public function getBlockPrefix()
+    public function getBlockPrefix(): string
     {
         return 'enhavo_block_column';
     }

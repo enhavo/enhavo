@@ -139,7 +139,7 @@ class BlockCollectionType extends AbstractType implements FormTypeDescribeAwareI
         return PolyCollectionType::class;
     }
 
-    public function getBlockPrefix()
+    public function getBlockPrefix(): string
     {
         return 'enhavo_block_blocks';
     }

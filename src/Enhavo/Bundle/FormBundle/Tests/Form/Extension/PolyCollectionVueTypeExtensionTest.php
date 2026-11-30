@@ -22,7 +22,7 @@ use Symfony\Component\Form\Test\TypeTestCase;
 
 class PolyCollectionVueTypeExtensionTest extends TypeTestCase
 {
-    protected function getTypeExtensions()
+    protected function getTypeExtensions(): array
     {
         $prototypeManager = $this->getMockBuilder(PrototypeManager::class)->disableOriginalConstructor()->getMock();
 
@@ -32,7 +32,7 @@ class PolyCollectionVueTypeExtensionTest extends TypeTestCase
         ];
     }
 
-    protected function getExtensions()
+    protected function getExtensions(): array
     {
         $prototypeManager = $this->getMockBuilder(PrototypeManager::class)->disableOriginalConstructor()->getMock();
 

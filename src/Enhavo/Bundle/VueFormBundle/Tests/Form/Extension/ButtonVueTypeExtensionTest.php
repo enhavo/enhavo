@@ -19,7 +19,7 @@ use Symfony\Component\Form\Test\TypeTestCase;
 
 class ButtonVueTypeExtensionTest extends TypeTestCase
 {
-    protected function getTypeExtensions()
+    protected function getTypeExtensions(): array
     {
         return [
             new VueTypeExtension(),

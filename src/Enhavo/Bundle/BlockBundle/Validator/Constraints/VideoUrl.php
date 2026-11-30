@@ -20,6 +20,16 @@ class VideoUrl extends Constraint
 {
     public $message = 'Please choose a youtube or vimeo video!';
 
+    public function __construct(
+        mixed $message = null,
+        ?array $groups = null,
+        mixed $payload = null,
+    ) {
+        parent::__construct(null, $groups, $payload);
+
+        $this->message = $message ?? $this->message;
+    }
+
     public function validatedBy(): string
     {
         return 'video_url';

@@ -35,7 +35,7 @@ class AutoSuggestEntityType extends AbstractType
         $this->em = $em;
     }
 
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->addModelTransformer(new EntityTransformer(
             $this->em, $options['class'], $options['property'], $options['query_builder'], $options['factory']
@@ -67,12 +67,12 @@ class AutoSuggestEntityType extends AbstractType
         $view->vars['suggestions'] = array_values(array_unique($view->vars['suggestions']));
     }
 
-    public function getParent()
+    public function getParent(): ?string
     {
         return TextType::class;
     }
 
-    public function getBlockPrefix()
+    public function getBlockPrefix(): string
     {
         return 'auto_suggest';
     }

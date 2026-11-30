@@ -17,7 +17,7 @@
     "enhavo/doctrine-extension-bundle": "^0.16",
     "enhavo/form-bundle": "^0.16",
     "enhavo/media-bundle": "^0.16",
-    "symfony/uid": "^7.4"
+    "symfony/uid": "^8.2"
   },
   "autoload": {
     "psr-4": { "Enhavo\\Bundle\\BlockBundle\\": "" }

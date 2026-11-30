@@ -31,7 +31,7 @@ class DebugSearchCommand extends Command
         parent::__construct();
     }
 
-    protected function configure()
+    protected function configure(): void
     {
         $this
             ->addArgument('searchTerm', InputArgument::REQUIRED, 'Search term in sql LIKE search syntax (use % as wildcard)')

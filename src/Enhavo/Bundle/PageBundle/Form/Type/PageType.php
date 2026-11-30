@@ -30,7 +30,7 @@ class PageType extends AbstractType
     ) {
     }
 
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('content', BlockNodeType::class, [
             'label' => 'form.label.content',

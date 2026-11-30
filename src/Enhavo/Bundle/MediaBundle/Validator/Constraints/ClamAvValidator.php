@@ -35,7 +35,7 @@ class ClamAvValidator extends ConstraintValidator
     ) {
     }
 
-    public function validate($value, Constraint $constraint)
+    public function validate($value, Constraint $constraint): void
     {
         if (!$constraint instanceof ClamAv) {
             throw new UnexpectedTypeException($constraint, __NAMESPACE__.'\ClamAv');

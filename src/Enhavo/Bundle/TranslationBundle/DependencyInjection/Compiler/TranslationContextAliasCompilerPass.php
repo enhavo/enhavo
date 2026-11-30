@@ -18,7 +18,7 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 
 class TranslationContextAliasCompilerPass implements CompilerPassInterface
 {
-    public function process(ContainerBuilder $container)
+    public function process(ContainerBuilder $container): void
     {
         $service = $container->getParameter('enhavo_translation.translation_client.context.provider');
         $container->setAlias(ContextProviderInterface::class, new Alias($service));

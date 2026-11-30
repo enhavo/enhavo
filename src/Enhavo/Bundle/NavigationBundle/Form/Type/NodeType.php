@@ -31,7 +31,7 @@ class NodeType extends AbstractType
         $this->class = $class;
     }
 
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('position', PositionType::class);
         $builder->add('name', TypeNameType::class);
@@ -44,7 +44,7 @@ class NodeType extends AbstractType
         $builder->add('subject', $options['subject_type'], $options['subject_type_options']);
     }
 
-    public function configureOptions(OptionsResolver $resolver)
+    public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
             'data_class' => $this->class,
@@ -54,7 +54,7 @@ class NodeType extends AbstractType
         $resolver->setRequired('subject_type');
     }
 
-    public function getBlockPrefix()
+    public function getBlockPrefix(): string
     {
         return 'enhavo_navigation_node';
     }

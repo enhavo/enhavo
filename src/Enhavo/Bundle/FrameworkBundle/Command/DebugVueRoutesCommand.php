@@ -33,7 +33,7 @@ class DebugVueRoutesCommand extends Command
         parent::__construct();
     }
 
-    protected function configure()
+    protected function configure(): void
     {
         $this
             ->addArgument('group', InputArgument::OPTIONAL, 'group')
