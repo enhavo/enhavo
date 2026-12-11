@@ -1,90 +1,122 @@
 ## Routing and Configuration
 
+Now we connect everything to an enhavo resource. A resource in enhavo
+consists of three parts:
+
+- the **resource** itself, which names the entity, repository and factory,
+- a **grid**, which configures the list in the admin (columns, filters, actions),
+- an **input**, which configures the create and edit view (form, tabs, actions).
+
 ### Add configuration
 
-The next step is adding the new resource consisting of the Product
-entity and the associated ProductType form to the Enhavo configuration.
-In the `config/packages/enhavo.yml` we need to add the menu entry as
-well, so we can navigate to our product. There are already some default
-types for the menu, used by the Enhavo standard menu items. In order to
-add our product to the menu we should use the base type, which we extend
-with details of our product:
+All yaml files in `config/resources` are loaded automatically, so we
+create one file for our product.
 
 ```yaml
-# config/packages/enhavo.yml
-
-parameters:
-    locale: en
-
-enhavo_app:
-    menu:
-        dashboard:
-            type: dashboard
-        user:
-            type: user_user
-        group:
-            type: user_group
-        # add this lines for the menu entry
-        product:
-            type: base
-            label: Product
-            route: app_product_index
-            icon: widgets
-
-# add this lines to the end of the file
-sylius_resource:
+# config/resources/product.yaml
+enhavo_resource:
     resources:
         app.product:
             classes:
                 model: App\Entity\Product
-                controller: Enhavo\Bundle\AppBundle\Controller\ResourceController
-                form: App\Form\Type\ProductType
                 repository: App\Repository\ProductRepository
+
+    grids:
+        app.product:
+            extends: enhavo_resource.grid
+            resource: app.product
+            filters:
+                title:
+                    type: text
+                    property: title
+                    label: Title
+            columns:
+                title:
+                    type: text
+                    property: title
+                    label: Title
+                    width: 9
+                price:
+                    type: text
+                    property: price
+                    label: Price (cent)
+                    width: 3
+
+    inputs:
+        app.product:
+            extends: enhavo_resource.input
+            resource: app.product
+            form: App\Form\Type\ProductType
+            tabs:
+                main:
+                    label: Product
+                    type: form
 ```
+
+`app.product` is the name of our resource. We use it for the grid and
+input as well, so it's easy to see what belongs together.
+
+Grid and input extend `enhavo_resource.grid` and `enhavo_resource.input`.
+These base configurations already contain the default actions, like
+create and filter in the list, save and delete in the edit view and a
+batch action to delete multiple products at once.
+
+The `width` of the columns is based on a 12 column layout.
 
 ### Generate routes
 
-After we add our new resource to the configuration, we still have to
-connect the resource, form and actions (Create, View, Edit, Delete) with
-the still existing Resource Controller. Normally, that would be much
-work, but Enhavo gives us a Command, which generates the basic routing
-after some simple questions.
+The admin needs two kinds of routes for our resource:
 
-```bash 
-$ bin/console make:enhavo:routing
+- **admin routes** render the pages of the admin, e.g. the list or the edit view.
+- **admin api routes** deliver the data for these pages and save the form.
 
- What is the name of the resource?:
- > Product
+Enhavo has a maker command which generates both:
 
- What is the bundle name? Type "no" if no bundle is needed:
- > no
-
- Is the resource sortable? [yes/no]:
- > no
+```bash
+$ docker compose exec app bin/console make:enhavo:routing app.product
 
  created: config/routes/admin/product.yaml
+ created: config/routes/admin_api/product.yaml
 ```
 
-The routes will now be saved automatically to
-`config/routes/admin/product.yaml`. Later we will lear how we can edit
-this file to customize our user interface.
+The generated routes are named after the resource, e.g.
+`app_admin_product_index` for the list and `app_admin_api_product_index`
+for its api. Later you can edit these files to customize the routes.
 
-We have to dump all new routes with the following command, otherwise,
-they are not in our public application web folder and Enhavo won´t find
-them.
+### Add menu entry
 
-```bash 
-$ yarn routes:dump
+To navigate to our products, we add a menu entry in
+`config/packages/enhavo_app.yaml`:
+
+```yaml
+# config/packages/enhavo_app.yaml
+enhavo_app:
+    menu:
+        dashboard:
+            type: dashboard
+        # ...
+        product:
+            type: link
+            label: Products
+            route: app_admin_product_index
+            icon: shopping_cart
 ```
+
+The `icon` can be any [Material icon](https://fonts.google.com/icons) name.
+
+If you want to restrict the menu entry to users with a specific role,
+add a `permission`, e.g. `permission: ROLE_APP_PRODUCT_INDEX`. Super
+admins see every entry.
 
 ### Finished
 
-Now we have done all steps to add our own model to enhavo. Just start
-your webserver again if it\'s not running and login into the admin.
+Now we have done all steps to add our own model to enhavo. Start your
+containers if they are not running and clear the cache:
 
-```bash 
-$ php bin/console server:run
+```bash
+$ docker compose up -d
+$ docker compose exec app bin/console cache:clear
 ```
 
-See the result in your browser under `http://127.0.0.1:8001/admin`. You
-should able to create and edit products.
+See the result in your browser under `http://localhost:8080/admin`. You
+should be able to create and edit products.

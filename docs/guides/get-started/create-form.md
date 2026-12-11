@@ -1,23 +1,12 @@
 ## Create Form
 
-### Creating a Form
+To edit products in the admin, we need a form. The form maps the
+properties of our `Product` to input fields. When the user submits it,
+the data is validated and written back to the entity.
 
-After we created our entity now we want to create our form, so later we
-can edit it in the admin interface. For this task, we need to build a
-form, which translate data from an object to a in HTML printable form,
-so a user can modify this data. After this modification, submitted by
-the user, this data has to be validated and, if possible, converted back
-to a data object.
+### Creating a Form Type
 
-At the beginning, focus on this Product class we´ve created in the
-chapter Create Entity before.
-
-Symfony comes with many built-in types which are listed on this page
-<https://symfony.com/doc/4.2/forms.html#forms-type-reference> and also
-Enhavo offers a variety of build-in forms specially new designed or
-customized for Enhavo.
-
-Usually form are stored under `src/Form/Type`
+Form types live in `src/Form/Type`.
 
 ```php
 <?php
@@ -27,111 +16,56 @@ namespace App\Form\Type;
 
 use App\Entity\Product;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\MoneyType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
-use Symfony\Component\Form\Extension\Core\Type\CurrencyType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class ProductType extends AbstractType
 {
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('title', TextType::class, array(
-                'label' => 'Title'
-            ))
-            ->add('price', CurrencyType::class, array(
-                'label' => 'Price'
-            ))
+            ->add('title', TextType::class, [
+                'label' => 'Title',
+            ])
+            ->add('price', MoneyType::class, [
+                'label' => 'Price',
+                'currency' => 'USD',
+                'divisor' => 100,
+            ])
         ;
     }
 
-    public function configureOptions(OptionsResolver $resolver)
+    public function configureOptions(OptionsResolver $resolver): void
     {
-        $resolver->setDefaults( array(
+        $resolver->setDefaults([
             'data_class' => Product::class,
-        ));
+        ]);
     }
 }
 ```
 
-Creating a form with the FormBuilder is quite comfortable and requires
-relatively less code. With the FormBuilder, we just have to specify some
-important properties and individual settings for each property of our
-Product object, and it will do the hard work for us: building the form.
+For each property of the `Product` we add a field to the builder. The
+second argument is the form type, which decides how the field is
+rendered. The third argument is an array of options for this type, e.g.
+the `label`.
 
-We know, that the Product object has two properties (title and price),
-so we add two fields with these properties to our form. We also set a
-type (e.g. TextType and CurrencyType) which determines which kind of
-HTML form tag(s) will be rendered for that field.
+For the price we use the `MoneyType`. Because we store the price in
+cents, we set `divisor` to `100`. The user enters `1.78` and the entity
+gets `178`.
 
-As third parameter the `add` method from the FormBuilderInterface
-expects an array. Inside this array, we can assign individual values for
-many options. Build-in Symfony Form Types have different numbers and
-types of options depending on its functionality. In our example we
-defined custom labels for each Form Field.
+The `data_class` option tells the form which class holds the data.
 
-Symfony comes with many built-in types which are listed on this
-[page](https://symfony.com/doc/4.2/forms.html#forms-type-reference.).
+Symfony comes with many [built-in form types](https://symfony.com/doc/current/reference/forms/types.html),
+and enhavo adds more of its own, e.g. for media, wysiwyg editors or
+blocks. Have a look at the [form reference](/reference/form/index).
 
-As an example of available options here a link to the options of the
-very common
-[TextType](https://symfony.com/doc/4.2/reference/forms/types/text.html)
+### Service Registration
 
-Even it´s not always (but very often) necessary, it´s generally a good
-practice to specify the data_class, which represents the class that
-holds the underlying data (e.g. AppEntityProduct).
+There is nothing more to do. The skeleton registers all classes in `src`
+as services with `autoconfigure` enabled, so Symfony recognizes the
+`ProductType` as form type automatically.
 
-### Creating a Service
-
-Now, when our separate form class is complete, we´re close to success.
-The last thing we have to do is to create a service (if you´ve never
-heard about services/Dependency Injection, check the [Symfony Service
-Container
-Documentation](https://symfony.com/doc/current/service_container.html))
-for our form, so we can use it everywhere in our application.
-
-First, we create a yaml-file in the directory
-[config/services/forms.yaml]{.title-ref}\`, for this and all future form
-services. Of course, you can name it completely different e.g.
-my_services.yml and you can also use one yaml-file for many different
-service-types, but in many applications, we will need a lot of form
-services, so it is a good practice to separate services by type in their
-own files.
-
-```yaml
-# config/services/forms.yaml
-services:
-    App\Form\Type\ProductType:
-        tags:
-            - { name: form.type }
-```
-
-To tell your application something about your new separate service yaml
-file, we have to import it inside our `config/services.yaml` file with
-this simple line at the end of the file:
-
-```yaml
-# config/services.yaml
-parameters:
-    locale: 'en'
-
-services:
-    _defaults:
-        # Automatically injects dependencies in your services.
-        autowire: true
-        # Automatically registers your services as commands, event subscribers, etc.
-        autoconfigure: true
-
-# add this lines to your file
-imports:
-    - { resource: services/forms.yaml }
-```
-
-### Final words
-
-That's it! We ´ve created a simple symfony form and service in the most
-flexible way, so we can use it everywhere in our application and reuse
-it as often as we like. In the next chapter, we will see, how all
-previous developed parts of our application can be connected and be part
-of our first Enhavo resource.
+In the next chapter we connect the entity, repository and form to an
+enhavo resource and add it to the admin.

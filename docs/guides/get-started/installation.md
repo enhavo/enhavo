@@ -1,118 +1,136 @@
 ## Installation
 
-### Before Installation:
+### Requirements
 
-Before you can install and use enhavo, your local environment must
-fulfill some (really just some) basic requirements. First of all, you
-need the composer, a dependency management tool, in php, downloadable at
-[getcomposer.org](https://getcomposer.org/download/.)
+The fastest way to start with enhavo is the
+[enhavo/cms-skeleton](https://github.com/enhavo/enhavo-cms-skeleton) project
+together with Docker. On your machine you only need:
 
-The second necessary tool is "yarn", another powerful JavaScript
-dependency management tool, which you will find on [this
-page](https://yarnpkg.com/en/.)
+- [Composer](https://getcomposer.org/download/) and PHP >= 8.3 to create the project
+- [Docker](https://docs.docker.com/get-docker/) with Docker Compose
 
-That's it! After you have installed these two tools, your system is
-ready for action.
+Everything else (Apache, PHP extensions, Node.js, Yarn and a MariaDB database)
+runs inside the containers.
 
-### Install Enhavo within 5 Minutes.
+### Create a project
 
-The Enhavo App Edition only contains basic admin features, use this, if
-your application is not used without standard content management
-features to create a project with enhavo, you just need to run the
-following composer command.
+Create a new project from the skeleton with Composer:
 
 ```bash
-$ composer create-project enhavo/enhavo-app project-name dev-master
+$ composer create-project enhavo/cms-skeleton my-project "^0.15"
+$ cd my-project
 ```
 
-Now, only a few terminal-commands are left (take care, that you are in
-your created project folder dir for all following commands). Use
+This creates the directory `my-project` with a ready to use enhavo CMS
+application, including a `Dockerfile` and a `compose.yaml`.
 
-```bash 
+### Start the webserver
+
+The `compose.yaml` defines two services:
+
+- `app`, a webserver based on the [enhavo/enhavo-app](https://hub.docker.com/r/enhavo/enhavo-app)
+  image (Apache and PHP 8.3). Your project directory is mounted to `/var/www/current`.
+- `db`, a MariaDB database. Its data is stored in `var/mysql` in your project.
+
+Start both containers:
+
+```bash
+$ docker compose up -d
+```
+
+### Install the application
+
+Run the remaining installation steps inside the `app` container:
+
+```bash
+$ docker compose exec app composer install
+$ docker compose exec app yarn install
+$ docker compose exec app yarn build
+$ docker compose exec app bin/console doctrine:migrations:migrate
+```
+
+::: tip
+Always run `yarn install` inside the container. Native node modules are compiled
+for Linux there and won't work if you install them on your host.
+:::
+
+Now create your first backend user with super admin permissions:
+
+```bash
+$ docker compose exec app bin/console enhavo:user:create admin@example.com password --super-admin
+```
+
+### Open the application
+
+The website is now available at [http://localhost:8080](http://localhost:8080)
+and the admin at [http://localhost:8080/admin](http://localhost:8080/admin).
+Log in with the user you created before.
+
+The database is published on `localhost:3306` (user `enhavo`, password `enhavo`,
+database `enhavo`), so you can connect with your favourite database client.
+
+If port `8080` or `3306` is already in use on your machine, change it with the
+`HTTP_PORT` and `DB_PORT` environment variables, for example in your `.env.local`:
+
+```
+HTTP_PORT=8081
+DB_PORT=3307
+```
+
+and restart the containers with `docker compose up -d`.
+
+### Development
+
+While developing, use the vite dev servers instead of `yarn build`. They rebuild
+your assets on every change and support hot module replacement. There is one for
+the admin and one for the theme:
+
+```bash
+$ docker compose exec app yarn admin:dev
+$ docker compose exec app yarn theme:dev
+```
+
+The dev server ports are configured with `VITE_ADMIN_PORT` (default `15142`) and
+`VITE_THEME_PORT` (default `5142`) and published with the same port number,
+because the browser and PHP use the same URL.
+
+Need more PHP extensions or system packages? Add them to the `Dockerfile` and
+rebuild the container:
+
+```bash
+$ docker compose up -d --build
+```
+
+To stop the containers run:
+
+```bash
+$ docker compose down
+```
+
+### Without Docker
+
+You can also run enhavo on your own webserver (Apache, nginx, etc.). Then you
+need PHP >= 8.3, Node.js with Corepack enabled (`corepack enable`) and a
+database like MySQL or MariaDB. Configure your database in a `.env.local`:
+
+```
+DATABASE_URL="mysql://db_user:db_password@127.0.0.1:3306/db_name?serverVersion=8.0&charset=utf8"
+```
+
+and run the installation steps on your machine:
+
+```bash
+$ composer install
 $ yarn install
-```
-
-for the installation of all JavaScript dependencies managed by yarn.
-With
-
-```bash 
-$ yarn encore dev
-```
-
-you will compile your assets once to a single final app.js-File which
-includes everything your app needs (Vue.js, Sass, TypeScript etc.)
-
-Yarn is also responsible for managing the project\'s routes. You have to
-update them after each route-change with the following command:
-
-```bash 
-$ yarn routes:dump
-```
-
-Now you need to create the configuration file. Just create a file with
-the name `.env.local` in your project dir. Paste the following content
-and edit your database setting.
-
-``` 
-APP_ENV=dev
-APP_DEBUG=true
-DATABASE_URL=mysql://root:root@127.0.0.1:3306/enhavo
-```
-
-Make sure your database exists or create it by following command
-
-```bash 
 $ bin/console doctrine:database:create
+$ bin/console doctrine:migrations:migrate
+$ yarn build
+$ bin/console enhavo:user:create admin@example.com password --super-admin
 ```
 
-Now you need to create the database schema
+Use the `public` directory of your project as the document root of your webserver.
 
-```bash 
-$ bin/console doctrine:schema:update --force
-```
-
-The finale installation steps are initializing Enhavo once and creating
-your first backend user account with super-admin permissions.
-
-```bash 
-$ bin/console enhavo:init
-$ bin/console fos:user:create my@email.com my@email.com password --super-admin
-```
-
-### Launching Project
-
-So far, so good. The installation is complete and you\'re ready to
-launch your empty base-application.
-
-You can run this project on any webserver (like apache, nginx, etc.),
-but for testing reasons, the fastest way to start your application for
-the first time is using the PHP´s build-in web-server.
-
-Start that build-in server with
-
-```bash 
-$ php bin/console server:run
-```
-
-and see the result in your browser under `http://127.0.0.1:8000/admin`
-
-Use the username and password from the user account, you´ve created
-before with `fos:user:create`, to log in.
-
-### Final Words
-
-Great! We\'ve installed the basic, really basic, enhavo CMS with our two
-awesome dependency management tools composer and yarn.
-
-### Well-intentioned Advices
-
--   During the complete developing process, it´s better to recompile
-    assets automatically when files change, to do that, use:
-
-```bash 
-$ yarn encore dev --watch
-```
-
--   If you want to launch your application with any other web server,
-    use the `~/PathToYourProject/YourProject/public` - Folder as your
-    document root.
+::: tip
+With the [enhavo-cli](https://github.com/enhavo/enhavo-cli) you can run all
+installation steps at once with `enhavo init -a`.
+:::
