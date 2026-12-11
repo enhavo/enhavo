@@ -58,14 +58,16 @@ enhavo_content:
 
 ```php
 [
-    "@context" => "http://schema.org"
-    "@type" => "BlogPosting",
-   // ...
-],
-[
-    "@context" => "http://schema.org"
-    "@type" => "Corporation",
-    "url" => "",
-    "description" => "",
+    [
+        "@context" => "http://schema.org",
+        "@type" => "BlogPosting",
+        // ...
+    ],
+    [
+        "@context" => "http://schema.org",
+        "@type" => "Corporation",
+        "url" => "",
+        "description" => "",
+    ],
 ]
 ```

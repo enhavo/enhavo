@@ -1,119 +1,150 @@
 ## Add contact form
 
-In this section you learn how to add your own customized contact form.
-Just follow the steps below and change the things to your situation.
+The `EnhavoContactBundle` sends the data of a form as email to a recipient,
+and optionally a confirmation to the sender. It comes with a default form,
+that has the fields `email`, `firstName`, `lastName` and `message`.
 
-1)  Create a Model
-2)  Create your FormType
-3)  Add to configuration
-4)  Create your HTML
+In this guide we create our own contact form with a phone number.
 
-### Create a Model
+### Create a model
 
-Create a new model in your project with all the fields you want to add
-to have. This new model could extend from the base contact model. But
-it\'s up to you, if you want to create your own, just do it. But make
-sure your class implements the `ContactInterface`.
+Create a model with all fields of your form. Extend the base contact model,
+or implement the `ContactInterface`.
 
 ```php
-namespace ProjectBundle\Model;
+<?php
+// src/Model/Contact.php
+
+namespace App\Model;
 
 use Enhavo\Bundle\ContactBundle\Model\Contact as BaseContact;
+use Symfony\Component\Validator\Constraints as Assert;
 
 class Contact extends BaseContact
 {
-    //...
+    #[Assert\NotBlank]
+    private ?string $phone = null;
+
+    public function getPhone(): ?string
+    {
+        return $this->phone;
+    }
+
+    public function setPhone(?string $phone): void
+    {
+        $this->phone = $phone;
+    }
 }
 ```
 
-### Create your FormType
+The model is not stored in the database, so you don't need any doctrine
+mapping.
 
-Create a new `FormType` for your model and add the fields, for example
-we use here firstname and surname.
+### Create a form type
 
-``` php
+Extend the default form type and add your fields.
+
+```php
+<?php
+// src/Form/Type/ContactType.php
+
+namespace App\Form\Type;
+
+use App\Model\Contact;
+use Enhavo\Bundle\ContactBundle\Form\Type\ContactFormType;
 use Symfony\Component\Form\AbstractType;
-use ProjectBundle\Model\Contact;
+use Symfony\Component\Form\Extension\Core\Type\TelType;
+use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class ContactType extends AbstractType
 {
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        $builder->add('firstname', 'text', array(
-            'label' => 'Firstname'
-        ));
-
-        $builder->add('surname', 'text', array(
-            'label' => 'Surname'
-        ));
-
-        //... other fields from parent class
+        $builder->add('phone', TelType::class, [
+            'label' => 'Phone',
+        ]);
     }
 
-    public function configureOptions(OptionsResolver $resolver)
+    public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
-            'class' => Contact::class
+            'data_class' => Contact::class,
         ]);
+    }
+
+    public function getParent(): string
+    {
+        return ContactFormType::class;
     }
 }
 ```
 
 ### Add to configuration
 
-To tell enhavo which classes we use, you need to define your new form
-and model to the `enhavo.yml`. In the `enhavo_contact` section under
-`forms` you can define your new form. The type name could be any name
-defined be you. It\'s good to name it like the contact model, so if you
-have more contact forms in your application, its better to find which
-config is apply.
+Define your form under `enhavo_contact.forms`. The key, here `callback`, is
+used in the url of the form.
 
 ```yaml
+# config/packages/enhavo_contact.yaml
 enhavo_contact:
     forms:
-        contact: #this is the type name
-            model: ProjectBundle\Model\Contact
-            form: ProjectBundle\Form\Type\ContactFormType
+        callback:
+            model: App\Model\Contact
+            form: App\Form\Type\ContactType
+            label: Callback
             template:
-                form: ProjectBundle:Contact:form.html.twig
-                recipient: ProjectBundle:Contact:recipient.html.twig
-                confirm: ProjectBundle:Contact:confirm.html.twig
-                page: ProjectBundle:Contact:page.html.twig
-            recipient: '%mailer_to%'
-            from: '%mailer_from%'
-            subject: Contact Form
-            translation_domain: ~
-            confirm_mail: true
+                submit: theme/contact/callback/submit.html.twig
+                finish: theme/contact/callback/finish.html.twig
+            recipient:
+                template: mail/contact/callback/recipient.html.twig
+                subject: New callback request
+                to: info@example.com
+            confirm:
+                enable: true
+                template: mail/contact/callback/confirm.html.twig
+                subject: We will call you back
 ```
 
-### Create your HTML
+If you leave out `from` and `to`, the defaults of the mailer configuration
+`enhavo_app.mailer.defaults` are used.
 
-In your html, just add a form that use the route `enhavo_contact_submit`
-as action. Don\'t forgot to add also define the type.
+### Create templates
 
-```html
-<form action="{{ path('enhavo_contact_submit', { type: 'contact' }) }}" id="contact_form" method="post">
-    {{ form_row(form.firstname) }}
-    {{ form_row(form.surname) }}
-    {{ form_row(form.email) }}
-    {{ form(form.message) }}
-    {{ form_row(form._token) }}
-    <button class="submit" name="sendfeedback" value="Send Message">Senden</button>
-</form>
+The form is submitted to the route `enhavo_contact_submit` with your key. If
+the form is valid, the mails are sent and the user is redirected to the
+`finish` template. Otherwise the `submit` template is shown again with the
+errors.
+
+```twig
+{# templates/theme/contact/callback/submit.html.twig #}
+{% extends 'theme/base.html.twig' %}
+
+{% block main %}
+    <form action="{{ path('enhavo_contact_submit', {key: 'callback'}) }}" method="post">
+        {{ form_row(form.firstName) }}
+        {{ form_row(form.lastName) }}
+        {{ form_row(form.email) }}
+        {{ form_row(form.phone) }}
+        {{ form_row(form.message) }}
+        {{ form_rest(form) }}
+        <button type="submit">Send</button>
+    </form>
+{% endblock %}
 ```
 
-You probably also want change the recipient mail text. Just make sure
-you have defined your own template under `recipient` in the form
-configuration in the `enhavo.yml`. In the template file you can write
-your own text now. To overwrite other mail text, just configure all to
-your benefits.
+In the mail templates, the submitted data is available as `resource`.
 
-```html
-<div>
-    New Message!<br>
-    Firstname: {{ data.firstname }}<br>
-    Surname: {{ data.surname }}<br>
-    E-Mail: {{ data.email }}<br>
-    Message: {{ data.message }}
-</div>
+```twig
+{# templates/mail/contact/callback/recipient.html.twig #}
+New callback request!
+
+Name: {{ resource.firstName }} {{ resource.lastName }}
+E-Mail: {{ resource.email }}
+Phone: {{ resource.phone }}
+Message: {{ resource.message }}
 ```
+
+The form is also available at `/contact/callback/submit`. To show it inside
+your content, add the `contact` block to the block configuration, so the
+editor can select the form in a block.

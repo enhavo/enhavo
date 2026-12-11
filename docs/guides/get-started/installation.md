@@ -47,6 +47,7 @@ $ docker compose exec app composer install
 $ docker compose exec app yarn install
 $ docker compose exec app yarn build
 $ docker compose exec app bin/console doctrine:migrations:migrate
+$ docker compose exec app bin/console enhavo:init
 ```
 
 ::: tip
@@ -60,10 +61,21 @@ Now create your first backend user with super admin permissions:
 $ docker compose exec app bin/console enhavo:user:create admin@example.com password --super-admin
 ```
 
+::: tip
+The following chapters and guides show the commands without Docker, e.g.
+`bin/console cache:clear`. Run them inside the container, either with
+`docker compose exec app bin/console cache:clear` or by opening a shell
+in the container first:
+
+```bash
+$ docker compose exec app bash
+```
+:::
+
 ### Open the application
 
-The website is now available at [http://localhost:8080](http://localhost:8080)
-and the admin at [http://localhost:8080/admin](http://localhost:8080/admin).
+The website is now available at `http://localhost:8080`
+and the admin at `http://localhost:8080/admin`.
 Log in with the user you created before.
 
 The database is published on `localhost:3306` (user `enhavo`, password `enhavo`,
@@ -124,6 +136,7 @@ $ composer install
 $ yarn install
 $ bin/console doctrine:database:create
 $ bin/console doctrine:migrations:migrate
+$ bin/console enhavo:init
 $ yarn build
 $ bin/console enhavo:user:create admin@example.com password --super-admin
 ```

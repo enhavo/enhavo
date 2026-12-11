@@ -1,180 +1,141 @@
 ## Add dashboard widget
 
-Let\'s assume, we want to build a list widget that shows the titles of
-the latest articles. This is how we do it:
+The dashboard is the start page of the admin. It shows widgets, which you
+configure under `enhavo_dashboard.widgets`. Enhavo comes with a `number`
+widget, which shows the result of a repository method.
+
+```yaml
+# config/packages/enhavo_dashboard.yaml
+enhavo_dashboard:
+    widgets:
+        product_number:
+            type: number
+            label: Products
+            repository: app.product
+            repository_method: findAll
+```
+
+The `repository` is the name of a resource or the id of a public service. If
+the result of the method is an array or countable, the number of items is
+shown.
+
+In this example we build our own widget, that shows the titles of the latest
+products.
 
 ### Create Type
 
-In the following, you see the code to create the ListWidgetType class.
-
-The factory we pass to the constructor creates our provider.
-
-Note the `$data['data']` in the `createViewData` method. This is the
-data we hand to the vue component later.
-
-The result of the `getName` method is the `type` we need to add to the
-configuration later.
-
-In the `configureOptions` method we set the vue component to use.
+A widget type extends `AbstractDashboardWidgetType`. Pass everything the
+frontend needs in `createViewData`.
 
 ```php
-class ListWidgetType extends AbstractWidgetType
-{
-    /**
-     * @var FactoryInterface
-     */
-    private $factory;
+<?php
+// src/Dashboard/LatestProductsWidgetType.php
 
-    /**
-     * ListWidgetType constructor.
-     * @param FactoryInterface $factory
-     */
-    public function __construct(FactoryInterface $factory)
-    {
-        $this->factory = $factory;
+namespace App\Dashboard;
+
+use App\Repository\ProductRepository;
+use Enhavo\Bundle\ApiBundle\Data\Data;
+use Enhavo\Bundle\DashboardBundle\Dashboard\AbstractDashboardWidgetType;
+use Symfony\Component\OptionsResolver\OptionsResolver;
+
+class LatestProductsWidgetType extends AbstractDashboardWidgetType
+{
+    public function __construct(
+        private readonly ProductRepository $repository,
+    ) {
     }
 
-    public function createViewData(array $options, ViewData $data, ResourceInterface $resource = null)
+    public function createViewData(array $options, Data $data): void
     {
-        $provider = $this->factory->create($options['provider']);
-        $data['data'] = $provider->getData();
+        $products = $this->repository->findBy([], ['id' => 'DESC'], $options['limit']);
+
+        $data->set('label', $options['label']);
+        $data->set('titles', array_map(fn ($product) => $product->getTitle(), $products));
+    }
+
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $resolver->setDefaults([
+            'label' => 'Latest products',
+            'limit' => 5,
+            'component' => 'dashboard-widget-latest-products',
+        ]);
     }
 
     public static function getName(): ?string
     {
-        return 'list';
-    }
-
-    public function configureOptions(OptionsResolver $resolver)
-    {
-        $resolver->setDefaults([
-            'component' => 'list-widget',
-        ]);
-
-        $resolver->setRequired([
-            'provider'
-        ]);
+        return 'latest_products';
     }
 }
 ```
 
-The next thing we need to do is, make the widget visible to the
-container:
+Widget types are not registered automatically, so add the tag
+`enhavo_dashboard.widget` to the service.
 
 ```yaml
-App\Dashboard\Widget\Type\ListWidgetType:
-    arguments:
-        - '@Enhavo\Component\Type\FactoryInterface[DashboardProvider]'
-    tags:
-        - { name: enhavo_dashboard.widget }
+# config/services.yaml
+services:
+    App\Dashboard\LatestProductsWidgetType:
+        tags:
+            - { name: enhavo_dashboard.widget }
 ```
 
-### Create Model
+### Create Vue Component
 
-```ts
-import ApplicationInterface from "@enhavo/app/ApplicationInterface";
+The widget is rendered by the vue component from the `component` option. It
+gets the widget data as `widget` property. Create the component in
+`assets/admin/components`, so it's registered automatically with the name
+`dashboard-widget-latest-products`.
 
-export default class ListWidget
-{
-    protected application: ApplicationInterface;
-
-    component: string;
-    label: string;
-    data: Array<string>;
-
-    constructor(application: ApplicationInterface)
-    {
-        this.application = application;
-    }
-}
-```
-
-### Create Factory
-
-Don\'t forget to fill in the path of your model at `YOUR_MODEL_PATH`!
-
-```ts
-import AbstractFactory from "@enhavo/dashboard/Widget/Factory/AbstractFactory";
-import ListWidget from "YOUR_MODEL_PATH";
-
-export default class ListWidgetFactory extends AbstractFactory
-{
-    createNew(): ListWidget {
-        return new ListWidget(this.application)
-    }
-}
-```
-
-Create Vue Component \-\-\-\-\-\-\-\-\-\-\-\-\--
-
-Don\'t forget to fill in the path of your model at `YOUR_MODEL_PATH`!
-
-```html
+```vue
+<!-- assets/admin/components/DashboardWidgetLatestProducts.vue -->
 <template>
-    <div>
-        <div class="label">{{ data.label }}</div>
-        <div class="data">
-            <div v-for="entry in data.data">{{ entry }}</div>
+    <div class="dashboard-widget" :class="'width-' + widget.width">
+        <div class="widget-content">
+            <div class="label">{{ widget.label }}</div>
+            <ul>
+                <li v-for="title in widget.titles">{{ title }}</li>
+            </ul>
         </div>
     </div>
 </template>
 
-<script lang="ts">
-    import {Component, Prop, Vue} from "vue-property-decorator";
-    import ListWidget from "YOUR_MODEL_PATH";
-
-    @Component
-    export default class ListWidgetComponent extends Vue
-    {
-        name: 'list-widget';
-
-        @Prop()
-        data: ListWidget;
+<script setup lang="ts">
+const props = defineProps<{
+    widget: {
+        width: number,
+        label: string,
+        titles: string[],
     }
+}>()
 </script>
 ```
 
-### Register Component
-
-Don\'t forget to fill in the path of your component at
-`YOUR_COMPONENT_PATH`!
-
-Open `assets/enhavo/dashboard.ts` in your project, and add the following
-line before the Vue Loader call:
-
-```ts
-Application.getWidgetRegistry().register('list-widget', () => import('YOUR_COMPONENT_PATH'), new ListWidgetFactory(Application));
-```
-
-Your resulting file could look like this:
-
-```ts
-import Application from "@enhavo/dashboard/DashboardApplication";
-import DashboardWidgetsRegistryPackage from "./registry/dashboard-widgets";
-import ListWidgetFactory from "@enhavo/dashboard/Widget/Factory/ListWidgetFactory";
-
-Application.getWidgetRegistry().registerPackage(new DashboardWidgetsRegistryPackage(Application));
-Application.getWidgetRegistry().register('list-widget', () => import('YOUR_COMPONENT_PATH'), new ListWidgetFactory(Application));
-Application.getVueLoader().load(() => import("@enhavo/dashboard/Widget/Components/ApplicationComponent.vue"));
-```
+All values from `createViewData` are set on the widget model. The default
+model `BaseDashboardWidget` is enough here, because our widget doesn't need
+any logic in the frontend. If you need one, create a class that extends
+`AbstractDashboardWidget`, register it in `assets/admin/container.di.yaml`
+with the tag `enhavo_dashboard.widget` and set the `model` option to its
+class name.
 
 ### Add To Configuration
 
-To add the widget, add the following code to the configuration:
+Finally add the widget to the dashboard:
 
 ```yaml
+# config/packages/enhavo_dashboard.yaml
 enhavo_dashboard:
     widgets:
-        latest_articles:
-            type: list
-            label: Latest Articles
-            provider:
-                type: repository
-                repository: enhavo_article.repository.article
-                method: findLatestTitles
+        latest_products:
+            type: latest_products
+            limit: 10
+            width: 6
 ```
 
-### Optional: Add Repository Method
+All widgets share these options:
 
-Obviously, you need to add the respective method to your repository, if
-you want to use the repository provider.
+| Option       | Description                                          |
+|--------------|------------------------------------------------------|
+| `width`      | Width of the widget in a 12 column layout, default `4` |
+| `permission` | Role that is needed to see the widget                |
+| `enabled`    | Set to `false` to hide the widget                    |

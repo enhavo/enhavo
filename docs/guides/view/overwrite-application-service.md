@@ -1,56 +1,47 @@
-## Overwrite application service
+## Overwrite service
 
-In some cases you want to add your own logic or replace the default one.
-If this logic is in a service that is loaded by the application, you can
-just overwrite this service and change it to your needs. Just follow
-these steps.
+The logic of the admin frontend is located in services of the JavaScript
+dependency injection container. You can replace any service by defining a
+service with the same name in your `container.di.yaml`.
+
+In this example we change the `FlashMessenger`, so messages are shown longer.
 
 ### Create service
 
-Create your own service and extend from the old one
+Create your own class and extend from the original one.
 
-```typescript
-// assets/enhavo/lib/MyView.ts
+```ts
+// assets/admin/lib/FlashMessenger.ts
+import {FlashMessage, FlashMessenger as BaseFlashMessenger} from "@enhavo/app/flash-message/FlashMessenger";
 
-import View from '@enhavo/app/View';
-
-export default class MyView extends View
+export class FlashMessenger extends BaseFlashMessenger
 {
-    // ... overwrite or add function
-}
-```
-
-### Create application
-
-Create your application class and extend from the old. Just replace the
-services you want by overwriting the parent methods.
-
-```typescript
-// assets/enhavo/lib/MyApplication.ts
-
-import Application from "@enhavo/app/Application";
-import MyView from "./MyView"
-
-export default class MyApplication extends Application
-{
-    public getView()
+    public addMessage(message: FlashMessage)
     {
-        if(this.view == null) {
-            this.view = new MyView(this.getDataLoader().load()['view']);
-            this.view.setEventDispatcher(this.getEventDispatcher());
-        }
-        return this.view;
+        message.ttl = 10;
+        super.addMessage(message);
     }
 }
 ```
 
-### Use application
+### Overwrite definition
 
-Replace your the default application with your own one by changing the
-import statement
+Redefine the service with the name of the original one. The definition is
+replaced completely, so copy the arguments and tags of the original
+definition, which you find in the `services` directory of the package.
 
-```typescript
-// assets/enhavo/view.ts
-
-import Application from "./lib/MyApplication";
+```yaml
+# assets/admin/container.di.yaml
+services:
+    '@enhavo/app/flash-message/FlashMessenger':
+        from: './lib/FlashMessenger'
+        import: FlashMessenger
+        arguments:
+            - '@enhavo/app/frame/FrameManager'
+        tags:
+            - { name: vue.service, service: 'flashMessenger', reactive: true }
 ```
+
+Now every service that uses the `FlashMessenger` gets your class. See
+[dependency injection](/book/packages/dependency-injection/index) for all
+options.

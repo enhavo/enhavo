@@ -1,7 +1,3 @@
-# Contact
-
-::: warning
-This article is outdated and may contain information that are not in use anymore
-:::
+# Contact guide
 
 <!--@include: ./add-contact-form.md -->

@@ -9,15 +9,16 @@ enhavo_dashboard:
         article_number:
             type: number
             label: Total Articles
-            provider:
-                type: total
-                repository: enhavo_article.repository.article
+            repository: enhavo_article.article
+            repository_method: findAll
 ```
 
 In the example above, the widget key is `article_number`. The widget
-type is `number` (you could use any other widget type as well). You can
-configure the label shown with the `label` attribute.
+type is `number`. You can configure the label shown with the `label` attribute.
 
-To configure the provider, add the type and all necessary options.
+The `number` widget calls `repository_method` on the `repository`, which is
+the name of a resource or the id of a public service. Use
+`repository_arguments` to pass arguments to the method. If the result is an
+array or countable, the number of items is shown.
 
-See all possible options in our reference.
+To create your own widget, see the [dashboard widget guide](/guides/dashboard-widget/index).

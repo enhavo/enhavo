@@ -1,9 +1,16 @@
-## Add icon to enhavo
+## Add icon
 
-To add a icon to enhavo you simple need to put your svg icon into the
-`assets/enhavo/icons` directory
+To add an icon, put the svg file into the `inputDir` of your font. The
+filename without extension is the name of the icon.
 
-    assets/enhavo
-    └── icons
-        ├── circle.svg
-        └── square.svg
+```
+assets/theme
+├── icons
+│   ├── circle.svg
+│   └── square.svg
+└── vite.config.js
+```
+
+While the vite dev server is running, the font is regenerated automatically
+when you add or change an icon. For production, the font is generated with
+`yarn build`.

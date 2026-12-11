@@ -44,7 +44,7 @@ Structured Data output:
 
 ```php
 [
-    "@context": "http://schema.org"
+    "@context" => "http://schema.org",
     "@type" => "BlogPosting",
     "headline" => "Lorem ipsum",
 ]
@@ -99,9 +99,9 @@ Structured Data output:
 
 ```php
 [
-        "@context" => "http://schema.org"
-        "@type" => "BlogPosting",
-        "image" => "https://domain.tld/media/format/article_wide/0f2396b/image.png",
+    "@context" => "http://schema.org",
+    "@type" => "BlogPosting",
+    "image" => "https://domain.tld/media/format/article_wide/0f2396b/image.png",
 ]
 ```
 
@@ -118,7 +118,7 @@ use Enhavo\Bundle\ContentBundle\Attribute\StructuredData; // [!code ++]
 class Article 
 {
     #[StructuredData('model')] // [!code ++]
-    public Author $image;
+    public Author $author;
     // ...
 }
 
@@ -127,7 +127,7 @@ class Article
 #[StructuredData('author', [ // [!code ++]
     'append_type' => 'BlogPosting',  // [!code ++]
     'append_property' => 'author' // [!code ++]
-])], // [!code ++]
+])] // [!code ++]
 class Author 
 {
     #[StructuredData('author', ['property' => 'name'])] // [!code ++]
@@ -169,11 +169,11 @@ Structured Data output:
 
 ```php
 [
-    "@context": "http://schema.org"
+    "@context" => "http://schema.org",
     "@type" => "BlogPosting",
     "author" => [
-        "@type" => "Author"
-        "name" => "Peter Pan"
+        "@type" => "Author",
+        "name" => "Peter Pan",
     ],
 ]
 ```
@@ -239,13 +239,15 @@ Structured Data output:
 
 ```php
 [
-    "@context": "http://schema.org"
-    "@type" => "BlogPosting",
-    // ...
-],
-[
-    "@context": "http://schema.org"
-    "@type" => "Image",
-    "url" => "https://domain.tld/media/file/0f2396b/image.png"
+    [
+        "@context" => "http://schema.org",
+        "@type" => "BlogPosting",
+        // ...
+    ],
+    [
+        "@context" => "http://schema.org",
+        "@type" => "Image",
+        "url" => "https://domain.tld/media/file/0f2396b/image.png",
+    ],
 ]
 ```

@@ -1,66 +1,63 @@
 ## Add block to entity
 
-If you want to use a block grid inside a entity you have to add the the
-`Enhavo\Bundle\BlockBundle\Model\NodeInterface` to target entity.
-
-First update your meta file of your entity.
-
-```yaml
-manyToOne:
-    content:
-        cascade: ['persist', 'refresh', 'remove']
-        targetEntity: Enhavo\Bundle\BlockBundle\Model\NodeInterface
-```
-
-And add a getter and setter function to the entity class. Set the
-property and type of the Node correctly. In this case the type is root,
-because it is the entry point of the block node tree. Property should be
-the member name where the Node is stored. This is important to browse
-through the node three later.
+To use blocks in your own entity, add a relation to a node. The node is the
+root of the block tree.
 
 ```php
-use Enhavo\Bundle\BlockBundle\Model\NodeInterface
+<?php
+// src/Entity/Product.php
 
-class MyEntity
+namespace App\Entity;
+
+use Doctrine\ORM\Mapping as ORM;
+use Enhavo\Bundle\BlockBundle\Model\NodeInterface;
+
+#[ORM\Entity(repositoryClass: ProductRepository::class)]
+class Product
 {
-    /**
-     * @param NodeInterface|null
-     */
-    private $content;
+    #[ORM\OneToOne(targetEntity: NodeInterface::class, cascade: ['persist', 'refresh', 'remove'])]
+    private ?NodeInterface $content = null;
 
     public function getContent(): ?NodeInterface
     {
         return $this->content;
     }
 
-    public function setContent(?NodeInterface $content)
+    public function setContent(?NodeInterface $content): void
     {
-        if($content) {
+        $this->content = $content;
+        if ($content) {
             $content->setType(NodeInterface::TYPE_ROOT);
             $content->setProperty('content');
+            $content->setResource($this);
         }
-        $this->content = $content;
-        return $this;
     }
+
+    // ...
 }
 ```
 
-And add a migration file and execute it to update your database schema.
+The setter is important. It marks the node as root and stores where the node
+belongs to, so enhavo can browse the tree later.
 
-To show the block form, you need add the
-`Enhavo\Bundle\BlockBundle\Form\Type\BlockNodeType` to your form
-builder.
+Now add the `BlockNodeType` to your form.
 
 ```php
 use Enhavo\Bundle\BlockBundle\Form\Type\BlockNodeType;
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\FormBuilderInterface;
 
-class MyEntityType extends AbstractType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options)
-    {
-        $builder->add('content', BlockNodeType::class);
-    }
-}
+$builder->add('content', BlockNodeType::class, [
+    'label' => 'Content',
+]);
 ```
+
+By default, all configured blocks can be selected. Use `item_groups` to
+allow only blocks of some groups, or `items` to allow only some blocks.
+
+```php
+$builder->add('content', BlockNodeType::class, [
+    'item_groups' => ['content'],
+]);
+```
+
+Create a migration for the new column. To render the blocks on the website,
+see [rendering](/book/bundles/block-bundle/index).

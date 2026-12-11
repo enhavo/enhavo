@@ -1,230 +1,98 @@
-## Adding Media File to a resource
+## Add media file to a resource
 
-The entity `File` in `EnhavoMediaBundle` is enhavo\'s way of handling
-user uploaded files like images or documents. This is a guide on how to
-add attached files to your resource.
+The `File` entity of the `EnhavoMediaBundle` handles uploaded files like
+images or documents. In this guide we add a picture and a gallery to a
+product.
 
-1)  Adding a single attached file to a resource
-2)  Adding a collection of attached files to a resource
-3)  Saving additional information about each file
-4)  Showing an information field above the file form element
+### Single file
 
-### Adding a single attached file to a resource
-
-To add a single attached file to our resource, first we have to add it
-to our Doctrine definition. We should use the oneToOne relation, because
-this way we can use the *orphanRemoval* parameter to automatically clean
-up attached files if our resource gets deleted.
-
-```yaml
-manyToOne:
-    file:
-        cascade: ['persist', 'refresh']
-        targetEntity: Enhavo\Bundle\MediaBundle\Model\FileInterface
-```
-
-We also have to add the member variable as well as getter/setter to our
-Entity class, of course.
+Add a `ManyToOne` relation to the `FileInterface`.
 
 ```php
 use Enhavo\Bundle\MediaBundle\Model\FileInterface;
 
-class MyResource implements ResourceInterface
+#[ORM\ManyToOne(targetEntity: FileInterface::class, cascade: ['persist', 'refresh'])]
+#[ORM\JoinColumn(onDelete: 'SET NULL')]
+private ?FileInterface $picture = null;
+
+public function getPicture(): ?FileInterface
 {
+    return $this->picture;
+}
 
-    ...
-
-    /**
-     * @var FileInterface
-     */
-    protected $file;
-
-    /**
-     * Set file
-     *
-     * @param $file FileInterface|null
-     */
-    public function setFile(FileInterface $file = null)
-    {
-        $this->file = $file;
-    }
-
-    /**
-     * Get file
-     *
-     * @return FileInterface|null
-     */
-    public function getFile()
-    {
-        return $this->file;
-    }
-
-    ...
+public function setPicture(?FileInterface $picture): void
+{
+    $this->picture = $picture;
+}
 ```
 
-Now for the user to be able to upload files, we can use the form type
-`enhavo_files` in our form. For a single file we need to set the
-parameter *multiple* to false.
+In the form use the `MediaType` with `multiple` set to `false`.
 
 ```php
-$builder->add('file', 'enhavo_files', array(
-    'label' => 'form.label.file',
-    'translation_domain' => 'AcmeMyResourceBundle',
-    'multiple' => false
-));
+use Enhavo\Bundle\MediaBundle\Form\Type\MediaType;
+
+$builder->add('picture', MediaType::class, [
+    'label' => 'Picture',
+    'multiple' => false,
+]);
 ```
 
-That\'s it, now the resource has an attached file.
+### Multiple files
 
-### Adding a collection of attached files to a resource
-
-Maybe we don\'t want a single attached file, but any number of files,
-e.g. for pictures in a gallery. To do so, instead of a OneToOne
-relationship, we use a ManyToMany relationship in our Doctrine
-definition. We also add the *onDelete: cascade* option to the join
-tables columns to automatically clean up any attached files if the
-resource gets deleted.
+For multiple files, use a `ManyToMany` relation with its own join table. Add
+`onDelete: 'CASCADE'` to the join columns, so the entries are removed if the
+product or the file is deleted.
 
 ::: warning Note
-Don\'t use a OneToMany relationship! It will cause doctrine to generate
-a foreign key column in the entity_file table, thus losing the loose
-coupling between `File` and its parents and potentially causing problems
-with other resources using `File`.
+Don't use a `OneToMany` relation! It would add a foreign key column to the
+file table and every entity using files would add another one.
 :::
 
-```yaml
-manyToMany:
-    files:
-        cascade: ['persist', 'refresh', 'remove']
-        targetEntity: Enhavo\Bundle\MediaBundle\Model\FileInterface
-        joinTable:
-            name: acme_myresource_files
-            joinColumns:
-                myresource_id:
-                    referencedColumnName: id
-                    onDelete: cascade
-            inverseJoinColumns:
-                file_id:
-                    referencedColumnName: id
-                    onDelete: cascade
-```
-
-We also add the member variable as well as getter/setter to our Entity
-class.
-
 ```php
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Enhavo\Bundle\MediaBundle\Model\FileInterface;
 
-class MyResource implements ResourceInterface
+#[ORM\ManyToMany(targetEntity: FileInterface::class, cascade: ['persist', 'refresh', 'remove'])]
+#[ORM\JoinTable(name: 'app_product_gallery')]
+#[ORM\JoinColumn(name: 'product_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
+#[ORM\InverseJoinColumn(name: 'file_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
+#[ORM\OrderBy(['order' => 'ASC'])]
+private Collection $gallery;
+
+public function __construct()
 {
+    $this->gallery = new ArrayCollection();
+}
 
-    ...
+public function getGallery(): Collection
+{
+    return $this->gallery;
+}
 
-    /**
-     * @var ArrayCollection
-     */
-    protected $files;
+public function addGallery(FileInterface $file): void
+{
+    $this->gallery->add($file);
+}
 
-    public function __construct()
-    {
-        $this->files = new ArrayCollection();
-    }
-
-    /**
-     * Get files
-     *
-     * @return \Doctrine\Common\Collections\Collection
-     */
-    public function getFiles()
-    {
-        return $this->files;
-    }
-
-    /**
-     * Add file
-     *
-     * @param FileInterface $file
-     */
-    public function addFile(FileInterface $file)
-    {
-        $this->files[] = $file;
-    }
-
-    /**
-     * Remove file
-     *
-     * @param FileInterface $file
-     */
-    public function removeFile(FileInterface $file)
-    {
-        $this->files->removeElement($file);
-    }
-
-    ...
+public function removeGallery(FileInterface $file): void
+{
+    $this->gallery->removeElement($file);
+}
 ```
 
-Again in the resources form definition, we use the form type
-`enhavo_files`. But this time we set the parameter *multiple* to true.
-Since this is the default value of the parameter, we can omit it as
-well.
+`multiple` is `true` by default, so you don't need to set it.
 
 ```php
-$builder->add('files', 'enhavo_files', array(
-    'label' => 'form.label.file',
-    'translation_domain' => 'AcmeMyResourceBundle',
-    'multiple' => true
-));
+$builder->add('gallery', MediaType::class, [
+    'label' => 'Gallery',
+]);
 ```
 
-Now the file has multiple attached files.
+### Configure the form
 
-### Saving additional information about each file
-
-The `File` type allows us to save additional information about each
-uploaded file. These are saved in the member variable `parameters` as
-key-value pairs.
-
-To allow the user to edit this information, we define the fields in our
-resources form definition.
-
-```php
-$builder->add('file', 'enhavo_files', array(
-    'label' => 'form.label.file',
-    'translation_domain' => 'AcmeMyResourceBundle',
-    'fields' => array(
-        'title' => array(
-            'label' => 'media.form.label.title',
-            'translationDomain' => 'EnhavoMediaBundle'
-        ),
-        'alt_tag' => array(
-            'label' => 'media.form.label.alt_tag',
-            'translationDomain' => 'EnhavoMediaBundle'
-        ),
-        'my_parameter' => array(
-            'label' => 'myresource.form.label.my_parameter',
-            'translationDomain' => 'AcmeMyResourceBundle'
-        )
-    )
-));
-```
-
-The fields *title* and *alt_tag* are the default values that will be
-added if the parameter *fields* is omitted.
-
-### Showing an information field above the file form element
-
-We can add additional information for the user to the form element of
-type `enhavo_files` by setting the optional parameter `information`.
-It\'s a simple array, and the contents will be displayed as a bulletin
-list above the thumbnails.
-
-```php
-$builder->add('file', 'enhavo_files', array(
-    'label' => 'form.label.file',
-    'translation_domain' => 'AcmeMyResourceBundle',
-    'information' => array(
-        'Upload your cute cat pictures here',
-        'No dogs allowed'
-    )
-));
-```
+The `MediaType` uses the `default` configuration, which defines e.g. the
+actions for each file and the fields for additional information like the
+alt text. You can change the configuration or add your own and use it with
+the `config` option. See [form type](/book/bundles/media-bundle/index) for
+all options.

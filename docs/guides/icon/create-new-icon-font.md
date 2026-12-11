@@ -1,54 +1,51 @@
 ## Create new icon font
 
-To create a new icon font, you need to only create a js font file (must
-end with `.font.js`), e.g. `myfont.font.js`. Define relative to this
-file where your icons are stored and give it a font name
+Enhavo generates icon fonts from svg files with the `fantasticon` vite
+plugin. The admin already has an icon font with the
+[Material icons](https://fonts.google.com/icons), so you can use their names
+in options like `icon: shopping_cart`.
+
+For your theme, you can generate your own icon font. Add the plugin to the
+`vite.config.js` of your theme:
 
 ```js
-// assets/theme/fonts/myfont.font.js
+// assets/theme/vite.config.js
+import path from 'node:path'
+import {fantasticon} from "@enhavo/framework/vite/fantasticon-plugin/plugin.js";
 
-module.exports = {
-    'files': [
-        '../icons/*.svg'
+export default defineConfig({
+    plugins: [
+        // ... other plugins
+        fantasticon({
+            name: 'theme-icon',
+            prefix: 'theme-icon',
+            inputDir: path.resolve(import.meta.dirname, 'icons'),
+            outputDir: path.resolve(import.meta.dirname, '../../public/build/theme'),
+        }),
     ],
-    'fontName': 'myfont-icons',
-    'classPrefix': 'icon-',
-    'baseSelector': '.icon',
-    'types': ['eot', 'woff', 'woff2', 'ttf', 'svg'],
-    'fileName': 'fonts/[fontname].[hash].[ext]',
-};
+    // ...
+})
 ```
 
-Now put your svg icons in the defined directory.
+| Option      | Description                                         |
+|-------------|-----------------------------------------------------|
+| `name`      | Name of the font                                    |
+| `prefix`    | Prefix of the css classes                           |
+| `inputDir`  | Directory with your svg icons                       |
+| `outputDir` | Directory where the font files are written on build |
+| `codepoints`| Fixed codepoints for your icons, see below          |
 
-    theme
-    ├── fonts
-    │   ├── myfont.font.js
-    ├── icons
-    │   ├── circle.svg
-    │   └── square.svg
-    └── base.js
-
-To include the font to your project, you need to import it to your
-entrypoint.
+Import the font in your entrypoint. The name after `fantasticon:` must match
+the `name` option.
 
 ```js
-// assets/theme/base.js
-
-import '.fonts/myfont.font.js'
+// assets/theme/entrypoints/main.js
+import "fantasticon:theme-icon";
 ```
 
-If you build your assets with webpack, the font and css file will be
-stored automatically to the build directory. Now you can use the icon
-font inside your html.
+Now you can use the icons in your templates with the prefix and the filename
+of the svg.
 
 ```html
-<span class="icon icon-circle"></span>
-```
-
-To get a html preview of all your icons you can generate the it with
-following command
-
-```bash
-$ yarn webfonts:generate --file assets/theme/fonts/myfont.font.js
+<span class="theme-icon-circle"></span>
 ```

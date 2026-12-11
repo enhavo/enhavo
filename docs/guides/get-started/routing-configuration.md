@@ -61,7 +61,9 @@ These base configurations already contain the default actions, like
 create and filter in the list, save and delete in the edit view and a
 batch action to delete multiple products at once.
 
-The `width` of the columns is based on a 12 column layout.
+The `width` of the columns is based on a 12 column layout. The price is
+shown in cents here. To show it as currency, you can write your own column
+type, see the [column guide](/guides/column/index).
 
 ### Generate routes
 
@@ -73,7 +75,7 @@ The admin needs two kinds of routes for our resource:
 Enhavo has a maker command which generates both:
 
 ```bash
-$ docker compose exec app bin/console make:enhavo:routing app.product
+$ bin/console make:enhavo:routing app.product
 
  created: config/routes/admin/product.yaml
  created: config/routes/admin_api/product.yaml
@@ -110,12 +112,11 @@ admins see every entry.
 
 ### Finished
 
-Now we have done all steps to add our own model to enhavo. Start your
-containers if they are not running and clear the cache:
+Now we have done all steps to add our own model to enhavo. Clear the
+cache:
 
 ```bash
-$ docker compose up -d
-$ docker compose exec app bin/console cache:clear
+$ bin/console cache:clear
 ```
 
 See the result in your browser under `http://localhost:8080/admin`. You

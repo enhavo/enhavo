@@ -1,90 +1,96 @@
 ## Add batch action
 
-::: note
-::: title
-Note
-:::
+Batch actions run on multiple resources at once. The user selects the rows
+in the list and chooses the batch action from the dropdown. Every grid that
+extends `enhavo_resource.grid` has the batch action `delete` by default.
 
-This article outdated and may contain information that are not in use
-anymore
-:::
+In this example we add a batch action that publishes all selected products.
+We assume the product has a boolean property `public` with a setter.
 
-All bundles have the batch action \"delete\" by default. Here we will
-add an additional custom batch action by using the page bundles
-*publish* action as an example.
+### Create Batch Type
 
-### Configure route
+Create a class that extends `AbstractBatchType`. The `execute` method gets the
+ids of the selected resources and the repository of the grid resource.
 
-First we will have to define the new batch action in the table route.
+```php
+<?php
+// src/Batch/PublishBatchType.php
 
-The section batch_actions already has the delete action defined by
-default. If we edit this default value by manually adding it to the
-route, the new setting will replace the default actions including
-delete. Therefore we also have to add the delete action again, or else
-it will disappear.
+namespace App\Batch;
 
-``` yaml
-enhavo_page_page_table:
-    ...
-    defaults:
-        ...
-        _viewer:
-            ...
-            table:
-                batch_actions:
-                    delete:
-                        label: table.batch.action.delete
-                        confirm_message: table.batch.message.confirm.delete
-                        translation_domain: EnhavoAppBundle
-                        permission: ROLE_ENHAVO_PAGE_PAGE_DELETE
-                        position: 0
-                    publish:                                                        # Canonical name of the action
-                        label: page.batch.action.publish                            # Text in the dropdown menu
-                        confirm_message: page.batch.message.confirm.publish         # Confirm message that appears in a popup when the action is submitted
-                        translation_domain: EnhavoPageBundle                        # Translation domain of label and confirm_message, default: current bundle
-                        permission: ROLE_ENHAVO_PAGE_PAGE_EDIT                      # Security permission needed to run this action, default: ~ (for always usable)
-                        position: 1                                                 # Lower numbers mean higher position in the dropdown menu, default: ~ (add at the bottom)
-                columns:
-                    ...
-```
+use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\EntityRepository;
+use Enhavo\Bundle\ApiBundle\Data\Data;
+use Enhavo\Bundle\ApiBundle\Endpoint\Context;
+use Enhavo\Bundle\ResourceBundle\Batch\AbstractBatchType;
+use Symfony\Component\OptionsResolver\OptionsResolver;
 
-**Note**: If a user doesn\'t have the necessary security permission to
-run a batch action, it will not be displayed in his batch action
-dropdown either. If there\'s no allowed action for the current user,
-checkboxes and dropdown menu will not be visible at all.
-
-### Add action
-
-Now we need to add the code that will be run once the batch action has
-been submitted.
-
-To do this, we add a function to our resource\'s controller. The name of
-the function must be *batchAction* followed by the canonical name of the
-action. In our case, the name is *batchActionPublish*.
-
-``` php
-public function batchActionPublish($resources)
+class PublishBatchType extends AbstractBatchType
 {
-    $this->isGrantedOr403('edit');
-    $em = $this->get('doctrine.orm.entity_manager');
-    /** @var Page $page */
-    foreach ($resources as $page) {
-        if (!$page->getPublic()) {
-            $page->setPublic(true);
-            $em->persist($page);
-        }
+    public function __construct(
+        private readonly EntityManagerInterface $em,
+    ) {
     }
-    $em->flush();
 
-    return true;
+    public function execute(array $options, array $ids, EntityRepository $repository, Data $data, Context $context): void
+    {
+        foreach ($ids as $id) {
+            $product = $repository->find($id);
+            $product?->setPublic(true);
+        }
+
+        $this->em->flush();
+    }
+
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $resolver->setDefaults([
+            'label' => 'Publish',
+            'confirm_message' => 'Do you really want to publish the selected products?',
+        ]);
+    }
+
+    public static function getName(): ?string
+    {
+        return 'publish';
+    }
 }
 ```
 
-The function will get an unsorted array of the selected resources as
-parameter. It should return *false* if an error occurred and *true*
-otherwise.
+The type is registered automatically, because `autoconfigure` is enabled for
+all classes in `src`.
 
-**Note**: You can change the behaviour of the delete batch action by
-overriding *batchActionDelete* in your controller.
+### Add to grid
 
-All done, we now have a working custom batch action.
+Add the batch action to your grid under `batches`.
+
+```yaml
+# config/resources/product.yaml
+enhavo_resource:
+    grids:
+        app.product:
+            batches:
+                publish:
+                    type: publish
+                    permission: ROLE_APP_PRODUCT_UPDATE
+                    position: 10
+```
+
+The batches are merged with the ones from `enhavo_resource.grid`, so the
+`delete` batch action is still available.
+
+All batch types share these options:
+
+| Option               | Description                                                              |
+|----------------------|--------------------------------------------------------------------------|
+| `label`              | The text in the dropdown                                                 |
+| `confirm_message`    | If set, the user has to confirm this message before the batch is executed |
+| `translation_domain` | Translation domain for `label` and `confirm_message`                     |
+| `permission`         | Role that is needed to see and execute the batch action                  |
+| `enabled`            | Set to `false` to disable the batch action                               |
+| `position`           | Order in the dropdown                                                    |
+
+::: tip
+The grid needs a batch route, which is generated by `make:enhavo:routing`.
+It points to the `resource_batch` endpoint, which executes the batch action.
+:::

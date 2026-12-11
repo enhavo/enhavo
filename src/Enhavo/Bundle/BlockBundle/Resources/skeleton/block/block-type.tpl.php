@@ -16,7 +16,7 @@ class <?php echo $definition->getCamelName(); ?>Type extends AbstractBlockType
             'form' => <?php echo $definition->getCamelName(); ?>FormType::class,
             'template' => '<?php echo $definition->getTemplateFileName(); ?>',
             'label' => '<?php echo $definition->getLabel(); ?>',
-            'translationDomain' => <?php echo $definition->getTranslationDomain() ? "'".$definition->getTranslationDomain()."'" : 'null'; ?>,
+            'translation_domain' => <?php echo $definition->getTranslationDomain() ? "'".$definition->getTranslationDomain()."'" : 'null'; ?>,
             'groups' => <?php echo $definition->getGroupsString() ? $definition->getGroupsString() : '[]'; ?>
         ]);
     }

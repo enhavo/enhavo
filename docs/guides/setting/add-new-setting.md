@@ -1,26 +1,103 @@
 ## Add new setting
 
-
-First add a file in your config directory under Resources and name it
-`setting.yml`. Each setting has a single key followed by configuration
-for this specific setting. You yaml file can look like following file:
+Settings are values that an admin user can change, but that are not part of a
+resource, e.g. the phone number in the footer of your website. You define
+them in `config/packages/enhavo_setting.yaml`. Each setting has a unique key
+and a type.
 
 ```yaml
-project.start_date
-    label: project.label.start_date
-    type: date
-    translationDomain: ProjectBundle
+# config/packages/enhavo_setting.yaml
+enhavo_setting:
+    settings:
+        company.phone:
+            type: string
+            label: Phone
+            group: company
+        company.address:
+            type: text
+            label: Address
+            group: company
+        company.logo:
+            type: media
+            label: Logo
+            group: company
+        shop.open:
+            type: boolean
+            label: Shop is open
+            default: true
 ```
 
-### Possibles types
+After you added a setting, it must be created in the database once. Run the
+init command, which creates all missing settings:
 
-| Type       | Description      |
-|------------|------------------|
-| text       | Text             |
-| boolean    | Boolean          |
-| file       | Single File      |
-| files      | Multiple Files   |
-| wysiwyg    | Text editor      |
-| date       | Date             |
-| datetime   | Date with time   |
+```bash
+$ bin/console enhavo:init
+```
 
+### Options
+
+All setting types have these options:
+
+| Option               | Description                                              |
+|----------------------|----------------------------------------------------------|
+| `label`              | The label in the admin, the key is used if not set       |
+| `translation_domain` | Translation domain for the label                         |
+| `group`              | Settings with the same group are shown together           |
+| `default`            | Initial value, when the setting is created               |
+
+### Types
+
+| Type       | Description                                                    |
+|------------|----------------------------------------------------------------|
+| `string`   | Single line text                                               |
+| `text`     | Multi line text, use the option `wysiwyg: true` for an editor  |
+| `boolean`  | Yes or no                                                      |
+| `integer`  | Integer number                                                 |
+| `float`    | Float number                                                   |
+| `currency` | Amount of money                                                |
+| `datetime` | Date with time                                                 |
+| `media`    | A file, use the option `multiple: true` for multiple files     |
+| `entity`   | A reference to an entity, set the entity with the option `class` |
+
+### Use setting
+
+In twig, use the function `setting` with the key.
+
+```twig
+<a href="tel:{{ setting('company.phone') }}">{{ setting('company.phone') }}</a>
+```
+
+In PHP, use the `SettingManager` service.
+
+```php
+use Enhavo\Bundle\SettingBundle\Setting\SettingManager;
+
+class FooterService
+{
+    public function __construct(
+        private readonly SettingManager $settingManager,
+    ) {
+    }
+
+    public function getPhone(): ?string
+    {
+        return $this->settingManager->getValue('company.phone');
+    }
+}
+```
+
+### Add to menu
+
+The settings are edited in the admin under the menu entry of type `setting`.
+To show only the settings of one group, use the `group` option. So you can
+add a menu entry for each group.
+
+```yaml
+# config/packages/enhavo_app.yaml
+enhavo_app:
+    menu:
+        company:
+            type: setting
+            label: Company
+            group: company
+```

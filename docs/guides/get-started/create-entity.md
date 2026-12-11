@@ -113,14 +113,14 @@ compare your mapping with the current database and generate a migration
 with the needed SQL statements:
 
 ```bash
-$ docker compose exec app bin/console doctrine:migrations:diff
+$ bin/console doctrine:migrations:diff
 ```
 
 The migration is created in the `migrations` directory. Check it and
 execute it with:
 
 ```bash
-$ docker compose exec app bin/console doctrine:migrations:migrate
+$ bin/console doctrine:migrations:migrate
 ```
 
 Commit the migration files together with your code. That way every

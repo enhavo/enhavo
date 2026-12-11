@@ -1,78 +1,77 @@
 ## Extend block
 
-Sometimes a block don\'t have all the properties you need. So you want
-to extend a enhavo block. This is of course possible. You just need to
-create a entity block class with the doctrine meta data and create a
-listener that will register the extension meta data to doctrine. At the
-end you need to configure the current block configuration to use your
-extended class.
+Sometimes a block from enhavo doesn't have all the properties you need. You
+can extend it with single table inheritance, like any other entity.
 
 ### Create custom block
 
-Create your custom Block class. If you use yaml or xml for your doctrine
-meta data you need to create a separate meta file. If you use
-annotations just add doctrine annotations to your entity class.
-
 ```php
+<?php
+// src/Entity/Block/TextBlock.php
+
 namespace App\Entity\Block;
 
-class TextBlock extends Enhavo\Bundle\BlockBundle\Model\TextBlock
+use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
+
+#[ORM\Entity]
+class TextBlock extends \Enhavo\Bundle\BlockBundle\Model\Block\TextBlock
 {
-    // add your custom properties and functions
+    #[ORM\Column(type: 'string', nullable: true)]
+    #[Groups(['endpoint.block'])]
+    private ?string $anchor = null;
+
+    // ... getter and setter
 }
 ```
 
-### Add extend listener
+### Extend doctrine
 
-Add a doctrine extend listener as a service to the dependency injection
-container. You have to define the class you want to extend from and the
-class which extends. This step is needed because you can\'t add the meta
-data for extension to the enhavo TextBlock because you can\'t change the
-vendor files. This Listener will hook into doctrine and set all
-configuration to make a single table inheritance.
+Tell the `EnhavoDoctrineExtensionBundle` which class you extend.
 
 ```yaml
-# config/services.yaml
-
-app.block.text.extend_listener:
-    class: Enhavo\Bundle\AppBundle\EventListener\DoctrineExtendListener
-    arguments:
-        - Enhavo\Bundle\BlockBundle\Model\Block\TextBlock
-        - App\Entity\Block\TextBlock
-        - true
-    tags:
-        - { name: doctrine.event_subscriber, connection: default }
+# config/packages/enhavo_doctrine_extension.yaml
+enhavo_doctrine_extension:
+    metadata:
+        App\Entity\Block\TextBlock:
+            extends: Enhavo\Bundle\BlockBundle\Model\Block\TextBlock
+            discrName: 'app'
 ```
 
-### Extend the current form
+### Extend the form
 
-You have to create a form for your custom block. Use the `getParent` to
-extend the default form. Otherwise you have to redefine all properties
-inside `buildForm`.
+Create a form type with the original form as parent, so you only need to add
+your new fields.
 
 ```php
+<?php
+// src/Form/Type/Block/TextBlockType.php
+
 namespace App\Form\Type\Block;
 
+use App\Entity\Block\TextBlock;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
-use App\Entity\Block\TextBlock;
 
 class TextBlockType extends AbstractType
 {
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        // ... add your property types
-    }
-
-    public function configureOptions(OptionsResolver $resolver)
-    {
-        $resolver->setDefaults([
-            'data_class' => TextBlock::class
+        $builder->add('anchor', TextType::class, [
+            'label' => 'Anchor',
         ]);
     }
 
-    public function getParent()
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $resolver->setDefaults([
+            'data_class' => TextBlock::class,
+        ]);
+    }
+
+    public function getParent(): string
     {
         return \Enhavo\Bundle\BlockBundle\Form\Type\TextBlockType::class;
     }
@@ -81,16 +80,15 @@ class TextBlockType extends AbstractType
 
 ### Change block configuration
 
-Change the block configuration and use your custom classes.
+Use your classes in the block configuration. All options of the block type
+can be overwritten here.
 
 ```yaml
-# config/packages/enhavo.yaml
-
+# config/packages/enhavo_block.yaml
 enhavo_block:
     blocks:
         text:
             type: text
             model: App\Entity\Block\TextBlock
             form: App\Form\Type\Block\TextBlockType
-            repository: App\Entity\Block\TextBlock
 ```
