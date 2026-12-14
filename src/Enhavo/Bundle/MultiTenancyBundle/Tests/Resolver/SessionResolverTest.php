@@ -47,9 +47,9 @@ class SessionResolverTest extends TestCase
     public function testResolver()
     {
         $tenantOne = new Tenant();
-        $tenantOne->setKey('one');
+        $tenantOne->key = 'one';
         $tenantTwo = new Tenant();
-        $tenantTwo->setKey('two');
+        $tenantTwo->key = 'two';
 
         $dependencies = $this->createDependencies();
         $dependencies->provider->expects($this->once())->method('getTenants')->willReturn([$tenantOne, $tenantTwo]);
@@ -63,9 +63,9 @@ class SessionResolverTest extends TestCase
     public function testResolverNotFound()
     {
         $tenantOne = new Tenant();
-        $tenantOne->setKey('one');
+        $tenantOne->key = 'one';
         $tenantTwo = new Tenant();
-        $tenantTwo->setKey('two');
+        $tenantTwo->key = 'two';
 
         $dependencies = $this->createDependencies();
         $dependencies->provider->expects($this->once())->method('getTenants')->willReturn([$tenantOne, $tenantTwo]);
@@ -79,9 +79,9 @@ class SessionResolverTest extends TestCase
     public function testResolverRoutePrefixOnly()
     {
         $tenantOne = new Tenant();
-        $tenantOne->setKey('one');
+        $tenantOne->key = 'one';
         $tenantTwo = new Tenant();
-        $tenantTwo->setKey('two');
+        $tenantTwo->key = 'two';
 
         $dependencies = $this->createDependencies();
         $dependencies->provider->expects($this->never())->method('getTenants');
@@ -96,9 +96,9 @@ class SessionResolverTest extends TestCase
     public function testResolverNotSet()
     {
         $tenantOne = new Tenant();
-        $tenantOne->setKey('one');
+        $tenantOne->key = 'one';
         $tenantTwo = new Tenant();
-        $tenantTwo->setKey('two');
+        $tenantTwo->key = 'two';
 
         $dependencies = $this->createDependencies();
         $dependencies->provider->expects($this->never())->method('getTenants');

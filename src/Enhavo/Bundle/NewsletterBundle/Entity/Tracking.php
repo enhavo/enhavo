@@ -23,20 +23,11 @@ class Tracking
      */
     private $id;
 
-    /**
-     * @var \DateTime
-     */
-    private $date;
+    public ?\DateTime $date = null;
 
-    /**
-     * @var Receiver
-     */
-    private $receiver;
+    public ?Receiver $receiver = null;
 
-    /**
-     * @var string
-     */
-    private $type;
+    public ?string $type = null;
 
     /**
      * @return int
@@ -53,35 +44,5 @@ class Tracking
     {
         $this->subscriber = new ArrayCollection();
         $this->date = new \DateTime();
-    }
-
-    public function getDate(): \DateTime
-    {
-        return $this->date;
-    }
-
-    public function setDate(\DateTime $date): void
-    {
-        $this->date = $date;
-    }
-
-    public function getReceiver(): Receiver
-    {
-        return $this->receiver;
-    }
-
-    public function setReceiver(Receiver $receiver): void
-    {
-        $this->receiver = $receiver;
-    }
-
-    public function getType(): string
-    {
-        return $this->type;
-    }
-
-    public function setType(string $type): void
-    {
-        $this->type = $type;
     }
 }

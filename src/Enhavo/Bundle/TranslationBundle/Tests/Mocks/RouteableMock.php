@@ -16,16 +16,5 @@ use Enhavo\Bundle\RoutingBundle\Model\RouteInterface;
 
 class RouteableMock extends TranslatableMock implements Routeable
 {
-    /** @var RouteInterface|null */
-    public $route;
-
-    public function getRoute(): ?RouteInterface
-    {
-        return $this->route;
-    }
-
-    public function setRoute(?RouteInterface $route): void
-    {
-        $this->route = $route;
-    }
+    public ?RouteInterface $route = null;
 }

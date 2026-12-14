@@ -43,9 +43,9 @@ class TenantManagerTest extends TestCase
     public function testGetTenant()
     {
         $tenantA = new Tenant();
-        $tenantA->setKey('de_DE');
+        $tenantA->key = 'de_DE';
         $tenantB = new Tenant();
-        $tenantB->setKey('de_GB');
+        $tenantB->key = 'de_GB';
         $tenants = [
             $tenantA,
             $tenantB,
@@ -72,9 +72,9 @@ class TenantManagerTest extends TestCase
     public function testGetTenants()
     {
         $tenantA = new Tenant();
-        $tenantA->setKey('de_DE');
+        $tenantA->key = 'de_DE';
         $tenantB = new Tenant();
-        $tenantB->setKey('de_GB');
+        $tenantB->key = 'de_GB';
         $tenants = [
             $tenantA,
             $tenantB,

@@ -46,7 +46,7 @@ class AssignResolver implements ResolverInterface
             return null;
         }
         foreach ($this->provider->getTenants() as $tenant) {
-            if ($tenant->getKey() === $this->assignedKey) {
+            if ($tenant->key === $this->assignedKey) {
                 return $tenant;
             }
         }

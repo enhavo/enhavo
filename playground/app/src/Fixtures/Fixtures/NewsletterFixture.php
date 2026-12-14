@@ -21,8 +21,8 @@ class NewsletterFixture extends AbstractFixture
     {
         /** @var Newsletter $newsletter */
         $newsletter = $this->container->get('enhavo_newsletter.factory.newsletter')->createNew();
-        $newsletter->setSlug($args['slug']);
-        $newsletter->setSubject($args['subject']);
+        $newsletter->slug = $args['slug'];
+        $newsletter->subject = $args['subject'];
         $newsletter->addGroup($this->createGroup($args['group']));
         $newsletter->setContent($this->createContent($args['content']));
 
@@ -35,8 +35,8 @@ class NewsletterFixture extends AbstractFixture
     {
         /** @var Group $group */
         $group = $this->container->get('enhavo_newsletter.factory.group')->createNew();
-        $group->setName($args['name']);
-        $group->setCode($args['code']);
+        $group->name = $args['name'];
+        $group->code = $args['code'];
 
         return $group;
     }

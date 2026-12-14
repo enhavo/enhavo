@@ -13,15 +13,10 @@ namespace Enhavo\Bundle\MultiTenancyBundle\Model;
 
 interface TenantInterface
 {
-    public function getKey(): string;
-
-    public function getName(): string;
-
-    public function getRole(): string;
-
-    public function getBaseUrl(): string;
-
-    public function getDomains(): array;
-
-    public function getLocale(): ?string;
+    public ?string $key { get; }
+    public ?string $name { get; }
+    public ?string $role { get; }
+    public ?string $baseUrl { get; }
+    public array $domains { get; }
+    public ?string $locale { get; }
 }

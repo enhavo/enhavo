@@ -14,8 +14,6 @@ namespace Enhavo\Bundle\CalendarBundle\Import;
 use Enhavo\Bundle\CalendarBundle\Entity\Appointment;
 use ICal\Event;
 use ICal\ICal;
-use Symfony\Component\DependencyInjection\ContainerAwareInterface;
-use Symfony\Component\DependencyInjection\ContainerAwareTrait;
 use Symfony\Component\HttpClient\HttpClient;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
@@ -73,15 +71,15 @@ class ICSImporter implements ImporterInterface
     protected function getAppointmentFromEvent(Event $event, ICal $ical)
     {
         $appointment = new Appointment();
-        $appointment->setImporterName($this->importerName);
-        $appointment->setDateFrom(new \DateTime('@'.(int) $ical->iCalDateToUnixTimestamp($event->dtstart)));
-        $appointment->setDateTo(new \DateTime('@'.(int) $ical->iCalDateToUnixTimestamp($event->dtend)));
-        $appointment->setTitle($event->summary);
-        $appointment->setTeaser($event->description);
-        $appointment->setExternalId($this->getPrefix().$event->uid);
-        $appointment->setLocationName($event->location);
+        $appointment->importerName = $this->importerName;
+        $appointment->dateFrom = new \DateTime('@'.(int) $ical->iCalDateToUnixTimestamp($event->dtstart));
+        $appointment->dateTo = new \DateTime('@'.(int) $ical->iCalDateToUnixTimestamp($event->dtend));
+        $appointment->title = $event->summary;
+        $appointment->teaser = $event->description;
+        $appointment->externalId = $this->getPrefix().$event->uid;
+        $appointment->locationName = $event->location;
         if (isset($event->rrule)) {
-            $appointment->setRepeatRule($event->rrule);
+            $appointment->repeatRule = $event->rrule;
         }
 
         return $appointment;

@@ -78,7 +78,7 @@ class ContactManager
     private function sendConfirmMail(ContactInterface $contact, $options)
     {
         $message = $this->createMessage($contact, $options);
-        $message->setTo($contact->getEmail());
+        $message->setTo($contact->email);
 
         $this->mailerManager->sendMessage($message);
     }

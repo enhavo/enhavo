@@ -20,14 +20,14 @@ class CategoryPrefixGenerator extends AbstractGenerator
 {
     public function generate($resource, $options = [])
     {
-        $route = $resource->getRoute();
+        $route = $resource->route;
         if ($route->getStaticPrefix() && !$options['overwrite']) {
             return;
         }
 
         $route->setStaticPrefix(sprintf('/%s/%s',
             Slugifier::slugify($resource->getCategory()->getName()),
-            Slugifier::slugify($resource->getTitle()),
+            Slugifier::slugify($resource->title),
         ));
     }
 

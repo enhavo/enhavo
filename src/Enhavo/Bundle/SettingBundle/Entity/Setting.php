@@ -18,116 +18,26 @@ class Setting
     /** @var int|null */
     private $id;
 
-    /** @var string|null */
-    private $label;
+    public ?string $label = null;
 
-    /** @var string|null */
-    private $translationDomain;
+    public ?string $translationDomain = null;
 
-    /** @var string|null */
-    private $group;
+    public ?string $group = null;
 
-    /** @var string|null */
-    private $key;
+    public ?string $key = null;
 
     /** @var ValueAccessInterface|null */
-    private $value;
+    public ?object $value = null;
 
-    /** @var int|null */
-    private $valueId;
+    public ?int $valueId = null;
 
-    /** @var string|null */
-    private $valueClass;
+    public ?string $valueClass = null;
 
-    /** @var int|null */
-    private $position;
+    public ?int $position = null;
 
     public function getId(): ?int
     {
         return $this->id;
-    }
-
-    public function getLabel(): ?string
-    {
-        return $this->label;
-    }
-
-    public function setLabel(?string $label): void
-    {
-        $this->label = $label;
-    }
-
-    public function getKey(): ?string
-    {
-        return $this->key;
-    }
-
-    public function setKey(?string $key): void
-    {
-        $this->key = $key;
-    }
-
-    /**
-     * @return ValueAccessInterface|null
-     */
-    public function getValue(): ?object
-    {
-        return $this->value;
-    }
-
-    public function setValue(?object $value): void
-    {
-        $this->value = $value;
-    }
-
-    public function getValueId(): ?int
-    {
-        return $this->valueId;
-    }
-
-    public function setValueId(?int $valueId): void
-    {
-        $this->valueId = $valueId;
-    }
-
-    public function getValueClass(): ?string
-    {
-        return $this->valueClass;
-    }
-
-    public function setValueClass(?string $valueClass): void
-    {
-        $this->valueClass = $valueClass;
-    }
-
-    public function getTranslationDomain(): ?string
-    {
-        return $this->translationDomain;
-    }
-
-    public function setTranslationDomain(?string $translationDomain): void
-    {
-        $this->translationDomain = $translationDomain;
-    }
-
-    public function getPosition(): ?int
-    {
-        return $this->position;
-    }
-
-    public function setPosition(?int $position): void
-    {
-        $this->position = $position;
-    }
-
-    public function getGroup(): ?string
-    {
-        return $this->group;
-    }
-
-    public function setGroup(?string $group): void
-    {
-        $this->group = $group;
     }
 
     public function __clone()

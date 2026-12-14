@@ -33,7 +33,7 @@ class MarkedGarbageCollectionVoter implements GarbageCollectionVoterInterface
             $this->garbageTimestampThreshold->modify('-2 days');
         }
 
-        if ($file->isGarbage() && $file->getGarbageTimestamp() < $this->garbageTimestampThreshold) {
+        if ($file->isGarbage() && $file->garbageTimestamp < $this->garbageTimestampThreshold) {
             return self::VOTE_DELETE;
         }
 

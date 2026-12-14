@@ -19,7 +19,7 @@ class UsernameUserIdentifierProvider implements UserIdentifierProviderInterface
     public function getUserIdentifier(UserInterface $user): string
     {
         if ($user instanceof \Enhavo\Bundle\UserBundle\Model\UserInterface) {
-            return $user->getUsername();
+            return $user->username;
         }
 
         throw new UserIdentifierException(sprintf('Type "%s" not supported', get_class($user)));

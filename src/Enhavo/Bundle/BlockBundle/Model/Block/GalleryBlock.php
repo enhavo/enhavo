@@ -21,62 +21,14 @@ use Enhavo\Bundle\MediaBundle\Model\FileInterface;
  */
 class GalleryBlock extends AbstractBlock
 {
-    private ?string $title = null;
-    private ?string $text = null;
+    public ?string $title = null;
+    public ?string $text = null;
 
     private Collection $files;
 
     public function __construct()
     {
         $this->files = new ArrayCollection();
-    }
-
-    /**
-     * Set title
-     *
-     * @param string $title
-     *
-     * @return GalleryBlock
-     */
-    public function setTitle($title)
-    {
-        $this->title = $title;
-
-        return $this;
-    }
-
-    /**
-     * Get title
-     *
-     * @return string
-     */
-    public function getTitle()
-    {
-        return $this->title;
-    }
-
-    /**
-     * Set text
-     *
-     * @param string $text
-     *
-     * @return GalleryBlock
-     */
-    public function setText($text)
-    {
-        $this->text = $text;
-
-        return $this;
-    }
-
-    /**
-     * Get text
-     *
-     * @return string
-     */
-    public function getText()
-    {
-        return $this->text;
     }
 
     /**

@@ -24,12 +24,12 @@ class Navigation
     /**
      * @var string
      */
-    private $name;
+    public $name;
 
     /**
      * @var string
      */
-    private $code;
+    public $code;
 
     /**
      * @var Collection
@@ -53,45 +53,13 @@ class Navigation
     }
 
     /**
-     * @return string
-     */
-    public function getName()
-    {
-        return $this->name;
-    }
-
-    /**
-     * @param string $name
-     */
-    public function setName($name)
-    {
-        $this->name = $name;
-    }
-
-    /**
-     * @return string
-     */
-    public function getCode()
-    {
-        return $this->code;
-    }
-
-    /**
-     * @param string $code
-     */
-    public function setCode($code)
-    {
-        $this->code = $code;
-    }
-
-    /**
      * Add nodes
      *
      * @return Navigation
      */
     public function addNode(Node $node)
     {
-        $node->setNavigation($this);
+        $node->navigation = $this;
         $this->nodes[] = $node;
 
         return $this;
@@ -102,7 +70,7 @@ class Navigation
      */
     public function removeNode(Node $node)
     {
-        $node->setNavigation(null);
+        $node->navigation = null;
         $this->nodes->removeElement($node);
     }
 

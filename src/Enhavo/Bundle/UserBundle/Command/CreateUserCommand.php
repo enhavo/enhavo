@@ -36,7 +36,6 @@ use Symfony\Component\PropertyAccess\PropertyAccessor;
 )]
 class CreateUserCommand extends AbstractUserCommand
 {
-
     public function __construct(
         UserManager $userManager,
         UserRepository $userRepository,
@@ -89,13 +88,13 @@ EOT
         $disable = $input->getOption('disable');
         $superAdmin = (bool) $input->getOption('super-admin');
 
-        $user->setPlainPassword($password);
+        $user->plainPassword = $password;
         $user->setEnabled(!$disable);
         $user->setSuperAdmin($superAdmin);
 
         $this->userManager->add($user);
 
-        $output->writeln(sprintf('Created user <comment>%s</comment>', $user->getUsername()));
+        $output->writeln(sprintf('Created user <comment>%s</comment>', $user->username));
 
         return Command::SUCCESS;
     }

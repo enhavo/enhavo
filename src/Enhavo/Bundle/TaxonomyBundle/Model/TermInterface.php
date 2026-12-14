@@ -12,36 +12,19 @@
 namespace Enhavo\Bundle\TaxonomyBundle\Model;
 
 use Doctrine\Common\Collections\Collection;
+use Enhavo\Bundle\TaxonomyBundle\Entity\Taxonomy;
 use Enhavo\Bundle\TaxonomyBundle\Entity\Term;
 
 interface TermInterface
 {
-    public function setName(?string $name);
-
-    public function getName(): ?string;
-
-    public function setText(?string $text);
-
-    public function getText(): ?string;
-
-    public function getSlug(): ?string;
-
-    public function setSlug(?string $slug);
-
-    public function getTaxonomy(): TaxonomyInterface;
-
-    public function setTaxonomy(TaxonomyInterface $taxonomy): void;
-
-    public function getPosition(): ?int;
-
-    public function setPosition(int $position): void;
-
-    public function getParent(): ?TermInterface;
-
+    public ?string $name { get; set; }
+    public ?string $text { get; set; }
+    public ?string $slug { get; set; }
+    public ?Taxonomy $taxonomy { get; set; }
+    public ?int $position { get; set; }
+    public ?Term $parent { get; set; }
     /** @return Term[] */
     public function getParents(): array;
-
-    public function setParent(?TermInterface $parent): void;
 
     public function addChildren(TermInterface $child);
 

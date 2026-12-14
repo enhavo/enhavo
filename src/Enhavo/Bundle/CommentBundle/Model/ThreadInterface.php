@@ -15,10 +15,7 @@ use Doctrine\Common\Collections\Collection;
 
 interface ThreadInterface
 {
-    public function setSubject(?CommentSubjectInterface $subject);
-
-    public function getSubject(): ?CommentSubjectInterface;
-
+    public ?CommentSubjectInterface $subject { get; set; }
     public function addComment(CommentInterface $comment);
 
     public function removeComment(CommentInterface $comment);
@@ -28,7 +25,5 @@ interface ThreadInterface
      */
     public function getComments(): Collection;
 
-    public function isEnable(): bool;
-
-    public function setEnable(bool $enable): void;
+    public bool $enable { get; set; }
 }

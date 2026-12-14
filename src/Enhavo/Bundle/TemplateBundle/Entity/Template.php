@@ -26,7 +26,7 @@ class Template implements Routeable
     /**
      * @var string
      */
-    private $code;
+    public $code;
 
     /**
      * @var NodeInterface
@@ -36,12 +36,9 @@ class Template implements Routeable
     /**
      * @var Route
      */
-    private $route;
+    public ?RouteInterface $route = null;
 
-    /**
-     * @var \Enhavo\Bundle\TemplateBundle\Template\Template
-     */
-    private $template;
+    public ?\Enhavo\Bundle\TemplateBundle\Template\Template $template = null;
 
     /**
      * @return int
@@ -49,22 +46,6 @@ class Template implements Routeable
     public function getId()
     {
         return $this->id;
-    }
-
-    /**
-     * @param $code string
-     */
-    public function setCode($code)
-    {
-        $this->code = $code;
-    }
-
-    /**
-     * @return string|null
-     */
-    public function getCode()
-    {
-        return $this->code;
     }
 
     /**
@@ -76,9 +57,9 @@ class Template implements Routeable
     {
         $this->content = $content;
         if ($content) {
-            $content->setType(NodeInterface::TYPE_ROOT);
-            $content->setProperty('content');
-            $content->setResource($this);
+            $content->type = NodeInterface::TYPE_ROOT;
+            $content->property = 'content';
+            $content->resource = $this;
         }
 
         return $this;
@@ -92,25 +73,5 @@ class Template implements Routeable
     public function getContent()
     {
         return $this->content;
-    }
-
-    public function getRoute(): ?RouteInterface
-    {
-        return $this->route;
-    }
-
-    public function setRoute(?RouteInterface $route): void
-    {
-        $this->route = $route;
-    }
-
-    public function getTemplate(): \Enhavo\Bundle\TemplateBundle\Template\Template
-    {
-        return $this->template;
-    }
-
-    public function setTemplate(\Enhavo\Bundle\TemplateBundle\Template\Template $template): void
-    {
-        $this->template = $template;
     }
 }

@@ -67,9 +67,9 @@ class TranslationRestoreTest extends TestCase
         $repository = $this->getMockBuilder(TranslationRepository::class)->disableOriginalConstructor()->getMock();
         $repository->method('findBy')->willReturnCallback(function (array $criteria) {
             return array_values(array_filter($this->database, function (TranslationEntity $translation) use ($criteria) {
-                return $translation->getClass() === $criteria['class']
-                    && $translation->getRefId() === $criteria['refId']
-                    && (!isset($criteria['property']) || $translation->getProperty() === $criteria['property']);
+                return $translation->class === $criteria['class']
+                    && $translation->refId === $criteria['refId']
+                    && (!isset($criteria['property']) || $translation->property === $criteria['property']);
             }));
         });
 
@@ -157,9 +157,9 @@ class TranslationRestoreTest extends TestCase
     private function flush(): void
     {
         foreach ($this->database as $translation) {
-            if (null === $translation->getRefId()) {
-                $translation->setClass(get_class($translation->getObject()));
-                $translation->setRefId($translation->getObject()->getId());
+            if (null === $translation->refId) {
+                $translation->class = get_class($translation->object);
+                $translation->refId = $translation->object->getId();
             }
         }
     }
@@ -217,7 +217,7 @@ class TranslationRestoreTest extends TestCase
 
     private function countRows(RestoreEntity $entity): int
     {
-        return count(array_filter($this->database, fn (TranslationEntity $translation) => $translation->getRefId() === $entity->getId()));
+        return count(array_filter($this->database, fn (TranslationEntity $translation) => $translation->refId === $entity->getId()));
     }
 
     public function testRestoreTranslations()

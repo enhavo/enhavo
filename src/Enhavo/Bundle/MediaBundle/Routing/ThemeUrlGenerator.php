@@ -27,7 +27,7 @@ class ThemeUrlGenerator implements UrlGeneratorInterface
     public function generate(FileInterface $file, $referenceType = SymfonyUrlGenerator::ABSOLUTE_PATH): string
     {
         return $this->router->generate('enhavo_media_theme_file', [
-            'token' => $file->getToken(),
+            'token' => $file->token,
             'shortChecksum' => $file->getShortChecksum(),
             'basename' => $file->getBasename(),
         ], $referenceType);
@@ -36,7 +36,7 @@ class ThemeUrlGenerator implements UrlGeneratorInterface
     public function generateFormat(FileInterface $file, string $format, $referenceType = SymfonyUrlGenerator::ABSOLUTE_PATH): string
     {
         return $this->router->generate('enhavo_media_theme_format', [
-            'token' => $file->getToken(),
+            'token' => $file->token,
             'shortChecksum' => $file->getShortChecksum(),
             'basename' => $file->getBasename(),
             'format' => $format,

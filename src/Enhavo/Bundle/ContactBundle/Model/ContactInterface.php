@@ -13,5 +13,5 @@ namespace Enhavo\Bundle\ContactBundle\Model;
 
 interface ContactInterface
 {
-    public function getEmail();
+    public ?string $email { get; }
 }

@@ -45,20 +45,20 @@ class NavigationContext implements KernelAwareContext
     public function iAddPageNavigationObjectToNodeNavigationObject()
     {
         $content = new Content();
-        $content->setContent($this->page);
+        $content->content = $this->page;
         $this->node->setSubject($content);
     }
 
     #[Then('node navigation object content class should be :class')]
     public function nodeNavigationObjectContentClassShouldBe($class)
     {
-        Assert::assertEquals($class, $this->getContent()->getContentClass());
+        Assert::assertEquals($class, $this->getContent()->contentClass);
     }
 
     #[Then('node navigation object content id should be same as page navigation object')]
     public function nodeNavigationObjectContentIdShouldBeSameAsPageNavigationObject()
     {
-        Assert::assertEquals($this->page->getId(), $this->getContent()->getContentId());
+        Assert::assertEquals($this->page->getId(), $this->getContent()->contentId);
     }
 
     private function getContent(): Content

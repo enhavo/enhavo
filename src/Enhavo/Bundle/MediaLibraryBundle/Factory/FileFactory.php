@@ -21,18 +21,17 @@ class FileFactory extends \Enhavo\Bundle\MediaBundle\Factory\FileFactory
     {
         $newFile = parent::createFromFile($file);
         if ($newFile instanceof LibraryFileInterface && $file instanceof LibraryFileInterface) {
-            $newFile->setItem($file->getItem());
+            $newFile->item = $file->item;
         }
 
         return $newFile;
     }
 
-
     public function createFromItem(ItemInterface $item): FileInterface
     {
-        $newFile = parent::createFromFile($item->getFile());
+        $newFile = parent::createFromFile($item->file);
         if ($newFile instanceof LibraryFileInterface) {
-            $newFile->setItem($item);
+            $newFile->item = $item;
         }
 
         return $newFile;

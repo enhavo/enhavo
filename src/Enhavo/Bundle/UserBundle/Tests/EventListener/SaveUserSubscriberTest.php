@@ -54,7 +54,7 @@ class SaveUserSubscriberTest extends TestCase
         $dependencies = $this->createDependencies();
 
         $user = new UserMock();
-        $user->setEmail('user@enhavo.com');
+        $user->email = 'user@enhavo.com';
         $event = new ResourceEvent($user);
 
         $subscriber = $this->createInstance($dependencies);

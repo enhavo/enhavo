@@ -37,10 +37,10 @@ class ParentFilter extends AbstractFilter
         $exclude = $setting->getSetting('exclude', []);
         $settings = $this->formatManager->getFormatSettings($parent);
         foreach ($settings as $setting) {
-            if (in_array($setting->getType(), $exclude)) {
+            if (in_array($setting->type, $exclude)) {
                 continue;
             }
-            $filter = $this->formatManager->getFilter($setting->getType());
+            $filter = $this->formatManager->getFilter($setting->type);
             $filter->apply($content, $setting);
         }
     }

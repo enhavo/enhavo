@@ -37,20 +37,20 @@ class NodeDataNormalizer extends AbstractDataNormalizer
 
         $children = [];
         foreach ($object->getChildren() as $child) {
-            if (NodeInterface::TYPE_BLOCK === $child->getType()) {
+            if (NodeInterface::TYPE_BLOCK === $child->type) {
                 $children[] = $this->normalizer->normalize($child, null, ['groups' => 'endpoint']);
             }
         }
         $data->set('children', $children);
 
         $nodeData = [];
-        if (NodeInterface::TYPE_BLOCK === $object->getType()) {
-            if (empty($object->getViewData())) {
+        if (NodeInterface::TYPE_BLOCK === $object->type) {
+            if (empty($object->viewData)) {
                 $this->blockManager->createViewData($object, $object->getBlock() ? $this->blockManager->findRootResource($object->getBlock()) : null);
             }
 
-            if ($object->getViewData()) {
-                foreach ($object->getViewData() as $key => $viewData) {
+            if ($object->viewData) {
+                foreach ($object->viewData as $key => $viewData) {
                     $nodeData[$key] = $this->normalizer->normalize($viewData, null, ['groups' => 'endpoint.block']);
                 }
             }
@@ -74,8 +74,8 @@ class NodeDataNormalizer extends AbstractDataNormalizer
 
     private function getTemplate(NodeInterface $node): ?string
     {
-        if (NodeInterface::TYPE_BLOCK === $node->getType() && $node->getName()) {
-            $block = $this->blockManager->getBlock($node->getName());
+        if (NodeInterface::TYPE_BLOCK === $node->type && $node->name) {
+            $block = $this->blockManager->getBlock($node->name);
             $template = $block->getTemplate();
 
             return $this->templateResolver->resolve($template);
@@ -86,8 +86,8 @@ class NodeDataNormalizer extends AbstractDataNormalizer
 
     private function getComponent(NodeInterface $node): ?string
     {
-        if (NodeInterface::TYPE_BLOCK === $node->getType() && $node->getName()) {
-            $block = $this->blockManager->getBlock($node->getName());
+        if (NodeInterface::TYPE_BLOCK === $node->type && $node->name) {
+            $block = $this->blockManager->getBlock($node->name);
 
             return $block->getComponent();
         }

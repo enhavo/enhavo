@@ -75,8 +75,8 @@ class ImageCropperEndpointType extends AbstractEndpointType
 
     private function createFormatData(FormatInterface $format): array
     {
-        $url = $this->router->generate('enhavo_media_admin_api_file', ['token' => $format->getFile()->getToken()]);
-        $parameters = $format->getParameters();
+        $url = $this->router->generate('enhavo_media_admin_api_file', ['token' => $format->file->token]);
+        $parameters = $format->parameters;
         $ratio = $this->imageCropperManager->getFormatRatio($format);
 
         if (is_array($parameters)) {
@@ -156,7 +156,7 @@ class ImageCropperEndpointType extends AbstractEndpointType
         $x = intval($payload->get('x'));
         $y = intval($payload->get('y'));
 
-        $parameters = $format->getParameters();
+        $parameters = $format->parameters;
         if (!is_array($parameters)) {
             $parameters = [];
         }
@@ -166,10 +166,10 @@ class ImageCropperEndpointType extends AbstractEndpointType
         $parameters['cropX'] = $x;
         $parameters['cropY'] = $y;
 
-        $format->setParameters($parameters);
+        $format->parameters = $parameters;
         $this->entityManager->flush();
 
-        $this->formatManager->applyFormat($format->getFile(), $format->getName(), $parameters);
+        $this->formatManager->applyFormat($format->file, $format->name, $parameters);
     }
 
     private function getFormat($options, Request $request): FormatInterface

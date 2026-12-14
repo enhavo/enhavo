@@ -39,6 +39,6 @@ trait TenantResolverAwareTrait
             return null;
         }
 
-        return $this->tenantResolver->getTenant()->getKey();
+        return $this->tenantResolver->getTenant()->key;
     }
 }

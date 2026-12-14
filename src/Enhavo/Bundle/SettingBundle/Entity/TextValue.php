@@ -21,8 +21,7 @@ class TextValue implements ValueAccessInterface
     /** @var string|null */
     private $value;
 
-    /** @var Setting|null */
-    private $setting;
+    public ?Setting $setting = null;
 
     public function __construct(?Setting $setting = null)
     {
@@ -42,15 +41,5 @@ class TextValue implements ValueAccessInterface
     public function getValue()
     {
         return $this->value;
-    }
-
-    public function getSetting(): ?Setting
-    {
-        return $this->setting;
-    }
-
-    public function setSetting(?Setting $setting): void
-    {
-        $this->setting = $setting;
     }
 }

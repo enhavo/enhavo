@@ -44,7 +44,7 @@ class MailChimpStorageType extends AbstractStorageType
         $this->client->init($options['server'], $options['api_key'], $options['body_parameters']);
 
         foreach ($groups as $group) {
-            if ($this->client->exists($subscriber->getEmail(), $group)) {
+            if ($this->client->exists($subscriber->email, $group)) {
                 continue;
             }
             $this->client->saveSubscriber($subscriber, $group);
@@ -62,7 +62,7 @@ class MailChimpStorageType extends AbstractStorageType
         // subscriber has to be in ALL given groups to return true
         $groups = $this->mapGroups($subscriber, $options['groups']);
         foreach ($groups as $group) {
-            if (!$this->client->exists($subscriber->getEmail(), $group)) {
+            if (!$this->client->exists($subscriber->email, $group)) {
                 return false;
             }
         }
@@ -90,7 +90,7 @@ class MailChimpStorageType extends AbstractStorageType
             $groups = [];
 
             foreach ($groupsValues as $groupsValue) {
-                $groups[] = $groupsValue->getCode();
+                $groups[] = $groupsValue->code;
             }
         }
 

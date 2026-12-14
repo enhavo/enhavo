@@ -24,13 +24,12 @@ class Group implements GroupInterface
      */
     protected $id;
 
-    /** @var string|null */
-    protected $name;
+    public ?string $name = null;
 
     /**
      * @var string[]
      */
-    protected $roles = [];
+    public array $roles = [];
 
     /**
      * @var Collection<UserInterface>
@@ -72,19 +71,9 @@ class Group implements GroupInterface
         }
     }
 
-    public function getName()
-    {
-        return $this->name;
-    }
-
     public function hasRole($role)
     {
         return in_array(strtoupper($role), $this->roles, true);
-    }
-
-    public function getRoles()
-    {
-        return $this->roles;
     }
 
     public function removeRole($role)
@@ -97,18 +86,8 @@ class Group implements GroupInterface
         return $this;
     }
 
-    public function setName($name)
-    {
-        $this->name = $name;
-    }
-
-    public function setRoles(array $roles)
-    {
-        $this->roles = $roles;
-    }
-
     public function __toString()
     {
-        return (string) $this->getName();
+        return (string) $this->name;
     }
 }

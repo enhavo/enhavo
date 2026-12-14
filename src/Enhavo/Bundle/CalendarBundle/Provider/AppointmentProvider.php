@@ -37,7 +37,7 @@ class AppointmentProvider
 
         /** @var Appointment $appointment */
         foreach ($appointments as $index => $appointment) {
-            if ($appointment->getRepeatRule()) {
+            if ($appointment->repeatRule) {
                 $appointmentsWithRRULE[] = $appointment;
             } else {
                 $normalizedAppointments[] = $appointment;
@@ -64,9 +64,9 @@ class AppointmentProvider
 
         foreach ($appointmentsWithRRULE as $appointmentWithRRULE) {
             $rule = new Rule(
-                $appointmentWithRRULE->getRepeatRule(),
-                $appointmentWithRRULE->getDateFrom(),
-                $appointmentWithRRULE->getDateTo()
+                $appointmentWithRRULE->repeatRule,
+                $appointmentWithRRULE->dateFrom,
+                $appointmentWithRRULE->dateTo
             );
 
             $timeRanges = $transformer->transform($rule);
@@ -74,9 +74,9 @@ class AppointmentProvider
                 if ($timeRange->getStart() < $endDate && $timeRange->getEnd() > $startDate) {
                     /** @var Appointment $newAppointmentWithoutRRULE */
                     $newAppointmentWithoutRRULE = clone $appointmentWithRRULE;
-                    $newAppointmentWithoutRRULE->setRepeatRule(null);
-                    $newAppointmentWithoutRRULE->setDateFrom($timeRange->getStart());
-                    $newAppointmentWithoutRRULE->setDateTo($timeRange->getEnd());
+                    $newAppointmentWithoutRRULE->repeatRule = null;
+                    $newAppointmentWithoutRRULE->dateFrom = $timeRange->getStart();
+                    $newAppointmentWithoutRRULE->dateTo = $timeRange->getEnd();
                     $appointments[] = $newAppointmentWithoutRRULE;
                 }
             }

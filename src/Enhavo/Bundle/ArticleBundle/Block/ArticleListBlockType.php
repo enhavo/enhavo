@@ -32,7 +32,7 @@ class ArticleListBlockType extends AbstractBlockType
     public function createViewData(BlockInterface $block, Data $data, $resource, array $options)
     {
         /** @var ArticleListBlock $block */
-        $articles = $this->repository->findByCategoriesAndTags([], [], $block->getPagination(), $block->getLimit());
+        $articles = $this->repository->findByCategoriesAndTags([], [], $block->pagination, $block->limit);
         $data->set('articles', $this->normalizer->normalize($articles, null, ['groups' => 'endpoint']));
     }
 

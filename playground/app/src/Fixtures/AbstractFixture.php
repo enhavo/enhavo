@@ -162,9 +162,9 @@ abstract class AbstractFixture implements FixtureInterface, OrderedFixtureInterf
                 }
             }
 
-            $node->setName($type);
+            $node->name = $type;
             $node->setBlock($block);
-            $node->setPosition($position++);
+            $node->position = $position++;
             $containerEntity->addChild($node);
         }
         $this->translate($containerEntity);
@@ -190,9 +190,9 @@ abstract class AbstractFixture implements FixtureInterface, OrderedFixtureInterf
             }
             $block = $this->createBlockType($type, $fields);
 
-            $node->setName($type);
+            $node->name = $type;
             $node->setBlock($block);
-            $node->setPosition($position++);
+            $node->position = $position++;
 
             if (false !== $content) {
                 $this->createNodes($node, $content);
@@ -222,23 +222,23 @@ abstract class AbstractFixture implements FixtureInterface, OrderedFixtureInterf
         switch ($type) {
             case 'text':
                 /* @var $blockType TextBlock */
-                $blockType->setText($fields['text']);
-                $blockType->setTitle($fields['title']);
+                $blockType->text = $fields['text'];
+                $blockType->title = $fields['title'];
                 break;
             case 'picture':
                 /* @var $blockType PictureBlock */
-                $blockType->setFile($this->createImage($fields['file']));
-                $blockType->setTitle($fields['title']);
-                $blockType->setCaption($fields['caption']);
+                $blockType->file = $this->createImage($fields['file']);
+                $blockType->title = $fields['title'];
+                $blockType->caption = $fields['caption'];
                 break;
             case 'text_picture':
                 /* @var $blockType TextPictureBlock */
-                $blockType->setFile($this->createImage($fields['file']));
-                $blockType->setTitle($fields['title']);
-                $blockType->setCaption($fields['caption']);
-                $blockType->setFloat($fields['float']);
-                $blockType->setTitle($fields['title']);
-                $blockType->setText($fields['text']);
+                $blockType->file = $this->createImage($fields['file']);
+                $blockType->title = $fields['title'];
+                $blockType->caption = $fields['caption'];
+                $blockType->float = $fields['float'];
+                $blockType->title = $fields['title'];
+                $blockType->text = $fields['text'];
                 break;
             case 'sidebar_column':
                 $code = $fields['code'];
@@ -253,7 +253,7 @@ abstract class AbstractFixture implements FixtureInterface, OrderedFixtureInterf
     protected function createRoute($url, $content)
     {
         $route = $this->container->get('enhavo_demo.factory.route')->createNew();
-        $route->setName(preg_replace('/ */', '', strtolower($content->getTitle())));
+        $route->setName(preg_replace('/ */', '', strtolower($content->title)));
         $route->setStaticPrefix($url);
         $route->setContent($content);
         $this->translate($route);

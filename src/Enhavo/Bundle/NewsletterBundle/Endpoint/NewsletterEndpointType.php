@@ -54,7 +54,7 @@ class NewsletterEndpointType extends AbstractEndpointType
                 'token' => $token,
             ]);
 
-            if ($receiver instanceof Receiver && $receiver->getNewsletter() === $resource) {
+            if ($receiver instanceof Receiver && $receiver->newsletter === $resource) {
                 $content = $this->newsletterManager->render($receiver);
                 $context->setResponse(new Response($content));
 

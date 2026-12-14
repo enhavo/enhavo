@@ -36,9 +36,9 @@ class EnvResolverTest extends TestCase
     public function testResolverWithEnv()
     {
         $tenantOne = new Tenant();
-        $tenantOne->setKey('one');
+        $tenantOne->key = 'one';
         $tenantTwo = new Tenant();
-        $tenantTwo->setKey('two');
+        $tenantTwo->key = 'two';
 
         $dependencies = $this->createDependencies();
         $dependencies->provider->method('getTenants')->willReturn([$tenantOne, $tenantTwo]);
@@ -52,7 +52,7 @@ class EnvResolverTest extends TestCase
     public function testResolverEnvNotSet()
     {
         $tenantOne = new Tenant();
-        $tenantOne->setKey('one');
+        $tenantOne->key = 'one';
 
         $dependencies = $this->createDependencies();
         $dependencies->provider->method('getTenants')->willReturn([$tenantOne]);
@@ -65,7 +65,7 @@ class EnvResolverTest extends TestCase
     public function testResolverNotFoundButEnvSet()
     {
         $tenantOne = new Tenant();
-        $tenantOne->setKey('one');
+        $tenantOne->key = 'one';
 
         $dependencies = $this->createDependencies();
         $dependencies->provider->method('getTenants')->willReturn([$tenantOne]);

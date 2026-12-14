@@ -75,7 +75,7 @@ class FileFactoryTest extends TestCase
         $file = $instance->createFromUri('http://127.0.0.1:1234/create/from/uri');
 
         $this->assertEquals('test.txt', $file->getBasename());
-        $this->assertEquals('1234', $file->getToken());
+        $this->assertEquals('1234', $file->token);
     }
 
     public function testCreateFromUriWithFileName()
@@ -88,7 +88,7 @@ class FileFactoryTest extends TestCase
         $file = $instance->createFromUri('http://127.0.0.1:1234/create/from/uri', 'filename.txt');
 
         $this->assertEquals('filename.txt', $file->getBasename());
-        $this->assertEquals('1234', $file->getToken());
+        $this->assertEquals('1234', $file->token);
     }
 
     public function testCreateFromUriWithMimeType()
@@ -100,8 +100,8 @@ class FileFactoryTest extends TestCase
 
         $file = $instance->createFromUri('http://127.0.0.1:1234/create/from/uri', 'filename.txt');
 
-        $this->assertEquals('text/plain', $file->getMimeType());
-        $this->assertEquals('1234', $file->getToken());
+        $this->assertEquals('text/plain', $file->mimeType);
+        $this->assertEquals('1234', $file->token);
     }
 }
 

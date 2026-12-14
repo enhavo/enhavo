@@ -47,7 +47,7 @@ class FormatManager
     private function createFormat(FileInterface $file, string $name, $parameters = []): FormatInterface
     {
         $format = $this->formatFactory->createFromMediaFile($name, $file);
-        $format->setParameters($parameters);
+        $format->parameters = $parameters;
 
         return $format;
     }
@@ -74,7 +74,7 @@ class FormatManager
                 throw new FormatException(sprintf('Can\'t create format: "%s"', $e->getMessage()), 0, $e);
             }
             $this->unlockFormat($fileFormat);
-            $this->cache->refresh($fileFormat->getFile(), $fileFormat->getName());
+            $this->cache->refresh($fileFormat->file, $fileFormat->name);
 
             return $fileFormat;
         }
@@ -111,7 +111,7 @@ class FormatManager
                 $this->applyFilter($fileFormat, $parameters)
             );
             $this->unlockFormat($fileFormat);
-            $this->cache->refresh($fileFormat->getFile(), $fileFormat->getName());
+            $this->cache->refresh($fileFormat->file, $fileFormat->name);
         } catch (\Exception $e) {
             $this->unlockFormat($fileFormat);
             if ($new) {
@@ -131,7 +131,7 @@ class FormatManager
         ]);
 
         foreach ($fileFormats as $fileFormat) {
-            $this->applyFormat($file, $fileFormat->getName());
+            $this->applyFormat($file, $fileFormat->name);
         }
     }
 
@@ -145,14 +145,14 @@ class FormatManager
 
     public function applyFilter(FormatInterface $fileFormat, $parameters = []): FormatInterface
     {
-        $parameters = array_merge($fileFormat->getParameters(), $parameters);
-        $settings = $this->getFormatSettings($fileFormat->getName(), $parameters);
+        $parameters = array_merge($fileFormat->parameters, $parameters);
+        $settings = $this->getFormatSettings($fileFormat->name, $parameters);
 
-        $newFileFormat = $this->formatFactory->createFromMediaFile($fileFormat->getName(), $fileFormat->getFile());
-        $fileFormat->setContent($newFileFormat->getContent());
+        $newFileFormat = $this->formatFactory->createFromMediaFile($fileFormat->name, $fileFormat->file);
+        $fileFormat->content = $newFileFormat->content;
 
         foreach ($settings as $setting) {
-            $filter = $this->getFilter($setting->getType());
+            $filter = $this->getFilter($setting->type);
             $filter->apply($fileFormat, $setting);
         }
 
@@ -161,7 +161,7 @@ class FormatManager
 
     private function saveFormat(FormatInterface $fileFormat): FormatInterface
     {
-        $fileFormat->setChecksum($this->checksumGenerator->getChecksum($fileFormat->getContent()));
+        $fileFormat->checksum = $this->checksumGenerator->getChecksum($fileFormat->content);
 
         $this->resourceManager->save($fileFormat);
 
@@ -176,29 +176,29 @@ class FormatManager
         $timeoutThreshold = new \DateTime(self::LOCK_TIMEOUT.' seconds ago');
 
         // No lock, just return format
-        if (null === $fileFormat->getLockAt()) {
+        if (null === $fileFormat->lockAt) {
             return true;
         }
 
         // Lock is timed out, assume error on build
-        if ($fileFormat->getLockAt() < $timeoutThreshold) {
+        if ($fileFormat->lockAt < $timeoutThreshold) {
             return false;
         }
 
         // Wait for operation to finish
-        while (null !== $fileFormat->getLockAt() && ($fileFormat->getLockAt() >= $timeoutThreshold)) {
+        while (null !== $fileFormat->lockAt && ($fileFormat->lockAt >= $timeoutThreshold)) {
             sleep(1);
             $this->em->refresh($fileFormat);
 
             $timeoutThreshold = new \DateTime(self::LOCK_TIMEOUT.' seconds ago');
             // Lock is timed out, assume error on build
-            if ($fileFormat->getLockAt() < $timeoutThreshold) {
+            if ($fileFormat->lockAt < $timeoutThreshold) {
                 return false;
             }
         }
 
         // Operation finished, return format
-        if (null === $fileFormat->getLockAt()) {
+        if (null === $fileFormat->lockAt) {
             return true;
         }
 
@@ -208,13 +208,13 @@ class FormatManager
 
     private function lockFormat(FormatInterface $fileFormat)
     {
-        $fileFormat->setLockAt(new \DateTime());
+        $fileFormat->lockAt = new \DateTime();
         $this->em->flush();
     }
 
     private function unlockFormat(FormatInterface $fileFormat)
     {
-        $fileFormat->setLockAt(null);
+        $fileFormat->lockAt = null;
         $this->em->flush();
     }
 
@@ -249,8 +249,8 @@ class FormatManager
                     throw new FormatException(sprintf('No filter type was set for format "%s" in chain with index "%s"', $format, $index));
                 }
                 $formatSetting = new FilterSetting();
-                $formatSetting->setType($chainSettings['type']);
-                $formatSetting->setSettings(array_merge($chainSettings, $parameters));
+                $formatSetting->type = $chainSettings['type'];
+                $formatSetting->settings = array_merge($chainSettings, $parameters);
                 $settings[] = $formatSetting;
             }
         } else {
@@ -259,8 +259,8 @@ class FormatManager
                 throw new FormatException(sprintf('No filter type was set for format "%s"', $format));
             }
             $formatSetting = new FilterSetting();
-            $formatSetting->setType($formatSettings['type']);
-            $formatSetting->setSettings(array_merge($formatSettings, $parameters));
+            $formatSetting->type = $formatSettings['type'];
+            $formatSetting->settings = array_merge($formatSettings, $parameters);
             $settings[] = $formatSetting;
         }
 

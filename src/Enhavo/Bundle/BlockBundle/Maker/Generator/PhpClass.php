@@ -121,9 +121,13 @@ class PhpClass
             if ($classProperty->getTypeOption('setter')) {
                 $setterOptions = $classProperty->getTypeOption('setter');
                 $calls = $setterOptions['calls'] ?? null;
-                if ($calls) {
+                $properties = $setterOptions['properties'] ?? null;
+                if ($calls || $properties) {
                     $body[] = sprintf('if ($%s) {', $classProperty->getName());
-                    foreach ($calls as $call) {
+                    foreach ($properties ?? [] as $property => $value) {
+                        $body[] = sprintf('%s$%s->%s = %s;', str_repeat(' ', 4), $classProperty->getName(), $property, $value);
+                    }
+                    foreach ($calls ?? [] as $call) {
                         $body[] = sprintf('%s$%s->%s(%s);', str_repeat(' ', 4), $classProperty->getName(), array_shift($call), implode(', ', $call));
                     }
                     $body[] = '}';

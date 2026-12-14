@@ -38,7 +38,7 @@ class LinkVoterTest extends TestCase
     {
         $node = new Node();
         $link = new Link();
-        $link->setLink($url);
+        $link->link = $url;
         $node->setSubject($link);
 
         return $node;

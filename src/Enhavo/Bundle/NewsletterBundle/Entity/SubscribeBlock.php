@@ -15,16 +15,5 @@ use Enhavo\Bundle\BlockBundle\Entity\AbstractBlock;
 
 class SubscribeBlock extends AbstractBlock
 {
-    /** @var string|null */
-    private $subscription;
-
-    public function getSubscription(): ?string
-    {
-        return $this->subscription;
-    }
-
-    public function setSubscription(?string $subscription): void
-    {
-        $this->subscription = $subscription;
-    }
+    public ?string $subscription = null;
 }

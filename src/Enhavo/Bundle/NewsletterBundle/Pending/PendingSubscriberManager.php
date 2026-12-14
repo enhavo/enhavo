@@ -29,7 +29,7 @@ class PendingSubscriberManager
 
     public function save(PendingSubscriber $subscriber, $flush = true)
     {
-        $subscriber->setConfirmationToken($this->tokenGenerator->generateToken());
+        $subscriber->confirmationToken = $this->tokenGenerator->generateToken();
         if (null === $subscriber->getId()) {
             $this->entityManager->persist($subscriber);
         }
@@ -95,10 +95,10 @@ class PendingSubscriberManager
     {
         /** @var PendingSubscriber $pending */
         $pending = $this->subscriberFactory->createNew();
-        $pending->setEmail($subscriber->getEmail());
-        $pending->setCreatedAt($subscriber->getCreatedAt());
-        $pending->setSubscription($subscriber->getSubscription());
-        $pending->setData($subscriber);
+        $pending->email = $subscriber->email;
+        $pending->createdAt = $subscriber->createdAt;
+        $pending->subscription = $subscriber->subscription;
+        $pending->data = $subscriber;
 
         return $pending;
     }

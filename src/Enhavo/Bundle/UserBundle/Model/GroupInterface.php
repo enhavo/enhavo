@@ -17,15 +17,9 @@ interface GroupInterface
 
     public function getId();
 
-    public function getName();
-
+    public ?string $name { get; set; }
     public function hasRole($role);
 
-    public function getRoles();
-
+    public array $roles { get; set; }
     public function removeRole($role);
-
-    public function setName($name);
-
-    public function setRoles(array $roles);
 }

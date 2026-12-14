@@ -25,15 +25,9 @@ class Article extends Content implements ArticleInterface, CommentSubjectInterfa
 {
     use CommentSubjectTrait;
 
-    /**
-     * @var FileInterface
-     */
-    private $picture;
+    public ?FileInterface $picture = null;
 
-    /**
-     * @var string
-     */
-    private $teaser;
+    public ?string $teaser = null;
 
     /**
      * @var NodeInterface
@@ -60,52 +54,6 @@ class Article extends Content implements ArticleInterface, CommentSubjectInterfa
     }
 
     /**
-     * Set picture
-     *
-     * @param $picture FileInterface|null
-     *
-     * @return Article
-     */
-    public function setPicture(?FileInterface $picture = null)
-    {
-        $this->picture = $picture;
-
-        return $this;
-    }
-
-    /**
-     * Get picture
-     *
-     * @return FileInterface|null
-     */
-    public function getPicture()
-    {
-        return $this->picture;
-    }
-
-    /**
-     * Set teaser
-     *
-     * @return Article
-     */
-    public function setTeaser(?string $teaser)
-    {
-        $this->teaser = $teaser;
-
-        return $this;
-    }
-
-    /**
-     * Get teaser
-     *
-     * @return string
-     */
-    public function getTeaser()
-    {
-        return $this->teaser;
-    }
-
-    /**
      * Set content
      *
      * @return Content
@@ -114,9 +62,9 @@ class Article extends Content implements ArticleInterface, CommentSubjectInterfa
     {
         $this->content = $content;
         if ($content) {
-            $content->setType(NodeInterface::TYPE_ROOT);
-            $content->setProperty('content');
-            $content->setResource($this);
+            $content->type = NodeInterface::TYPE_ROOT;
+            $content->property = 'content';
+            $content->resource = $this;
         }
 
         return $this;

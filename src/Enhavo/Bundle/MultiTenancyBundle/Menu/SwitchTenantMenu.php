@@ -39,7 +39,7 @@ class SwitchTenantMenu extends AbstractMenuType
         $result = [];
         $tenants = $this->getTenants();
         foreach ($tenants as $tenant) {
-            $result[$tenant->getKey()] = $tenant->getName();
+            $result[$tenant->key] = $tenant->name;
         }
 
         return $result;
@@ -47,7 +47,7 @@ class SwitchTenantMenu extends AbstractMenuType
 
     private function getValue(): ?string
     {
-        return $this->tenantManager->getTenant()?->getKey();
+        return $this->tenantManager->getTenant()?->key;
     }
 
     /** @return Tenant[] */
@@ -57,8 +57,8 @@ class SwitchTenantMenu extends AbstractMenuType
 
         $tenants = $this->tenantManager->getTenants();
         foreach ($tenants as $tenant) {
-            if ($tenant->getRole()) {
-                if ($this->authorizationChecker->isGranted($tenant->getRole())) {
+            if ($tenant->role) {
+                if ($this->authorizationChecker->isGranted($tenant->role)) {
                     $result[] = $tenant;
                 }
             } else {

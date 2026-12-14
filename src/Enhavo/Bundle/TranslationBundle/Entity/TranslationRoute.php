@@ -26,17 +26,11 @@ class TranslationRoute
     /**
      * @var string
      */
-    private $locale;
+    public $locale;
 
-    /**
-     * @var RouteInterface
-     */
-    private $route;
+    public ?RouteInterface $route = null;
 
-    /**
-     * @var string
-     */
-    private $property;
+    public ?string $property = null;
 
     /**
      * Get id
@@ -46,52 +40,5 @@ class TranslationRoute
     public function getId()
     {
         return $this->id;
-    }
-
-    /**
-     * Set locale
-     *
-     * @param string $locale
-     *
-     * @return TranslationRoute
-     */
-    public function setLocale($locale)
-    {
-        $this->locale = $locale;
-
-        return $this;
-    }
-
-    /**
-     * Get locale
-     *
-     * @return string
-     */
-    public function getLocale()
-    {
-        return $this->locale;
-    }
-
-    /**
-     * @return RouteInterface
-     */
-    public function getRoute()
-    {
-        return $this->route;
-    }
-
-    public function setRoute(?RouteInterface $route = null)
-    {
-        $this->route = $route;
-    }
-
-    public function getProperty(): string
-    {
-        return $this->property;
-    }
-
-    public function setProperty(string $property): void
-    {
-        $this->property = $property;
     }
 }

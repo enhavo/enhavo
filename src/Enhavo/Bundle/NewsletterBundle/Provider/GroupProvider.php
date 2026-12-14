@@ -49,10 +49,10 @@ class GroupProvider implements ProviderInterface
     private function createReceiver(LocalSubscriber $subscriber)
     {
         $receiver = new Receiver();
-        $receiver->setEmail($subscriber->getEmail());
-        $receiver->setParameters([
-            'token' => $subscriber->getToken(),
-        ]);
+        $receiver->email = $subscriber->email;
+        $receiver->parameters = [
+            'token' => $subscriber->token,
+        ];
 
         return $receiver;
     }
@@ -60,9 +60,9 @@ class GroupProvider implements ProviderInterface
     public function getTestReceivers(NewsletterInterface $newsletter): array
     {
         $receiver = new Receiver();
-        $receiver->setToken($this->testReceiver['token']);
-        $receiver->setNewsletter($newsletter);
-        $receiver->setParameters($this->testReceiver['parameters']);
+        $receiver->token = $this->testReceiver['token'];
+        $receiver->newsletter = $newsletter;
+        $receiver->parameters = $this->testReceiver['parameters'];
 
         return [$receiver];
     }

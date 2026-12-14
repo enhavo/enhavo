@@ -43,11 +43,11 @@ class GroupProviderTest extends TestCase
         $provider = $this->createInstance($dependencies);
 
         $subscriberOne = new LocalSubscriber();
-        $subscriberOne->setEmail('hello@world.tld');
-        $subscriberOne->setToken('12345');
+        $subscriberOne->email = 'hello@world.tld';
+        $subscriberOne->token = '12345';
 
         $subscriberTwo = new LocalSubscriber();
-        $subscriberTwo->setEmail('foo@bar.tld');
+        $subscriberTwo->email = 'foo@bar.tld';
 
         $group = new Group();
         $group->addSubscriber($subscriberOne);
@@ -60,9 +60,9 @@ class GroupProviderTest extends TestCase
 
         $this->assertCount(2, $receivers);
 
-        $this->assertEquals('hello@world.tld', $receivers[0]->getEmail());
-        $this->assertEquals(['token' => '12345'], $receivers[0]->getParameters());
-        $this->assertEquals('foo@bar.tld', $receivers[1]->getEmail());
+        $this->assertEquals('hello@world.tld', $receivers[0]->email);
+        $this->assertEquals(['token' => '12345'], $receivers[0]->parameters);
+        $this->assertEquals('foo@bar.tld', $receivers[1]->email);
     }
 
     public function testGetTestReceivers()
@@ -75,9 +75,9 @@ class GroupProviderTest extends TestCase
 
         $this->assertCount(1, $receivers);
 
-        $this->assertNull($receivers[0]->getEmail());
-        $this->assertEquals(['hello' => 'world'], $receivers[0]->getParameters());
-        $this->assertEquals('123', $receivers[0]->getToken());
+        $this->assertNull($receivers[0]->email);
+        $this->assertEquals(['hello' => 'world'], $receivers[0]->parameters);
+        $this->assertEquals('123', $receivers[0]->token);
     }
 }
 

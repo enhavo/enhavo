@@ -21,15 +21,9 @@ class CleverReachGroup implements GroupInterface
      */
     private $id;
 
-    /**
-     * @var string
-     */
-    private $name;
+    public ?string $name = null;
 
-    /**
-     * @var string
-     */
-    private $code;
+    public ?string $code = null;
 
     /** @var \DateTime */
     private $lastChanged;
@@ -68,26 +62,6 @@ class CleverReachGroup implements GroupInterface
     public function getId()
     {
         return $this->id;
-    }
-
-    public function getName(): string
-    {
-        return $this->name;
-    }
-
-    public function setName(string $name): void
-    {
-        $this->name = $name;
-    }
-
-    public function getCode(): string
-    {
-        return $this->code;
-    }
-
-    public function setCode(string $code): void
-    {
-        $this->code = $code;
     }
 
     /**

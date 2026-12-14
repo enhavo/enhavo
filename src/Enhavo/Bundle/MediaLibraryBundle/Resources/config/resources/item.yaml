@@ -89,7 +89,7 @@ enhavo_resource:
                     type: download
                     route: enhavo_media_admin_api_file
                     route_parameters:
-                        token: expr:resource.getFile().getToken()
+                        token: expr:resource.file.token
                         disposition: attachment
 
             tabs:

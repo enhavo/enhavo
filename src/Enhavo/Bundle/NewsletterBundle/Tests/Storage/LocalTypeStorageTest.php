@@ -54,10 +54,10 @@ class LocalTypeStorageTest extends TestCase
     {
         $dependencies = $this->createDependencies();
         $localSubscriber = new LocalSubscriber();
-        $localSubscriber->setEmail('to@enhavo.com');
-        $localSubscriber->setSubscription('default');
+        $localSubscriber->email = 'to@enhavo.com';
+        $localSubscriber->subscription = 'default';
         $group = new Group();
-        $group->setCode('local');
+        $group->code = 'local';
         $dependencies->subscriberRepository->expects($this->once())->method('findOneBy')->willReturn($localSubscriber);
         $dependencies->subscriberFactory->expects($this->never())->method('createFrom');
         $dependencies->groupRepository->expects($this->once())->method('findOneBy')->willReturnCallback(function ($criteria) use ($group) {
@@ -76,9 +76,9 @@ class LocalTypeStorageTest extends TestCase
             ],
         ]);
         /** @var SubscriberInterface|MockObject $subscriberMock */
-        $subscriberMock = $this->getMockBuilder(SubscriberInterface::class)->getMock();
-        $subscriberMock->method('getEmail')->willReturn('to@enhavo.com');
-        $subscriberMock->method('getSubscription')->willReturn('default');
+        $subscriberMock = $this->getMockBuilder(Subscriber::class)->getMock();
+        $subscriberMock->email = 'to@enhavo.com';
+        $subscriberMock->subscription = 'default';
 
         $storage->saveSubscriber($subscriberMock);
 
@@ -89,9 +89,9 @@ class LocalTypeStorageTest extends TestCase
         $dependencies->entityManager->expects($this->once())->method('persist')->willReturnCallback(function ($subscriber): void {
             /* @var $subscriber LocalSubscriber */
             $this->assertInstanceOf(LocalSubscriber::class, $subscriber);
-            $this->assertEquals('to@enhavo.com', $subscriber->getEmail());
-            $this->assertEquals('default', $subscriber->getSubscription());
-            $this->assertNotNull($subscriber->getCreatedAt());
+            $this->assertEquals('to@enhavo.com', $subscriber->email);
+            $this->assertEquals('default', $subscriber->subscription);
+            $this->assertNotNull($subscriber->createdAt);
         });
         $storage = $this->createInstance(new LocalStorageType($dependencies->entityManager, $dependencies->subscriberRepository, $dependencies->groupRepository, $dependencies->subscriberFactory), [new StorageType()], [
             'groups' => [$group],
@@ -113,10 +113,10 @@ class LocalTypeStorageTest extends TestCase
     {
         $dependencies = $this->createDependencies();
         $localSubscriber = new LocalSubscriber();
-        $localSubscriber->setEmail('to@enhavo.com');
-        $localSubscriber->setSubscription('default');
+        $localSubscriber->email = 'to@enhavo.com';
+        $localSubscriber->subscription = 'default';
         $group = new Group();
-        $group->setCode('local');
+        $group->code = 'local';
         $localSubscriber->addGroup($group);
         $dependencies->subscriberRepository->expects($this->exactly(3))->method('findOneBy')->willReturn($localSubscriber);
         $dependencies->subscriberFactory->expects($this->never())->method('createFrom');
@@ -135,9 +135,9 @@ class LocalTypeStorageTest extends TestCase
             ],
         ]);
         /** @var SubscriberInterface|MockObject $subscriberMock */
-        $subscriberMock = $this->getMockBuilder(SubscriberInterface::class)->getMock();
-        $subscriberMock->method('getEmail')->willReturn('to@enhavo.com');
-        $subscriberMock->method('getSubscription')->willReturn('default');
+        $subscriberMock = $this->getMockBuilder(Subscriber::class)->getMock();
+        $subscriberMock->email = 'to@enhavo.com';
+        $subscriberMock->subscription = 'default';
 
         $this->assertTrue($storage->exists($subscriberMock));
 
@@ -160,11 +160,11 @@ class LocalTypeStorageTest extends TestCase
 
         $newsletter = new Newsletter();
         $group = new Group();
-        $group->setCode('local');
+        $group->code = 'local';
         $subscriber = new LocalSubscriber();
-        $subscriber->setEmail('to@enhavo.com');
-        $subscriber->setSubscription('default');
-        $subscriber->setToken('__TOKEN__');
+        $subscriber->email = 'to@enhavo.com';
+        $subscriber->subscription = 'default';
+        $subscriber->token = '__TOKEN__';
         $group->addSubscriber($subscriber);
         $newsletter->addGroup($group);
 
@@ -172,12 +172,12 @@ class LocalTypeStorageTest extends TestCase
         $this->assertCount(1, $receivers);
         /** @var Receiver $receiver */
         $receiver = $receivers[0];
-        $this->assertEquals($receiver->getEmail(), $subscriber->getEmail());
+        $this->assertEquals($receiver->email, $subscriber->email);
         $this->assertEquals([
-            'token' => $subscriber->getToken(),
-            'type' => $subscriber->getSubscription(),
-        ], $receiver->getParameters());
-        $this->assertEquals($subscriber->getEmail(), $receiver->getEmail());
+            'token' => $subscriber->token,
+            'type' => $subscriber->subscription,
+        ], $receiver->parameters);
+        $this->assertEquals($subscriber->email, $receiver->email);
 
         $this->expectException(\InvalidArgumentException::class);
         $storage->getReceivers(new NotNewsletter());
@@ -186,7 +186,7 @@ class LocalTypeStorageTest extends TestCase
     public function testRemoveSubscriber()
     {
         $group = new Group();
-        $group->setCode('local');
+        $group->code = 'local';
 
         $dependencies = $this->createDependencies();
         $dependencies->groupRepository->expects($this->once())->method('findOneBy')->willReturn($group);
@@ -210,20 +210,20 @@ class LocalTypeStorageTest extends TestCase
         ]);
 
         $subscriber = new Subscriber();
-        $subscriber->setEmail('to@enhavo.com');
-        $subscriber->setSubscription('missing');
+        $subscriber->email = 'to@enhavo.com';
+        $subscriber->subscription = 'missing';
 
         $result = $storage->removeSubscriber($subscriber);
         $this->assertEquals(false, $result);
 
-        $subscriber->setSubscription('found');
+        $subscriber->subscription = 'found';
 
         $result = $storage->removeSubscriber($subscriber);
         $this->assertEquals(true, $result);
 
         $subscriber = new GroupAwareSubscriberMock();
-        $subscriber->setEmail('to@enhavo.com');
-        $subscriber->setSubscription('groups');
+        $subscriber->email = 'to@enhavo.com';
+        $subscriber->subscription = 'groups';
         $subscriber->addGroup($group);
         $result = $storage->removeSubscriber($subscriber);
         $this->assertEquals(true, $result);
@@ -233,6 +233,11 @@ class LocalTypeStorageTest extends TestCase
 class NotNewsletter implements NewsletterInterface
 {
     public ?\DateTime $createdAt = null;
+    public ?string $subject = null;
+    public ?string $template = null;
+    public string $state = '';
+    public ?\DateTime $startAt = null;
+    public ?\DateTime $finishAt = null;
 
     public function getId()
     {
@@ -246,14 +251,6 @@ class NotNewsletter implements NewsletterInterface
     {
     }
 
-    public function setSubject($subject)
-    {
-    }
-
-    public function getSubject()
-    {
-    }
-
     public function setContent(NodeInterface $content)
     {
     }
@@ -262,28 +259,11 @@ class NotNewsletter implements NewsletterInterface
     {
     }
 
-    public function getTemplate(): ?string
-    {
-        return null;
-    }
-
-    public function setTemplate(?string $template)
-    {
-    }
-
     public function isPrepared()
     {
     }
 
     public function isSent()
-    {
-    }
-
-    public function getState()
-    {
-    }
-
-    public function setState(string $state)
     {
     }
 
@@ -311,24 +291,6 @@ class NotNewsletter implements NewsletterInterface
     public function getAttachments()
     {
         return [];
-    }
-
-    public function getStartAt(): ?\DateTime
-    {
-        return new \DateTime();
-    }
-
-    public function setStartAt(?\DateTime $startAt): void
-    {
-    }
-
-    public function getFinishAt(): ?\DateTime
-    {
-        return new \DateTime();
-    }
-
-    public function setFinishAt(?\DateTime $finishAt): void
-    {
     }
 }
 

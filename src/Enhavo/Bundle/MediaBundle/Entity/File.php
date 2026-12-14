@@ -19,18 +19,18 @@ use Enhavo\Bundle\MediaBundle\Model\FileInterface;
 class File implements FileInterface
 {
     private ?int $id = null;
-    private ?string $mimeType = null;
-    private ?string $extension = null;
-    private ?int $order = null;
+    public ?string $mimeType = null;
+    public ?string $extension = null;
+    public ?int $order = null;
     private ?string $filename = null;
     private array $parameters = [];
     private bool $garbage = false;
-    private ?\DateTime $garbageTimestamp;
-    private ?ContentInterface $content = null;
-    private ?string $token = null;
-    private ?string $checksum = null;
-    private ?\DateTime $createdAt = null;
-    private ?\DateTime $garbageCheckedAt = null;
+    public ?\DateTime $garbageTimestamp;
+    public ?ContentInterface $content = null;
+    public ?string $token = null;
+    public ?string $checksum = null;
+    public ?\DateTime $createdAt = null;
+    public ?\DateTime $garbageCheckedAt = null;
     private Collection $formats;
 
     public function __construct()
@@ -43,39 +43,9 @@ class File implements FileInterface
         return $this->id;
     }
 
-    public function setMimeType(string $mimeType)
-    {
-        $this->mimeType = $mimeType;
-    }
-
-    public function getMimeType(): string
-    {
-        return $this->mimeType;
-    }
-
-    public function setExtension(?string $extension): void
-    {
-        $this->extension = $extension;
-    }
-
-    public function getExtension(): ?string
-    {
-        return $this->extension;
-    }
-
     public function __toString()
     {
         return (string) $this->id;
-    }
-
-    public function setOrder(?int $order): void
-    {
-        $this->order = $order;
-    }
-
-    public function getOrder(): ?int
-    {
-        return $this->order;
     }
 
     public function getFilename(): string
@@ -93,7 +63,7 @@ class File implements FileInterface
         $info = pathinfo($basename);
         $this->setFilename($info['filename']);
 
-        $this->setExtension($info['extension'] ?? null);
+        $this->extension = $info['extension'] ?? null;
     }
 
     public function getBasename(): string
@@ -145,72 +115,12 @@ class File implements FileInterface
         if (null == $garbageTimestamp) {
             $garbageTimestamp = new \DateTime();
         }
-        $this->setGarbageTimestamp($garbageTimestamp);
-    }
-
-    public function getGarbageTimestamp(): ?\DateTime
-    {
-        return $this->garbageTimestamp;
-    }
-
-    public function setGarbageTimestamp(?\DateTime $garbageTimestamp): void
-    {
         $this->garbageTimestamp = $garbageTimestamp;
     }
 
     public function isImage(): bool
     {
-        return 'image' == strtolower(substr($this->getMimeType(), 0, 5));
-    }
-
-    public function getContent(): ContentInterface
-    {
-        return $this->content;
-    }
-
-    public function setContent(ContentInterface $content): void
-    {
-        $this->content = $content;
-    }
-
-    public function getToken(): ?string
-    {
-        return $this->token;
-    }
-
-    public function setToken(string $token): void
-    {
-        $this->token = $token;
-    }
-
-    public function getChecksum(): string
-    {
-        return $this->checksum;
-    }
-
-    public function setChecksum(string $checksum): void
-    {
-        $this->checksum = $checksum;
-    }
-
-    public function getCreatedAt(): ?\DateTime
-    {
-        return $this->createdAt;
-    }
-
-    public function setCreatedAt(?\DateTime $createdAt): void
-    {
-        $this->createdAt = $createdAt;
-    }
-
-    public function getGarbageCheckedAt(): ?\DateTime
-    {
-        return $this->garbageCheckedAt;
-    }
-
-    public function setGarbageCheckedAt(?\DateTime $garbageCheckedAt): void
-    {
-        $this->garbageCheckedAt = $garbageCheckedAt;
+        return 'image' == strtolower(substr($this->mimeType, 0, 5));
     }
 
     public function getFormats(): ArrayCollection|Collection
@@ -221,13 +131,13 @@ class File implements FileInterface
     public function addFormat(Format $format): void
     {
         $this->formats->add($format);
-        $format->setFile($this);
+        $format->file = $this;
     }
 
     public function removeFormat(Format $format): void
     {
         $this->formats->removeElement($format);
-        $format->setFile(null);
+        $format->file = null;
     }
 
     public function getShortChecksum(): string

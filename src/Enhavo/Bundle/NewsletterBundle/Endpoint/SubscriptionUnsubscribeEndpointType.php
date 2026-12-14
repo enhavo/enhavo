@@ -33,8 +33,8 @@ class SubscriptionUnsubscribeEndpointType extends AbstractEndpointType
         $subscription = $this->subscriptionManager->getSubscription($type);
         $strategy = $subscription->getStrategy();
         $subscriber = $this->subscriptionManager->createModel($subscription->getModel());
-        $subscriber->setConfirmationToken($token);
-        $subscriber->setSubscription($type);
+        $subscriber->confirmationToken = $token;
+        $subscriber->subscription = $type;
         $subscriber = $strategy->getStorage()->getSubscriber($subscriber);
 
         if (!$subscriber) {

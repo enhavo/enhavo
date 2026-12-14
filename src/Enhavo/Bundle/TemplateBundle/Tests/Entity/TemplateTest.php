@@ -25,6 +25,6 @@ class TemplateTest extends TestCase
 
         $template->setContent($content);
 
-        $this->assertEquals(NodeInterface::TYPE_ROOT, $content->getType(), 'After setContent, the content type should be root');
+        $this->assertEquals(NodeInterface::TYPE_ROOT, $content->type, 'After setContent, the content type should be root');
     }
 }

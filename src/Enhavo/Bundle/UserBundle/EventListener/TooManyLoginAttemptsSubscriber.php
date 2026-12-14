@@ -45,7 +45,7 @@ class TooManyLoginAttemptsSubscriber implements EventSubscriberInterface
         $exception = $event->getException();
 
         if ($user instanceof UserInterface && $exception instanceof BadCredentialsException) {
-            $user->setLastFailedLoginAttempt(new \DateTime());
+            $user->lastFailedLoginAttempt = new \DateTime();
             $user->setFailedLoginAttempts(1 + $user->getFailedLoginAttempts());
             $this->userManager->update($user);
         }
@@ -68,7 +68,7 @@ class TooManyLoginAttemptsSubscriber implements EventSubscriberInterface
         $user = $event->getUser();
 
         if ($user instanceof UserInterface) {
-            $user->setLastFailedLoginAttempt(null);
+            $user->lastFailedLoginAttempt = null;
             $user->setFailedLoginAttempts(0);
             $this->userManager->update($user);
         }

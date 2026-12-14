@@ -64,11 +64,11 @@ class LocalStorageType extends AbstractStorageType
     private function createReceiver(LocalSubscriber $subscriber)
     {
         $receiver = new Receiver();
-        $receiver->setEmail($subscriber->getEmail());
-        $receiver->setParameters([
-            'token' => $subscriber->getToken(),
-            'type' => $subscriber->getSubscription(),
-        ]);
+        $receiver->email = $subscriber->email;
+        $receiver->parameters = [
+            'token' => $subscriber->token,
+            'type' => $subscriber->subscription,
+        ];
 
         return $receiver;
     }
@@ -94,7 +94,7 @@ class LocalStorageType extends AbstractStorageType
         }
 
         foreach ($groups as $group) {
-            $group = $group instanceof Group ? $this->findGroup($group->getCode()) : $this->findGroup($group);
+            $group = $group instanceof Group ? $this->findGroup($group->code) : $this->findGroup($group);
             if ($localSubscriber->getGroups()->contains($group)) {
                 continue;
             }
@@ -120,7 +120,7 @@ class LocalStorageType extends AbstractStorageType
 
         if (count($groups)) {
             foreach ($groups as $group) {
-                $group = $group instanceof Group ? $this->findGroup($group->getCode()) : $this->findGroup($group);
+                $group = $group instanceof Group ? $this->findGroup($group->code) : $this->findGroup($group);
                 if (!$localSubscriber->getGroups()->contains($group)) {
                     continue;
                 }
@@ -145,13 +145,13 @@ class LocalStorageType extends AbstractStorageType
 
         if ($subscriber instanceof GroupAwareInterface) {
             foreach ($localSubscriber->getGroups() as $group) {
-                $group = $group instanceof Group ? $this->findGroup($group->getCode()) : $this->findGroup($group);
+                $group = $group instanceof Group ? $this->findGroup($group->code) : $this->findGroup($group);
                 $subscriber->addGroup($group);
             }
         }
 
-        $subscriber->setSubscription($localSubscriber->getSubscription());
-        $subscriber->setCreatedAt($localSubscriber->getCreatedAt());
+        $subscriber->subscription = $localSubscriber->subscription;
+        $subscriber->createdAt = $localSubscriber->createdAt;
 
         return $subscriber;
     }
@@ -169,7 +169,7 @@ class LocalStorageType extends AbstractStorageType
             $groups = $subscriber->getGroups();
         }
         foreach ($groups as $group) {
-            $group = $group instanceof Group ? $this->findGroup($group->getCode()) : $this->findGroup($group);
+            $group = $group instanceof Group ? $this->findGroup($group->code) : $this->findGroup($group);
             if (!$local->getGroups()->contains($group)) {
                 return false;
             }
@@ -182,8 +182,8 @@ class LocalStorageType extends AbstractStorageType
     {
         /** @var LocalSubscriberInterface $subscriber */
         $subscriber = $this->subscriberRepository->findOneBy([
-            'email' => $subscriber->getEmail(),
-            'subscription' => $subscriber->getSubscription(),
+            'email' => $subscriber->email,
+            'subscription' => $subscriber->subscription,
         ]);
 
         return $subscriber;

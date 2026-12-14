@@ -75,7 +75,7 @@ class RemoteFileNotFoundHandlerTest extends TestCase
             RemoteFileNotFoundHandler::PARAMETER_SERVER_URL => 'http://127.0.0.1:1234',
         ]);
 
-        $this->assertEquals('File could not be found.', $file->getContent()->getContent());
+        $this->assertEquals('File could not be found.', $file->content->getContent());
     }
 }
 

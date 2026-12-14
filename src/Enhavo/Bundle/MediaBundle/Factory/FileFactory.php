@@ -38,7 +38,7 @@ class FileFactory extends Factory
     {
         /** @var FileInterface $file */
         $file = parent::createNew();
-        $file->setCreatedAt(new \DateTime());
+        $file->createdAt = new \DateTime();
 
         return $file;
     }
@@ -47,10 +47,10 @@ class FileFactory extends Factory
     {
         $file = $this->createNew();
 
-        $file->setMimeType('application/octet-stream');
+        $file->mimeType = 'application/octet-stream';
 
         $content = new Content('');
-        $file->setContent($content);
+        $file->content = $content;
         $file->setBasename(basename($content->getFilePath()));
 
         $this->updateFile($file);
@@ -62,9 +62,9 @@ class FileFactory extends Factory
     {
         $file = $this->createNew();
 
-        $file->setMimeType($uploadedFile->getMimeType());
+        $file->mimeType = $uploadedFile->getMimeType();
         $file->setBasename($uploadedFile->getClientOriginalName());
-        $file->setContent(new PathContent($uploadedFile->getRealPath()));
+        $file->content = new PathContent($uploadedFile->getRealPath());
 
         $this->updateFile($file);
 
@@ -81,9 +81,9 @@ class FileFactory extends Factory
 
         $file = $this->createNew();
 
-        $file->setMimeType($this->guessMimeType($path));
+        $file->mimeType = $this->guessMimeType($path);
         $file->setBasename($fileInfo['basename']);
-        $file->setContent(new PathContent($path));
+        $file->content = new PathContent($path);
 
         $this->updateFile($file);
 
@@ -97,8 +97,8 @@ class FileFactory extends Factory
         $content = new Content($content);
 
         $file->setBasename(basename($content->getFilePath()));
-        $file->setMimeType($this->guessMimeType($content->getFilePath()));
-        $file->setContent($content);
+        $file->mimeType = $this->guessMimeType($content->getFilePath());
+        $file->content = $content;
 
         $this->updateFile($file);
 
@@ -108,12 +108,12 @@ class FileFactory extends Factory
     public function createFromFile(FileInterface $file): FileInterface
     {
         $newFile = $this->createNew();
-        $newFile->setContent(new Content($file->getContent()->getContent()));
-        $newFile->setMimeType($file->getMimeType());
+        $newFile->content = new Content($file->content->getContent());
+        $newFile->mimeType = $file->mimeType;
         $newFile->setFilename($file->getFilename());
-        $newFile->setExtension($file->getExtension());
+        $newFile->extension = $file->extension;
         $newFile->setParameters($file->getParameters());
-        $newFile->setOrder($file->getOrder());
+        $newFile->order = $file->order;
 
         $this->updateFile($newFile);
 
@@ -129,13 +129,13 @@ class FileFactory extends Factory
 
         $file = $this->createNew();
 
-        $file->setMimeType('application/octet-stream');
+        $file->mimeType = 'application/octet-stream';
         $headers = $response->getHeaders();
         $contentType = $headers['content-type'];
         if (!empty($contentType)) {
             $parsedHeader = $this->parseHeader($contentType[count($contentType) - 1]);
             if (!empty($parsedHeader) && isset($parsedHeader[0]) && isset($parsedHeader[0][0])) {
-                $file->setMimeType($parsedHeader[0][0]);
+                $file->mimeType = $parsedHeader[0][0];
             }
         }
 
@@ -162,7 +162,7 @@ class FileFactory extends Factory
 
         $file->setBasename($filename);
         $file->setGarbage(true);
-        $file->setContent(new Content((string) $response->getContent()));
+        $file->content = new Content((string) $response->getContent());
 
         $this->updateFile($file);
 
@@ -218,7 +218,7 @@ class FileFactory extends Factory
 
     protected function updateFile(FileInterface $file): void
     {
-        $file->setToken($this->tokenGenerator->generateToken(10));
-        $file->setChecksum($this->checksumGenerator->getChecksum($file->getContent()));
+        $file->token = $this->tokenGenerator->generateToken(10);
+        $file->checksum = $this->checksumGenerator->getChecksum($file->content);
     }
 }

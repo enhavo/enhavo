@@ -276,7 +276,7 @@ class TranslationManager
         ]);
 
         if (null !== $translation) {
-            return $translation->getObject();
+            return $translation->object;
         }
 
         if ($allowFallback) {

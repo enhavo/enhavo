@@ -19,63 +19,7 @@ use Enhavo\Bundle\MediaBundle\Model\FileInterface;
  */
 class PictureBlock extends AbstractBlock
 {
-    private ?string $title = null;
-    private ?string $caption = null;
-    private ?FileInterface $file = null;
-
-    /**
-     * Set title
-     *
-     * @param string $title
-     *
-     * @return PictureBlock
-     */
-    public function setTitle($title)
-    {
-        $this->title = $title;
-
-        return $this;
-    }
-
-    /**
-     * Get title
-     *
-     * @return string
-     */
-    public function getTitle()
-    {
-        return $this->title;
-    }
-
-    public function getCaption()
-    {
-        return $this->caption;
-    }
-
-    public function setCaption($caption)
-    {
-        $this->caption = $caption;
-    }
-
-    /**
-     * Set file
-     *
-     * @return PictureBlock
-     */
-    public function setFile(?FileInterface $file = null)
-    {
-        $this->file = $file;
-
-        return $this;
-    }
-
-    /**
-     * Get file
-     *
-     * @return FileInterface|null
-     */
-    public function getFile()
-    {
-        return $this->file;
-    }
+    public ?string $title = null;
+    public ?string $caption = null;
+    public ?FileInterface $file = null;
 }

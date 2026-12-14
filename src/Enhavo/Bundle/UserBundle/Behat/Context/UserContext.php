@@ -42,7 +42,7 @@ class UserContext implements Context, ClientAwareContext, KernelAwareContext
                 $user->setEnabled($data['enabled']);
             }
             if (array_key_exists('password', $data)) {
-                $user->setPlainPassword($data['password']);
+                $user->plainPassword = $data['password'];
             }
             if (array_key_exists('roles', $data)) {
                 $roles = explode(',', $data['roles']);
@@ -109,8 +109,8 @@ class UserContext implements Context, ClientAwareContext, KernelAwareContext
     private function createAdminUser($group)
     {
         $user = new User();
-        $user->setEmail('admin@enhavo.com');
-        $user->setPlainPassword('admin');
+        $user->email = 'admin@enhavo.com';
+        $user->plainPassword = 'admin';
         $user->setEnabled(true);
         $user->addGroup($group);
 
@@ -131,7 +131,7 @@ class UserContext implements Context, ClientAwareContext, KernelAwareContext
             }
         }
 
-        $group->setName('Admin');
+        $group->name = 'Admin';
 
         return $group;
     }
@@ -144,8 +144,8 @@ class UserContext implements Context, ClientAwareContext, KernelAwareContext
 
         if (null === $user) {
             $user = new User();
-            $user->setEmail($email);
-            $user->setUsername($username);
+            $user->email = $email;
+            $user->username = $username;
             $this->getManager()->persist($user);
         }
 

@@ -16,28 +16,8 @@ use Symfony\Cmf\Bundle\RoutingBundle\Doctrine\Orm\Route as BaseRouteModel;
 
 class Route extends BaseRouteModel implements RouteInterface
 {
-    private ?string $contentClass = null;
-    private ?int $contentId = null;
-
-    public function getContentClass(): ?string
-    {
-        return $this->contentClass;
-    }
-
-    public function setContentClass(?string $contentClass): void
-    {
-        $this->contentClass = $contentClass;
-    }
-
-    public function getContentId(): ?int
-    {
-        return $this->contentId;
-    }
-
-    public function setContentId(?int $contentId): void
-    {
-        $this->contentId = $contentId;
-    }
+    public ?string $contentClass = null;
+    public ?int $contentId = null;
 
     public function setPath(?string $pattern): static
     {

@@ -13,6 +13,7 @@ namespace Enhavo\Bundle\MediaBundle\Filter\Filter;
 
 use Enhavo\Bundle\MediaBundle\Filter\AbstractFilter;
 use Enhavo\Bundle\MediaBundle\Media\FormatManager;
+use Enhavo\Bundle\MediaBundle\Model\FileContentInterface;
 use Enhavo\Bundle\MediaBundle\Model\FilterSetting;
 
 class MimetypeFilter extends AbstractFilter
@@ -32,13 +33,13 @@ class MimetypeFilter extends AbstractFilter
 
     public function apply($file, FilterSetting $setting)
     {
-        $mimeType = $file->getMimeType();
+        $mimeType = $file instanceof FileContentInterface ? $file->mimeType : $file->getMimeType();
         $format = $setting->getSetting('format');
         $mimeTypes = $setting->getSetting('mimetypes', []);
         $settings = $this->formatManager->getFormatSettings($format);
         foreach ($settings as $setting) {
             if (in_array($mimeType, $mimeTypes)) {
-                $format = $this->formatManager->getFilter($setting->getType());
+                $format = $this->formatManager->getFilter($setting->type);
                 $format->apply($file, $setting);
             }
         }

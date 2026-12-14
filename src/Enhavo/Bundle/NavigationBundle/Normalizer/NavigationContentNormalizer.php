@@ -24,7 +24,7 @@ class NavigationContentNormalizer extends AbstractDataNormalizer
         }
 
         /** @var Content $object */
-        $content = $object->getContent();
+        $content = $object->content;
         if (null !== $content) {
             $normalizedContent = $this->normalizer->normalize($content, null, ['groups' => 'endpoint.navigation']);
             $data->add($normalizedContent);

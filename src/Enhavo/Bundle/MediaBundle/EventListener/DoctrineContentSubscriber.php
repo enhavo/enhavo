@@ -47,7 +47,7 @@ class DoctrineContentSubscriber implements EventSubscriber
         $object = $args->getObject();
         if ($object instanceof FileInterface || $object instanceof FormatInterface) {
             try {
-                $object->setContent($this->storage->saveContent($object));
+                $object->content = $this->storage->saveContent($object);
             } catch (FileNotFoundException $exception) {
                 $this->handler->handleSave($object, $this->storage, $exception, $this->fileNotFoundHandlerParameters);
             }
@@ -59,7 +59,7 @@ class DoctrineContentSubscriber implements EventSubscriber
         $object = $args->getObject();
         if ($object instanceof FileInterface || $object instanceof FormatInterface) {
             try {
-                $object->setContent($this->storage->saveContent($object));
+                $object->content = $this->storage->saveContent($object);
             } catch (FileNotFoundException $exception) {
                 $this->handler->handleSave($object, $this->storage, $exception, $this->fileNotFoundHandlerParameters);
             }
@@ -71,7 +71,7 @@ class DoctrineContentSubscriber implements EventSubscriber
         $object = $args->getObject();
         if ($object instanceof FileInterface || $object instanceof FormatInterface) {
             try {
-                $object->setContent($this->storage->getContent($object));
+                $object->content = $this->storage->getContent($object);
             } catch (FileNotFoundException $exception) {
                 $this->handler->handleLoad($object, $this->storage, $exception, $this->fileNotFoundHandlerParameters);
             }

@@ -36,8 +36,8 @@ class NavigationEndpointExtension extends AbstractEndpointTypeExtension
 
         $navigationData = [];
         foreach ($navigations as $navigation) {
-            if (true === $options['navigation'] || (is_array($options['navigation']) && in_array($navigation->getCode(), $options['navigation']))) {
-                $navigationData[$navigation->getCode()] = $this->normalize($navigation, null, ['groups' => ['endpoint.navigation']]);
+            if (true === $options['navigation'] || (is_array($options['navigation']) && in_array($navigation->code, $options['navigation']))) {
+                $navigationData[$navigation->code] = $this->normalize($navigation, null, ['groups' => ['endpoint.navigation']]);
             }
         }
 

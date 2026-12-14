@@ -25,7 +25,7 @@ class TemplateFactory extends Factory
 
         $route = new Route();
         $route->setPath(sprintf('/%s/{slug}', $template->getKey()));
-        $new->setRoute($route);
+        $new->route = $route;
 
         $block = new Node();
         $new->setContent($block);

@@ -34,12 +34,12 @@ class SubscriberExistsValidator extends ConstraintValidator
     public function validate($value, Constraint $constraint): void
     {
         if ($value instanceof SubscriberInterface) {
-            $subscription = $this->manager->getSubscription($value->getSubscription());
+            $subscription = $this->manager->getSubscription($value->subscription);
             $strategy = $subscription->getStrategy();
-            if (null !== $value->getEmail() && $strategy->exists($value)) {
+            if (null !== $value->email && $strategy->exists($value)) {
                 $message = $strategy->handleExists($value);
                 $this->context->buildViolation($message ?? $constraint->message)
-                    ->setParameter('%email%', $value->getEmail())
+                    ->setParameter('%email%', $value->email)
                     ->addViolation();
             }
         }

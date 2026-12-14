@@ -17,15 +17,7 @@ use Symfony\Component\Security\Core\User\UserInterface as BaseUserInterface;
 
 interface ApiTokenAwareInterface extends BaseUserInterface, GroupableInterface, PasswordAuthenticatedUserInterface, Timestampable
 {
-    public function getApiToken(): ?string;
-
-    public function setApiToken(?string $token): void;
-
-    public function getApiAccess(): bool;
-
-    public function setApiAccess(bool $apiAccess): void;
-
-    public function getApiTokenCreatedAt(): ?\DateTime;
-
-    public function setApiTokenCreatedAt(?\DateTime $apiTokenCreatedAt): void;
+    public ?string $apiToken { get; set; }
+    public bool $apiAccess { get; set; }
+    public ?\DateTime $apiTokenCreatedAt { get; set; }
 }

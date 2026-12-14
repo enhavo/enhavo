@@ -49,9 +49,9 @@ class MediaColumn extends AbstractColumnType
             usort($files, function ($a, $b) {
                 /** @var FileInterface $a */
                 /** @var FileInterface $b */
-                if ($a->getOrder() == $b->getOrder()) {
+                if ($a->order == $b->order) {
                     return 0;
-                } elseif ($a->getOrder() > $b->getOrder()) {
+                } elseif ($a->order > $b->order) {
                     return 1;
                 }
 

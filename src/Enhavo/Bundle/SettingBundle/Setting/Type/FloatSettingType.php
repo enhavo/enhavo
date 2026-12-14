@@ -27,9 +27,9 @@ class FloatSettingType extends AbstractSettingType
     {
         $settingEntity = $this->parent->getSettingEntity($options, $key);
 
-        if (null === $settingEntity->getValue()) {
-            $settingEntity->setValue(new BasicValue(BasicValue::TYPE_FLOAT, $settingEntity));
-            $settingEntity->getValue()->setValue($options['default']);
+        if (null === $settingEntity->value) {
+            $settingEntity->value = new BasicValue(BasicValue::TYPE_FLOAT, $settingEntity);
+            $settingEntity->value->setValue($options['default']);
 
             return;
         }

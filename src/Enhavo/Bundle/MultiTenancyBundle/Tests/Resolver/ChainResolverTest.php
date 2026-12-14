@@ -11,7 +11,7 @@
 
 namespace Enhavo\Bundle\MultiTenancyBundle\Tests\Resolver;
 
-use Enhavo\Bundle\MultiTenancyBundle\Model\TenantInterface;
+use Enhavo\Bundle\MultiTenancyBundle\Model\Tenant;
 use Enhavo\Bundle\MultiTenancyBundle\Resolver\ChainResolver;
 use Enhavo\Bundle\MultiTenancyBundle\Resolver\ResolverInterface;
 use PHPUnit\Framework\TestCase;
@@ -20,11 +20,11 @@ class ChainResolverTest extends TestCase
 {
     public function testResolver()
     {
-        $tenantOne = $this->createMock(TenantInterface::class);
+        $tenantOne = $this->createMock(Tenant::class);
         $resolverMockOne = $this->createMock(ResolverInterface::class);
         $resolverMockOne->method('getTenant')->willReturn($tenantOne);
 
-        $tenantTwo = $this->createMock(TenantInterface::class);
+        $tenantTwo = $this->createMock(Tenant::class);
         $resolverMockTwo = $this->createMock(ResolverInterface::class);
         $resolverMockTwo->method('getTenant')->willReturn($tenantTwo);
 

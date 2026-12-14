@@ -19,9 +19,9 @@ class TranslationRouteTest extends TestCase
     public function testGettersSetters()
     {
         $route = new TranslationRoute();
-        $route->setLocale('_de');
-        $route->setProperty('_prop');
-        $this->assertEquals('_de', $route->getLocale());
-        $this->assertEquals('_prop', $route->getProperty());
+        $route->locale = '_de';
+        $route->property = '_prop';
+        $this->assertEquals('_de', $route->locale);
+        $this->assertEquals('_prop', $route->property);
     }
 }

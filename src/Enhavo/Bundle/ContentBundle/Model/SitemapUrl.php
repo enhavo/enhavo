@@ -23,70 +23,22 @@ class SitemapUrl
     /**
      * @var string
      */
-    private $location;
+    public $location;
 
     /**
      * @var \DateTime
      */
-    private $lastModified;
+    public $lastModified;
 
     /**
      * @var SitemapImage[]
      */
-    private $images = [];
+    public $images = [];
 
     /**
      * @var SitemapVideo[]
      */
-    private $videos = [];
-
-    /**
-     * @return string
-     */
-    public function getLocation()
-    {
-        return $this->location;
-    }
-
-    /**
-     * @param string $location
-     */
-    public function setLocation($location)
-    {
-        $this->location = $location;
-    }
-
-    /**
-     * @return \DateTime
-     */
-    public function getLastModified()
-    {
-        return $this->lastModified;
-    }
-
-    /**
-     * @param \DateTime $lastModified
-     */
-    public function setLastModified($lastModified)
-    {
-        $this->lastModified = $lastModified;
-    }
-
-    /**
-     * @return SitemapImage[]
-     */
-    public function getImages()
-    {
-        return $this->images;
-    }
-
-    /**
-     * @param SitemapImage[] $images
-     */
-    public function setImages($images)
-    {
-        $this->images = $images;
-    }
+    public $videos = [];
 
     /**
      * @param SitemapImage[] $image
@@ -94,22 +46,6 @@ class SitemapUrl
     public function addImage($image)
     {
         $this->images[] = $image;
-    }
-
-    /**
-     * @return SitemapVideo[]
-     */
-    public function getVideos()
-    {
-        return $this->videos;
-    }
-
-    /**
-     * @param SitemapVideo[] $videos
-     */
-    public function setVideos($videos)
-    {
-        $this->videos = $videos;
     }
 
     public function addVideo($video)

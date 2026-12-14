@@ -24,17 +24,7 @@ class Product implements Routeable
 {
     #[ORM\ManyToOne(targetEntity: RouteInterface::class, cascade: ['persist', 'refresh', 'remove'])]
     #[ORM\JoinColumn(onDelete: 'SET NULL')]
-    private ?RouteInterface $route = null;
-
-    public function getRoute(): ?RouteInterface
-    {
-        return $this->route;
-    }
-
-    public function setRoute(?RouteInterface $route): void
-    {
-        $this->route = $route;
-    }
+    public ?RouteInterface $route = null;
 
     // ...
 }

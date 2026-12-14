@@ -38,8 +38,8 @@ class TemplateDoctrineSubscriber implements EventSubscriber
     {
         $entity = $args->getObject();
         if ($entity instanceof Template) {
-            $template = $this->getTemplateManager()->getTemplate($entity->getCode());
-            $entity->setTemplate($template);
+            $template = $this->getTemplateManager()->getTemplate($entity->code);
+            $entity->template = $template;
         }
     }
 

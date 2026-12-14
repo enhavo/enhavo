@@ -13,10 +13,5 @@ namespace Enhavo\Bundle\RoutingBundle\Model;
 
 interface Routeable
 {
-    /**
-     * @return RouteInterface
-     */
-    public function getRoute();
-
-    public function setRoute(RouteInterface $route);
+    public ?RouteInterface $route { get; set; }
 }

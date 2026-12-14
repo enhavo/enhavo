@@ -35,6 +35,7 @@ class PendingSubscriberActiveEndpointTypeTest extends TestCase
     {
         $dependencies = new PendingSubscriberActiveEndpointTypeDependencies();
         $dependencies->subscriptionManager = $this->getMockBuilder(SubscriptionManager::class)->disableOriginalConstructor()->getMock();
+        $dependencies->subscriptionManager->method('createModel')->willReturn(new Subscriber());
         $dependencies->pendingManager = $this->getMockBuilder(PendingSubscriberManager::class)->disableOriginalConstructor()->getMock();
 
         return $dependencies;
@@ -85,8 +86,8 @@ class PendingSubscriberActiveEndpointTypeTest extends TestCase
             'id' => 99,
         ]);
         $pendingSubscriber = new PendingSubscriber();
-        $pendingSubscriber->setData(new Subscriber());
-        $pendingSubscriber->setSubscription('default');
+        $pendingSubscriber->data = new Subscriber();
+        $pendingSubscriber->subscription = 'default';
         /** @var Subscription|MockObject $subscription */
         $subscription = $this->createSubscription('default');
         $subscription->getStrategy()->expects($this->once())->method('activateSubscriber');

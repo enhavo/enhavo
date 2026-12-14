@@ -26,17 +26,17 @@ class DataSet
     /**
      * @var string
      */
-    private $contentClass;
+    public $contentClass;
 
     /**
      * @var object
      */
-    private $content;
+    public $content;
 
     /**
      * @var int
      */
-    private $contentId;
+    public $contentId;
 
     /**
      * @var ArrayCollection
@@ -64,54 +64,6 @@ class DataSet
         return $this->id;
     }
 
-    /**
-     * @return string
-     */
-    public function getContentClass()
-    {
-        return $this->contentClass;
-    }
-
-    /**
-     * @param string $contentClass
-     */
-    public function setContentClass($contentClass)
-    {
-        $this->contentClass = $contentClass;
-    }
-
-    /**
-     * @return object
-     */
-    public function getContent()
-    {
-        return $this->content;
-    }
-
-    /**
-     * @param object $content
-     */
-    public function setContent($content)
-    {
-        $this->content = $content;
-    }
-
-    /**
-     * @return int
-     */
-    public function getContentId()
-    {
-        return $this->contentId;
-    }
-
-    /**
-     * @param int $contentId
-     */
-    public function setContentId($contentId)
-    {
-        $this->contentId = $contentId;
-    }
-
     public function addIndex($index)
     {
         $index->setDataset($this);
@@ -123,7 +75,7 @@ class DataSet
      */
     public function removeIndex(Index $index)
     {
-        $index->setDataset(null);
+        $index->dataSet = null;
         $this->indexes->removeElement($index);
     }
 
@@ -139,14 +91,14 @@ class DataSet
     {
         /** @var Index $index */
         foreach ($this->indexes as $index) {
-            $index->setDataSet(null);
+            $index->dataSet = null;
         }
         $this->indexes->clear();
     }
 
     public function addFilter(Filter $filter)
     {
-        $filter->setDataSet($this);
+        $filter->dataSet = $this;
         $this->filters->add($filter);
     }
 
@@ -155,7 +107,7 @@ class DataSet
      */
     public function removeFilter(Filter $filter)
     {
-        $filter->setDataSet(null);
+        $filter->dataSet = null;
         $this->filters->removeElement($filter);
     }
 
@@ -171,7 +123,7 @@ class DataSet
     {
         /** @var Filter $filter */
         foreach ($this->filters as $filter) {
-            $filter->setDataSet(null);
+            $filter->dataSet = null;
         }
         $this->filters->clear();
     }

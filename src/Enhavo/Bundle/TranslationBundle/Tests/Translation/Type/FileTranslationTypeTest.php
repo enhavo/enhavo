@@ -11,7 +11,7 @@
 
 namespace Enhavo\Bundle\TranslationBundle\Tests\Translation\Type;
 
-use Enhavo\Bundle\MediaBundle\Model\FileInterface;
+use Enhavo\Bundle\MediaBundle\Entity\File;
 use Enhavo\Bundle\TranslationBundle\Translation\Type\FileTranslationType;
 use Enhavo\Bundle\TranslationBundle\Translator\Media\FileTranslator;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -54,7 +54,7 @@ class FileTranslationTypeTest extends TestCase
     public function testGetTranslation()
     {
         $fileTranslator = $this->createDependencies();
-        $file = $this->getMockBuilder(FileInterface::class)->getMock();
+        $file = $this->getMockBuilder(File::class)->getMock();
         $fileTranslator->expects($this->once())->method('getTranslation')->willReturn($file);
 
         $type = $this->createInstance($fileTranslator);
@@ -64,7 +64,7 @@ class FileTranslationTypeTest extends TestCase
     public function testGetDefaultValue()
     {
         $fileTranslator = $this->createDependencies();
-        $file = $this->getMockBuilder(FileInterface::class)->getMock();
+        $file = $this->getMockBuilder(File::class)->getMock();
         $fileTranslator->expects($this->once())->method('getDefaultValue')->willReturn($file);
 
         $type = $this->createInstance($fileTranslator);

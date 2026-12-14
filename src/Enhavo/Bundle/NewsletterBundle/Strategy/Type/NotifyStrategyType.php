@@ -33,7 +33,7 @@ class NotifyStrategyType extends AbstractStrategyType
     {
         $this->preAddSubscriber($subscriber);
 
-        $subscriber->setCreatedAt(new \DateTime());
+        $subscriber->createdAt = new \DateTime();
         $this->getStorage()->saveSubscriber($subscriber);
         $this->notifySubscriber($subscriber, $options);
         $this->notifyAdmin($subscriber, $options);
@@ -51,7 +51,7 @@ class NotifyStrategyType extends AbstractStrategyType
             $senderName = $options['sender_name'];
             $subject = $this->trans($options['subject'], [], $options['translation_domain']);
 
-            $message = $this->newsletterManager->createMessage($from, $senderName, $subscriber->getEmail(), $subject, $template, [
+            $message = $this->newsletterManager->createMessage($from, $senderName, $subscriber->email, $subject, $template, [
                 'subscriber' => $subscriber,
             ], $options['content_type']);
             $this->newsletterManager->sendMessage($message);

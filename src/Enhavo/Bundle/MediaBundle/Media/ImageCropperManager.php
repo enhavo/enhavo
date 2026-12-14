@@ -23,7 +23,7 @@ class ImageCropperManager
     public function getFormatRatio(string|FormatInterface $format): ?float
     {
         if ($format instanceof FormatInterface) {
-            $name = $format->getName();
+            $name = $format->name;
         } else {
             $name = $format;
         }

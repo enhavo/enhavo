@@ -32,12 +32,12 @@ trait FileTrait
             foreach ($files as $file) {
                 $data[] = [
                     'id' => $file->getId(),
-                    'token' => $file->getToken(),
+                    'token' => $file->token,
                     'filename' => $file->getFilename(),
                     'basename' => $file->getBasename(),
-                    'extension' => $file->getExtension(),
-                    'mimeType' => $file->getMimeType(),
-                    'checksum' => $file->getChecksum(),
+                    'extension' => $file->extension,
+                    'mimeType' => $file->mimeType,
+                    'checksum' => $file->checksum,
                     'shortChecksum' => $file->getShortChecksum(),
                 ];
             }
@@ -46,12 +46,12 @@ trait FileTrait
         if ($files instanceof FileInterface) {
             $data = [
                 'id' => $files->getId(),
-                'token' => $files->getToken(),
+                'token' => $files->token,
                 'filename' => $files->getFilename(),
                 'basename' => $files->getBasename(),
-                'extension' => $files->getExtension(),
-                'mimeType' => $files->getMimeType(),
-                'checksum' => $files->getChecksum(),
+                'extension' => $files->extension,
+                'mimeType' => $files->mimeType,
+                'checksum' => $files->checksum,
                 'shortChecksum' => $files->getShortChecksum(),
             ];
         }

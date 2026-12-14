@@ -18,43 +18,8 @@ namespace Enhavo\Bundle\NewsletterBundle\Model;
  */
 interface LocalSubscriberInterface extends GroupAwareInterface
 {
-    /**
-     * Set email
-     *
-     * @param string $email
-     *
-     * @return SubscriberInterface
-     */
-    public function setEmail($email);
-
-    /**
-     * Get email
-     *
-     * @return string
-     */
-    public function getEmail();
-
-    /**
-     * @return \DateTime
-     */
-    public function getCreatedAt();
-
-    /**
-     * @param \DateTime $createdAt
-     */
-    public function setCreatedAt($createdAt);
-
-    /**
-     * @param string $key
-     */
-    public function setSubscription($key);
-
-    /**
-     * @return string
-     */
-    public function getSubscription();
-
-    public function getToken(): ?string;
-
-    public function setToken(?string $token): void;
+    public ?string $email { get; set; }
+    public ?\DateTime $createdAt { get; set; }
+    public ?string $subscription { get; set; }
+    public ?string $token { get; set; }
 }

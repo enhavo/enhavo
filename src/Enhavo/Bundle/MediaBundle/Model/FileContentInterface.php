@@ -19,11 +19,8 @@ interface FileContentInterface
 
     public function getBasename(): string;
 
-    public function getExtension(): ?string;
-
-    public function getMimeType(): string;
-
-    public function getContent(): ContentInterface;
-
-    public function getChecksum(): string;
+    public ?string $extension { get; }
+    public ?string $mimeType { get; }
+    public ?ContentInterface $content { get; }
+    public ?string $checksum { get; }
 }

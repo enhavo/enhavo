@@ -34,12 +34,12 @@ class RedirectManager
     public function update(RedirectInterface $redirect)
     {
         $this->checkFrom($redirect);
-        $route = $redirect->getRoute();
+        $route = $redirect->route;
         if (null === $route) {
             $route = new Route();
-            $redirect->setRoute($route);
+            $redirect->route = $route;
         }
-        $route->setStaticPrefix($redirect->getFrom());
+        $route->setStaticPrefix($redirect->from);
 
         if (null === $route->getName()) {
             $route->setName($this->getRandomName());
@@ -52,10 +52,10 @@ class RedirectManager
 
     public function checkFrom(RedirectInterface $redirect)
     {
-        $from = $redirect->getFrom();
+        $from = $redirect->from;
         $uri = Http::createFromString($from);
         $from = $uri->withScheme('')->withHost('');
-        $redirect->setFrom($from);
+        $redirect->from = $from;
     }
 
     protected function getRandomName()

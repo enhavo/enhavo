@@ -85,7 +85,7 @@ class LocalePrefixGeneratorTest extends TestCase
         $instance = $this->createInstance($dependencies);
 
         $entity = new RouteableMock();
-        $entity->setRoute($dependencies->routeFactory->createNew());
+        $entity->route = $dependencies->routeFactory->createNew();
         $entity->setName('harry');
 
         $instance->generate($entity, [
@@ -98,7 +98,7 @@ class LocalePrefixGeneratorTest extends TestCase
             'translation_prefix_locale' => false,
             'max_length' => 255
         ]);
-        $route = $entity->getRoute();
+        $route = $entity->route;
         $this->assertEquals('/harry', $route->getStaticPrefix());
 
         $instance->generate($entity, [
@@ -150,7 +150,7 @@ class LocalePrefixGeneratorTest extends TestCase
         $dependencies->routeTranslator->expects($this->exactly(1))->method('setTranslation');
 
         $entity = new RouteableMock();
-        $entity->setRoute($dependencies->routeFactory->createNew());
+        $entity->route = $dependencies->routeFactory->createNew();
         $entity->setName('harry hirsch');
 
         $instance->generate($entity, [
@@ -187,7 +187,7 @@ class LocalePrefixGeneratorTest extends TestCase
         $dependencies->routeTranslator->expects($this->exactly(1))->method('setTranslation');
 
         $entity = new RouteableMock();
-        $entity->setRoute($dependencies->routeFactory->createNew());
+        $entity->route = $dependencies->routeFactory->createNew();
         $entity->setName('harry hirsch');
 
         $instance->generate($entity, [
@@ -227,7 +227,7 @@ class LocalePrefixGeneratorTest extends TestCase
         $dependencies->routeTranslator->expects($this->exactly(1))->method('setTranslation');
 
         $entity = new RouteableMock();
-        $entity->setRoute($dependencies->routeFactory->createNew());
+        $entity->route = $dependencies->routeFactory->createNew();
         $entity->setName('harry hirsch');
 
         $instance->generate($entity, [
@@ -263,7 +263,7 @@ class LocalePrefixGeneratorTest extends TestCase
         $dependencies->routeTranslator->expects($this->exactly(2))->method('setTranslation');
 
         $entity = new RouteableMock();
-        $entity->setRoute($dependencies->routeFactory->createNew());
+        $entity->route = $dependencies->routeFactory->createNew();
         $entity->setName('harry hirsch');
 
         $instance->generate($entity, [

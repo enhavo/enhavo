@@ -29,7 +29,7 @@ class LinkVoter implements VoterInterface
     {
         $subject = $node->getSubject();
         if ($subject instanceof Link) {
-            $link = $subject->getLink();
+            $link = $subject->link;
             if ($this->match($link)) {
                 return VoterInterface::VOTE_IN;
             }

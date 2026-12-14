@@ -50,12 +50,12 @@ class CleverReachGroupType extends AbstractType
                 if ($options['groups']) {
                     foreach ($options['groups'] as $group) {
                         $remoteGroup = $storage->getGroup($group);
-                        $choices[$remoteGroup->getName()] = $remoteGroup->getCode();
+                        $choices[$remoteGroup->name] = $remoteGroup->code;
                     }
                 } else {
                     $groups = $storage->getGroups();
                     foreach ($groups as $group) {
-                        $choices[$group->getName()] = $group->getCode();
+                        $choices[$group->name] = $group->code;
                     }
                 }
 

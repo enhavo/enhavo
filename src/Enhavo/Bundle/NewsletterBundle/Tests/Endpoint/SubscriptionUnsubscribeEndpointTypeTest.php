@@ -16,7 +16,6 @@ use Enhavo\Bundle\ApiBundle\Endpoint\Context;
 use Enhavo\Bundle\ApiBundle\Tests\EndpointTestTrait;
 use Enhavo\Bundle\NewsletterBundle\Endpoint\SubscriptionUnsubscribeEndpointType;
 use Enhavo\Bundle\NewsletterBundle\Model\Subscriber;
-use Enhavo\Bundle\NewsletterBundle\Model\SubscriberInterface;
 use Enhavo\Bundle\NewsletterBundle\Storage\Storage;
 use Enhavo\Bundle\NewsletterBundle\Strategy\Strategy;
 use Enhavo\Bundle\NewsletterBundle\Subscription\Subscription;
@@ -35,6 +34,7 @@ class SubscriptionUnsubscribeEndpointTypeTest extends TestCase
     {
         $dependencies = new SubscriptionUnsubscribeEndpointTypeDependencies();
         $dependencies->subscriptionManager = $this->getMockBuilder(SubscriptionManager::class)->disableOriginalConstructor()->getMock();
+        $dependencies->subscriptionManager->method('createModel')->willReturn(new Subscriber());
         $dependencies->translator = $this->getMockBuilder(TranslatorInterface::class)->disableOriginalConstructor()->getMock();
 
         return $dependencies;
@@ -65,7 +65,7 @@ class SubscriptionUnsubscribeEndpointTypeTest extends TestCase
     public function testUnsubscribeAction()
     {
         $dependencies = $this->createDependencies();
-        $subscriberMock = $this->getMockBuilder(SubscriberInterface::class)->getMock();
+        $subscriberMock = $this->getMockBuilder(Subscriber::class)->getMock();
 
         $subscription = $this->createSubscription('default');
         $subscription->getStrategy()->expects($this->once())->method('removeSubscriber')->willReturn('removed');

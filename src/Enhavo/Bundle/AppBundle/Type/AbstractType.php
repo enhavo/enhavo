@@ -17,7 +17,6 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 
 abstract class AbstractType implements TypeInterface
 {
-
     /**
      * Return the value the given property and object.
      *
@@ -50,6 +49,10 @@ abstract class AbstractType implements TypeInterface
         $method = sprintf('get%s', ucfirst($property));
         if (method_exists($resource, $method)) {
             return call_user_func([$resource, $method]);
+        }
+
+        if (property_exists($resource, $property) && (new \ReflectionProperty($resource, $property))->isPublic()) {
+            return $resource->$property;
         }
 
         throw new PropertyNotExistsException(sprintf('Trying to call "get%s" or "is%s" on class "%s", but method does not exist. Maybe you spelled it wrong or you didn\'t add the getter for property "%s"', ucfirst($property), ucfirst($property), get_class($resource), $property));

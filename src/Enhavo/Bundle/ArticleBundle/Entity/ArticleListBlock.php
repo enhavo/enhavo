@@ -15,33 +15,7 @@ use Enhavo\Bundle\BlockBundle\Entity\AbstractBlock;
 
 class ArticleListBlock extends AbstractBlock
 {
-    /**
-     * @var bool
-     */
-    private $pagination = true;
+    public ?bool $pagination = true;
 
-    /**
-     * @var int
-     */
-    private $limit = 10;
-
-    public function getPagination(): ?bool
-    {
-        return $this->pagination;
-    }
-
-    public function setPagination(?bool $pagination = null): void
-    {
-        $this->pagination = $pagination;
-    }
-
-    public function getLimit(): ?int
-    {
-        return $this->limit;
-    }
-
-    public function setLimit(?int $limit = null): void
-    {
-        $this->limit = $limit;
-    }
+    public ?int $limit = 10;
 }

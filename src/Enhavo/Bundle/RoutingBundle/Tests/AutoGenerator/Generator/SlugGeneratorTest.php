@@ -73,7 +73,7 @@ class SlugGeneratorTest extends TestCase
             'unique' => false,
             'overwrite' => false,
         ]);
-        $slug = $resource->getSlug();
+        $slug = $resource->slug;
         $this->assertEquals('resource-name', $slug);
     }
 
@@ -84,7 +84,7 @@ class SlugGeneratorTest extends TestCase
 
         $resource = $this->createResource();
         $resource->setName('Resource Name');
-        $resource->setSlug('other-name');
+        $resource->slug = 'other-name';
 
         $instance->generate($resource, [
             'property' => 'name',
@@ -92,7 +92,7 @@ class SlugGeneratorTest extends TestCase
             'unique' => false,
             'overwrite' => false,
         ]);
-        $slug = $resource->getSlug();
+        $slug = $resource->slug;
         $this->assertEquals('other-name', $slug);
     }
 
@@ -104,7 +104,6 @@ class SlugGeneratorTest extends TestCase
         $count = 1;
         $dependencies->query->method('getResult')->willReturnCallback(function () use (&$count) {
             return [0 => ['nr' => $count--]];
-
         });
 
         $instance = $this->createInstance($dependencies);
@@ -118,7 +117,7 @@ class SlugGeneratorTest extends TestCase
             'unique' => true,
             'overwrite' => false,
         ]);
-        $slug = $resource->getSlug();
+        $slug = $resource->slug;
         $this->assertEquals('resource-name-1', $slug);
     }
 }

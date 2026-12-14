@@ -56,8 +56,8 @@ class FileReplaceEndpointType extends AbstractEndpointType
 
         $newFile = $this->fileFactory->createFromUploadedFile($uploadedFile);
 
-        $file->setContent($newFile->getContent());
-        $file->setMimeType($newFile->getMimeType());
+        $file->content = $newFile->content;
+        $file->mimeType = $newFile->mimeType;
         $file->setBasename($newFile->getBasename());
 
         $this->resourceManager->save($file);

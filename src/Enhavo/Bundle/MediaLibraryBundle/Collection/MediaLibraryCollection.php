@@ -37,15 +37,15 @@ class MediaLibraryCollection extends TableCollection
     protected function createItem($resource, array $context): ResourceItem
     {
         /** @var ItemInterface $resource */
-        $file = $resource->getFile();
+        $file = $resource->file;
 
         $item = parent::createItem($resource, $context);
         $item['previewImageUrl'] = $this->urlGenerator->generateFormat($file, 'enhavoMediaLibraryThumb');
-        $item['icon'] = $this->mediaLibraryManager->getContentTypeIcon($resource->getContentType());
+        $item['icon'] = $this->mediaLibraryManager->getContentTypeIcon($resource->contentType);
         $item['label'] = $file->getBasename();
-        $item['suffix'] = $file->getExtension();
-        $item['type'] = $resource->getContentType();
-        $item['date'] = $file->getCreatedAt() ? $file->getCreatedAt()->format('Y-m-d') : '';
+        $item['suffix'] = $file->extension;
+        $item['type'] = $resource->contentType;
+        $item['date'] = $file->createdAt ? $file->createdAt->format('Y-m-d') : '';
 
         return $item;
     }

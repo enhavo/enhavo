@@ -41,8 +41,8 @@ class MediaSettingType extends AbstractSettingType
     {
         $settingEntity = $this->parent->getSettingEntity($options, $key);
 
-        if (null === $settingEntity->getValue()) {
-            $settingEntity->setValue(new MediaValue($options['multiple'], $settingEntity));
+        if (null === $settingEntity->value) {
+            $settingEntity->value = new MediaValue($options['multiple'], $settingEntity);
 
             if ($options['multiple'] && is_array($options['default']) && count($options['default'])) {
                 $files = new ArrayCollection();
@@ -50,10 +50,10 @@ class MediaSettingType extends AbstractSettingType
                     $file = $this->fileFactory->createFromPath($path);
                     $files->add($file);
                 }
-                $settingEntity->getValue()->setValue($files);
+                $settingEntity->value->setValue($files);
             } elseif (!$options['multiple'] && null !== $options['default']) {
                 $file = $this->fileFactory->createFromPath($options['default']);
-                $settingEntity->getValue()->setValue($file);
+                $settingEntity->value->setValue($file);
             }
         }
     }

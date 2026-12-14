@@ -13,17 +13,5 @@ namespace Enhavo\Bundle\TaxonomyBundle\Model;
 
 interface TaxonomyInterface
 {
-    /**
-     * Set name
-     *
-     * @param string $name
-     */
-    public function setName($name);
-
-    /**
-     * Get name
-     *
-     * @return string
-     */
-    public function getName();
+    public ?string $name { get; set; }
 }

@@ -24,7 +24,7 @@ class RequestContext extends \Symfony\Component\Routing\RequestContext
 
     public function getTenant(): ?string
     {
-        return $this->resolver->getTenant()?->getKey();
+        return $this->resolver->getTenant()?->key;
     }
 
     public function getResolver(): ?ResolverInterface

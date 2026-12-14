@@ -17,20 +17,10 @@ interface FileInterface extends FileContentInterface
 {
     public function getId();
 
-    public function getToken(): ?string;
-
-    public function setToken(string $token);
-
-    public function setMimeType(string $mimeType);
-
-    public function getMimeType(): string;
-
-    public function setExtension(?string $extension);
-
-    public function setOrder(?int $order);
-
-    public function getOrder(): ?int;
-
+    public ?string $token { get; set; }
+    public ?string $mimeType { get; set; }
+    public ?string $extension { get; set; }
+    public ?int $order { get; set; }
     public function setFilename(string $filename);
 
     public function setBasename(string $basename);
@@ -47,17 +37,12 @@ interface FileInterface extends FileContentInterface
 
     public function setGarbage(bool $garbage, ?\DateTime $garbageTimestamp = null);
 
-    public function getGarbageTimestamp(): ?\DateTime;
-
-    public function setGarbageTimestamp(?\DateTime $garbageTimestamp);
-
+    public ?\DateTime $garbageTimestamp { get; set; }
     public function isImage(): bool;
 
-    public function setContent(ContentInterface $content);
-
+    public ?ContentInterface $content { get; set; }
     public function getShortChecksum(): string;
 
-    public function setChecksum(string $checksum);
-
-    public function setGarbageCheckedAt(?\DateTime $garbageCheckedAt);
+    public ?string $checksum { get; set; }
+    public ?\DateTime $garbageCheckedAt { get; set; }
 }

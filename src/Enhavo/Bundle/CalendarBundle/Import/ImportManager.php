@@ -67,10 +67,10 @@ class ImportManager
                 /** @var Appointment $appointmentFromDb */
                 $appointmentFromDb = $this->container->get('doctrine.orm.entity_manager')
                     ->getRepository(Appointment::class)->findOneBy([
-                        'externalId' => $appointmentToImport->getExternalId(),
+                        'externalId' => $appointmentToImport->externalId,
                     ]);
 
-                $externalIdsHandled[] = $appointmentToImport->getExternalId();
+                $externalIdsHandled[] = $appointmentToImport->externalId;
 
                 if (!$appointmentFromDb) {
                     $this->container->get('doctrine.orm.entity_manager')->persist($appointmentToImport);
@@ -94,9 +94,9 @@ class ImportManager
         $appointments = $this->container->get('doctrine.orm.entity_manager')->getRepository(Appointment::class)->findAll();
         /** @var Appointment $appointment */
         foreach ($appointments as $appointment) {
-            if (!in_array($appointment->getImporterName(), $validImporters)) {
-                if (!in_array($appointment->getImporterName(), $obsoleteImporters)) {
-                    $obsoleteImporters[] = $appointment->getImporterName();
+            if (!in_array($appointment->importerName, $validImporters)) {
+                if (!in_array($appointment->importerName, $obsoleteImporters)) {
+                    $obsoleteImporters[] = $appointment->importerName;
                 }
             }
         }
@@ -105,7 +105,7 @@ class ImportManager
             $appointments = $this->container->get('doctrine.orm.entity_manager')
                 ->getRepository(Appointment::class)->findBy(['importerName' => $obsoleteImporter]);
             foreach ($appointments as $appointment) {
-                if ($appointment->getNotImporterHandled()) {
+                if ($appointment->notImporterHandled) {
                     continue;
                 }
                 $this->container->get('doctrine.orm.entity_manager')->remove($appointment);
@@ -124,8 +124,8 @@ class ImportManager
             ]);
         /** @var Appointment $appointment */
         foreach ($appointments as $appointment) {
-            if (!in_array($appointment->getExternalId(), $externalIdsHandled)) {
-                $externalIdsToDelete[] = $appointment->getExternalId();
+            if (!in_array($appointment->externalId, $externalIdsHandled)) {
+                $externalIdsToDelete[] = $appointment->externalId;
             }
         }
 
@@ -140,17 +140,17 @@ class ImportManager
 
     protected function updateAppointment(Appointment &$appointmentFromDb, Appointment $appointmentToImport)
     {
-        $appointmentFromDb->setDateFrom($appointmentToImport->getDateFrom());
-        $appointmentFromDb->setDateTo($appointmentToImport->getDateTo());
-        $appointmentFromDb->setTitle($appointmentToImport->getTitle());
-        $appointmentFromDb->setTeaser($appointmentToImport->getTeaser());
-        $appointmentFromDb->setLocationName($appointmentToImport->getLocationName());
-        $appointmentFromDb->setLocationLongitude($appointmentToImport->getLocationLongitude());
-        $appointmentFromDb->setLocationLatitude($appointmentToImport->getLocationLatitude());
-        $appointmentFromDb->setLocationCity($appointmentToImport->getLocationCity());
-        $appointmentFromDb->setLocationCountry($appointmentToImport->getLocationCountry());
-        $appointmentFromDb->setLocationStreet($appointmentToImport->getLocationStreet());
-        $appointmentFromDb->setLocationStreet($appointmentToImport->getLocationStreet());
+        $appointmentFromDb->dateFrom = $appointmentToImport->dateFrom;
+        $appointmentFromDb->dateTo = $appointmentToImport->dateTo;
+        $appointmentFromDb->title = $appointmentToImport->title;
+        $appointmentFromDb->teaser = $appointmentToImport->teaser;
+        $appointmentFromDb->locationName = $appointmentToImport->locationName;
+        $appointmentFromDb->locationLongitude = $appointmentToImport->locationLongitude;
+        $appointmentFromDb->locationLatitude = $appointmentToImport->locationLatitude;
+        $appointmentFromDb->locationCity = $appointmentToImport->locationCity;
+        $appointmentFromDb->locationCountry = $appointmentToImport->locationCountry;
+        $appointmentFromDb->locationStreet = $appointmentToImport->locationStreet;
+        $appointmentFromDb->locationStreet = $appointmentToImport->locationStreet;
     }
 
     protected function createImporterInstances()

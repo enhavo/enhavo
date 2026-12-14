@@ -22,9 +22,9 @@ class UserFixture extends AbstractFixture
     public function create($args)
     {
         $user = new User(); // todo use factory
-        $user->setEmail($args['email']);
-        $user->setUsername($args['email']);
-        $user->setPlainPassword($args['password']);
+        $user->email = $args['email'];
+        $user->username = $args['email'];
+        $user->plainPassword = $args['password'];
 
         if (isset($args['roles']) && is_array($args['roles'])) {
             foreach ($args['roles'] as $role) {

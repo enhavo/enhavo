@@ -34,10 +34,10 @@ class UniqueChecksumValidator extends ConstraintValidator
         }
 
         /** @var ItemInterface[] $items */
-        $items = $this->itemRepository->findByChecksum($value->getChecksum());
+        $items = $this->itemRepository->findByChecksum($value->checksum);
 
         if (count($items)) {
-            $this->context->buildViolation($this->translator->trans('upload.error.unique_checksum', ['basename' => $items[0]->getFile()->getBasename()], 'EnhavoMediaLibraryBundle'))
+            $this->context->buildViolation($this->translator->trans('upload.error.unique_checksum', ['basename' => $items[0]->file->getBasename()], 'EnhavoMediaLibraryBundle'))
                 ->addViolation();
         }
     }

@@ -59,7 +59,7 @@ class PageSpecialEndpointTypeExtension extends AbstractEndpointTypeExtension
     private function getPage(string $key, array $pages): ?PageInterface
     {
         foreach ($pages as $page) {
-            if ($page->getSpecial() === $key) {
+            if ($page->special === $key) {
                 return $page;
             }
         }

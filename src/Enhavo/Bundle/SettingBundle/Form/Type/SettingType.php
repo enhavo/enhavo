@@ -40,7 +40,7 @@ class SettingType extends AbstractType
 
             $form->add('name', TextType::class, [
                 'mapped' => false,
-                'data' => $translator->trans($settingEntity->getLabel(), [], $settingEntity->getTranslationDomain()),
+                'data' => $translator->trans($settingEntity->label, [], $settingEntity->translationDomain),
                 'attr' => [
                     'readonly' => true,
                 ],
@@ -48,8 +48,8 @@ class SettingType extends AbstractType
 
             $form->add(
                 'value',
-                $settingManager->getFormType($settingEntity->getKey()),
-                array_merge(['data_class' => $settingEntity->getValueClass()], $settingManager->getFormTypeOptions($settingEntity->getKey())),
+                $settingManager->getFormType($settingEntity->key),
+                array_merge(['data_class' => $settingEntity->valueClass], $settingManager->getFormTypeOptions($settingEntity->key)),
             );
         });
     }

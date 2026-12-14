@@ -20,15 +20,5 @@ namespace Enhavo\Bundle\ContentBundle\Model;
  */
 class SitemapImage
 {
-    private $location;
-
-    public function getLocation()
-    {
-        return $this->location;
-    }
-
-    public function setLocation($location)
-    {
-        $this->location = $location;
-    }
+    public $location;
 }

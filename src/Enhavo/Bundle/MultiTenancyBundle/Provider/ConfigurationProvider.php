@@ -45,7 +45,7 @@ class ConfigurationProvider implements ProviderInterface
         foreach ($this->config as $key => $tenantConfig) {
             $tenant = new $this->class();
             foreach ($tenantConfig as $property => $value) {
-                $propertyAccessor->setValue($tenant, $property, $value);
+                $propertyAccessor->setValue($tenant, lcfirst(str_replace('_', '', ucwords($property, '_'))), $value);
             }
             $propertyAccessor->setValue($tenant, 'key', $key);
             $tenants[] = $tenant;

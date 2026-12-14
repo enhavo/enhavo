@@ -56,7 +56,7 @@ class SessionResolver implements ResolverInterface
             $tenantKey = $session->get($this->sessionKey);
 
             foreach ($this->provider->getTenants() as $tenant) {
-                if ($tenant->getKey() === $tenantKey) {
+                if ($tenant->key === $tenantKey) {
                     return $tenant;
                 }
             }

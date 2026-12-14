@@ -36,7 +36,7 @@ class StatsActionType extends AbstractActionType
     {
         if (!$resource instanceof NewsletterInterface) {
             return false;
-        } elseif (NewsletterInterface::STATE_CREATED === $resource->getState()) {
+        } elseif (NewsletterInterface::STATE_CREATED === $resource->state) {
             return false;
         }
 

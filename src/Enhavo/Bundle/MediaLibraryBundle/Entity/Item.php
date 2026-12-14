@@ -21,8 +21,8 @@ use Enhavo\Bundle\TaxonomyBundle\Model\TermInterface;
 class Item implements ItemInterface
 {
     private ?int $id = null;
-    private FileInterface $file;
-    private ?string $contentType = null;
+    public FileInterface $file;
+    public ?string $contentType = null;
     /** @var Collection<TermInterface> */
     private Collection $tags;
     /** @var Collection<LibraryFileInterface> */
@@ -37,26 +37,6 @@ class Item implements ItemInterface
     public function getId(): ?int
     {
         return $this->id;
-    }
-
-    public function getFile(): FileInterface
-    {
-        return $this->file;
-    }
-
-    public function setFile(FileInterface $file): void
-    {
-        $this->file = $file;
-    }
-
-    public function getContentType(): ?string
-    {
-        return $this->contentType;
-    }
-
-    public function setContentType(?string $contentType): void
-    {
-        $this->contentType = $contentType;
     }
 
     public function addTag(TermInterface $tag): void
@@ -82,12 +62,12 @@ class Item implements ItemInterface
     public function addUsedFile(LibraryFileInterface $usedFile)
     {
         $this->usedFiles->add($usedFile);
-        $usedFile->setItem($this);
+        $usedFile->item = $this;
     }
 
     public function removeUsedFile(LibraryFileInterface $usedFile)
     {
         $this->usedFiles->removeElement($usedFile);
-        $usedFile->setItem(null);
+        $usedFile->item = null;
     }
 }

@@ -36,10 +36,10 @@ class PendingSubscriberActiveEndpointType extends AbstractEndpointType
             throw $this->createNotFoundException();
         }
 
-        $subscription = $this->subscriptionManager->getSubscription($pendingSubscriber->getSubscription());
+        $subscription = $this->subscriptionManager->getSubscription($pendingSubscriber->subscription);
         $strategy = $subscription->getStrategy();
 
-        $subscriber = $pendingSubscriber->getData();
+        $subscriber = $pendingSubscriber->data;
 
         $strategy->activateSubscriber($subscriber);
 

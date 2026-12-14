@@ -25,7 +25,7 @@ class TenancyRolesProvider implements RolesProvider
     public function __construct(ProviderInterface $tenantProvider, TranslatorInterface $translator)
     {
         foreach ($tenantProvider->getTenants() as $tenant) {
-            $this->roles[$translator->trans('roles.label', ['%name%' => $tenant->getName()], 'EnhavoMultiTenancyBundle')] = $tenant->getRole();
+            $this->roles[$translator->trans('roles.label', ['%name%' => $tenant->name], 'EnhavoMultiTenancyBundle')] = $tenant->role;
         }
     }
 

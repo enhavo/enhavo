@@ -25,11 +25,11 @@ class GroupTest extends TestCase
     public function test()
     {
         $group = $this->createInstance();
-        $group->setName('_test');
+        $group->name = '_test';
         $group->addRole(User::ROLE_SUPER_ADMIN);
-        $this->assertContains(User::ROLE_SUPER_ADMIN, $group->getRoles());
+        $this->assertContains(User::ROLE_SUPER_ADMIN, $group->roles);
         $group->removeRole(User::ROLE_SUPER_ADMIN);
-        $this->assertNotContains(User::ROLE_SUPER_ADMIN, $group->getRoles());
+        $this->assertNotContains(User::ROLE_SUPER_ADMIN, $group->roles);
 
         $user = new User();
         $group->addUser($user);
@@ -37,6 +37,6 @@ class GroupTest extends TestCase
         $group->removeUser($user);
         $this->assertNotContains($user, $group->getUsers());
 
-        $this->assertEquals($group->getName(), (string) $group);
+        $this->assertEquals($group->name, (string) $group);
     }
 }

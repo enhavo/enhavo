@@ -67,9 +67,9 @@ class RouteTranslatorTest extends TestCase
                 return [];
             }
             $translation = new TranslationRoute();
-            $translation->setRoute($route);
-            $translation->setProperty('route');
-            $translation->setLocale('fr');
+            $translation->route = $route;
+            $translation->property = 'route';
+            $translation->locale = 'fr';
 
             return [$translation];
         });
@@ -122,9 +122,9 @@ class RouteTranslatorTest extends TestCase
         $route = $this->getMockBuilder(RouteInterface::class)->getMock();
 
         $translation = new TranslationRoute();
-        $translation->setRoute($route);
-        $translation->setProperty('route');
-        $translation->setLocale('fr');
+        $translation->route = $route;
+        $translation->property = 'route';
+        $translation->locale = 'fr';
 
         $dependencies->repository->method('findTranslationRoutes')->willReturn([$translation]);
 
@@ -172,10 +172,10 @@ class RouteTranslatorTest extends TestCase
         $route = $this->getMockBuilder(RouteInterface::class)->getMock();
 
         $entity = new RouteableMock();
-        $entity->setRoute($route);
+        $entity->route = $route;
 
         $translator->translate($entity, 'route', 'en', ['allow_null' => true]);
-        $this->assertNotEquals($route, $entity->getRoute());
+        $this->assertNotEquals($route, $entity->route);
     }
 
     public function testDetach()
@@ -192,17 +192,17 @@ class RouteTranslatorTest extends TestCase
 
         $entity = new RouteableMock();
         $entity->setName('routed');
-        $entity->setRoute($route);
+        $entity->route = $route;
 
         $translator->setTranslation($entity, 'route', 'en', $routeEn);
 
         $translator->translate($entity, 'route', 'en', ['allow_null' => false]);
         $translator->detach($entity, 'route', 'en', ['allow_null' => false]);
 
-        $this->assertEquals($route, $entity->getRoute());
+        $this->assertEquals($route, $entity->route);
 
         $translator->translate($entity, 'route', 'es', ['allow_null' => false]);
-        $this->assertEquals($route, $entity->getRoute());
+        $this->assertEquals($route, $entity->route);
     }
 }
 

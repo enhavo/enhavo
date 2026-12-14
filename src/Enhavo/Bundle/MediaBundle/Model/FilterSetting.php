@@ -16,44 +16,12 @@ class FilterSetting
     /**
      * @var string filter type
      */
-    private $type;
+    public $type;
 
     /**
      * @var array
      */
-    private $settings = [];
-
-    /**
-     * @return string
-     */
-    public function getType()
-    {
-        return $this->type;
-    }
-
-    /**
-     * @param string $type
-     */
-    public function setType($type)
-    {
-        $this->type = $type;
-    }
-
-    /**
-     * @return array
-     */
-    public function getSettings()
-    {
-        return $this->settings;
-    }
-
-    /**
-     * @param array $settings
-     */
-    public function setSettings($settings)
-    {
-        $this->settings = $settings;
-    }
+    public $settings = [];
 
     public function getSetting($name, $default = null)
     {

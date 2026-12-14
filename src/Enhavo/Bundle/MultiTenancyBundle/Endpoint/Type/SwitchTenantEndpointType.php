@@ -35,13 +35,13 @@ class SwitchTenantEndpointType extends AbstractEndpointType
         if (!$tenant) {
             throw new \Exception('Tenant key "'.$tenantKey.'" not found');
         }
-        if ($tenant->getRole()) {
-            if (!$this->isGranted($tenant->getRole())) {
+        if ($tenant->role) {
+            if (!$this->isGranted($tenant->role)) {
                 throw new AccessDeniedException();
             }
         }
 
-        $request->getSession()->set($this->sessionKey, $tenant->getKey());
+        $request->getSession()->set($this->sessionKey, $tenant->key);
 
         $data['redirect'] = $redirect;
     }

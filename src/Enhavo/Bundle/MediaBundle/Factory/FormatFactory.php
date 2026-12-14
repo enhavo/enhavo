@@ -36,9 +36,9 @@ class FormatFactory extends Factory
         /** @var FormatInterface $newFile */
         $format = $this->createNew();
 
-        $format->setMimeType($uploadedFile->getMimeType());
-        $format->setExtension($uploadedFile->guessClientExtension());
-        $format->setContent(new PathContent($uploadedFile->getRealPath()));
+        $format->mimeType = $uploadedFile->getMimeType();
+        $format->extension = $uploadedFile->guessClientExtension();
+        $format->content = new PathContent($uploadedFile->getRealPath());
 
         $this->updateFile($name, $file, $format);
 
@@ -56,9 +56,9 @@ class FormatFactory extends Factory
         /** @var FormatInterface $format */
         $format = $this->createNew();
 
-        $format->setMimeType($this->guessMimeType($path));
-        $format->setExtension($fileInfo['extension'] ?? null);
-        $format->setContent(new PathContent($path));
+        $format->mimeType = $this->guessMimeType($path);
+        $format->extension = $fileInfo['extension'] ?? null;
+        $format->content = new PathContent($path);
 
         $this->updateFile($name, $file, $format);
 
@@ -70,13 +70,13 @@ class FormatFactory extends Factory
         /** @var FormatInterface $format */
         $format = $this->createNew();
 
-        $format->setMimeType($file->getMimeType());
-        $format->setExtension($file->getExtension());
-        $format->setParameters($file->getParameters());
-        $format->setFile($file);
+        $format->mimeType = $file->mimeType;
+        $format->extension = $file->extension;
+        $format->parameters = $file->getParameters();
+        $format->file = $file;
 
-        $content = new Content($file->getContent()->getContent());
-        $format->setContent($content);
+        $content = new Content($file->content->getContent());
+        $format->content = $content;
 
         $this->updateFile($name, $file, $format);
 
@@ -85,8 +85,8 @@ class FormatFactory extends Factory
 
     private function updateFile(string $name, FileInterface $file, FormatInterface $format): void
     {
-        $format->setChecksum($this->checksumGenerator->getChecksum($format->getContent()));
-        $format->setName($name);
-        $format->setFile($file);
+        $format->checksum = $this->checksumGenerator->getChecksum($format->content);
+        $format->name = $name;
+        $format->file = $file;
     }
 }

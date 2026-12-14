@@ -52,6 +52,6 @@ class VerificationRequiredListenerSubscriber implements EventSubscriberInterface
     {
         $configuration = $this->configurationProvider->getLoginConfiguration();
 
-        return $configuration->isVerificationRequired() && !$user->isVerified();
+        return $configuration->isVerificationRequired() && !$user->verified;
     }
 }

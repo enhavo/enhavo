@@ -24,17 +24,17 @@ class Filter
     /**
      * @var string
      */
-    protected $key;
+    public $key;
 
     /**
      * @var string
      */
-    protected $value;
+    public $value;
 
     /**
      * @var DataSet
      */
-    private $dataSet;
+    public $dataSet;
 
     /**
      * @return int
@@ -42,53 +42,5 @@ class Filter
     public function getId()
     {
         return $this->id;
-    }
-
-    /**
-     * @return DataSet
-     */
-    public function getDataSet()
-    {
-        return $this->dataSet;
-    }
-
-    /**
-     * @param DataSet $dataSet
-     */
-    public function setDataSet($dataSet)
-    {
-        $this->dataSet = $dataSet;
-    }
-
-    /**
-     * @return string
-     */
-    public function getKey()
-    {
-        return $this->key;
-    }
-
-    /**
-     * @param string $key
-     */
-    public function setKey($key)
-    {
-        $this->key = $key;
-    }
-
-    /**
-     * @return string
-     */
-    public function getValue()
-    {
-        return $this->value;
-    }
-
-    /**
-     * @param string $value
-     */
-    public function setValue($value)
-    {
-        $this->value = $value;
     }
 }

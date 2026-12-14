@@ -32,13 +32,13 @@ class TermUniqueValidator extends ConstraintValidator
         if (!($value instanceof TermInterface)) {
             return;
         }
-        if (!$value->getName()) {
+        if (!$value->name) {
             return;
         }
 
         $similarTerms = $this->termRepository->findBy([
-            'name' => $value->getName(),
-            'taxonomy' => $value->getTaxonomy(),
+            'name' => $value->name,
+            'taxonomy' => $value->taxonomy,
         ]);
         $isDuplicate = false;
         foreach ($similarTerms as $similarTerm) {

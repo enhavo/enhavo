@@ -33,7 +33,7 @@ class SubscriptionAddEndpointType extends AbstractEndpointType
         $type = $request->query->get('type');
         $subscription = $this->subscriptionManager->getSubscription($type);
         $subscriber = $this->subscriptionManager->createModel($subscription->getModel());
-        $subscriber->setSubscription($type);
+        $subscriber->subscription = $type;
 
         $form = $this->subscriptionManager->createForm($subscription, $subscriber);
         $form->handleRequest($request);

@@ -32,8 +32,8 @@ class SaveSubscriber implements EventSubscriberInterface
         $resource = $event->getSubject();
 
         if ($resource instanceof Content) {
-            if (null === $resource->getSlug()) {
-                $resource->setSlug(Slugifier::slugify('title'));
+            if (null === $resource->slug) {
+                $resource->slug = Slugifier::slugify('title');
             }
         }
     }

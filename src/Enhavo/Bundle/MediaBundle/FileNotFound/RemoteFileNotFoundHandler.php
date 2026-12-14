@@ -42,7 +42,7 @@ class RemoteFileNotFoundHandler implements FileNotFoundHandlerInterface
         if ($file instanceof FileInterface) {
             $url = $serverUrl.$this->urlGenerator->generate($file);
         } else {
-            $url = $serverUrl.$this->urlGenerator->generateFormat($file->getFile(), $file->getName());
+            $url = $serverUrl.$this->urlGenerator->generateFormat($file->file, $file->name);
         }
 
         $response = $this->client->request('GET', $url);
@@ -50,7 +50,7 @@ class RemoteFileNotFoundHandler implements FileNotFoundHandlerInterface
             throw new FileException(sprintf('File not found on remote server: "%s"', $url));
         }
         $content = new Content($response->getContent());
-        $file->setContent($content);
+        $file->content = $content;
         $storage->saveContent($file);
     }
 

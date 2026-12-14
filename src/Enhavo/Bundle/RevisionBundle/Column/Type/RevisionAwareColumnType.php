@@ -30,7 +30,7 @@ class RevisionAwareColumnType extends AbstractColumnType
     {
         $value = null;
         if ($resource instanceof AbstractRevisionAware) {
-            $metadata = $this->resourceManager->getMetadata($resource->getResourceAlias());
+            $metadata = $this->resourceManager->getMetadata($resource->resourceAlias);
             $value = $metadata ? $this->translator->trans($metadata->getLabel(), [], $metadata->getTranslationDomain()) : null;
         }
 

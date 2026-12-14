@@ -37,8 +37,8 @@ class NewsletterStateColumnType extends AbstractColumnType
             NewsletterInterface::STATE_SENT => 'green',
         ];
 
-        $data->set('value', $this->translator->trans(sprintf('newsletter.label.%s', $resource->getState()), [], 'EnhavoNewsletterBundle'));
-        $data->set('color', $stateMap[$resource->getState()]);
+        $data->set('value', $this->translator->trans(sprintf('newsletter.label.%s', $resource->state), [], 'EnhavoNewsletterBundle'));
+        $data->set('color', $stateMap[$resource->state]);
     }
 
     public function createColumnViewData(array $options, Data $data): void

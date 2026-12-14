@@ -28,8 +28,7 @@ class DateValue implements ValueAccessInterface
     /** @var \DateTime|null */
     private $value;
 
-    /** @var Setting|null */
-    private $setting;
+    public ?Setting $setting = null;
 
     public function __construct($type = self::TYPE_DATETIME, ?Setting $setting = null)
     {
@@ -40,16 +39,6 @@ class DateValue implements ValueAccessInterface
     public function getId(): ?int
     {
         return $this->id;
-    }
-
-    public function getSetting(): ?Setting
-    {
-        return $this->setting;
-    }
-
-    public function setSetting(?Setting $setting): void
-    {
-        $this->setting = $setting;
     }
 
     public function setValue($value)

@@ -18,54 +18,6 @@ use Enhavo\Bundle\BlockBundle\Entity\AbstractBlock;
  */
 class VideoBlock extends AbstractBlock
 {
-    private ?string $title = null;
-    private ?string $url = null;
-
-    /**
-     * Set title
-     *
-     * @param string $title
-     *
-     * @return VideoBlock
-     */
-    public function setTitle($title)
-    {
-        $this->title = $title;
-
-        return $this;
-    }
-
-    /**
-     * Get title
-     *
-     * @return string
-     */
-    public function getTitle()
-    {
-        return $this->title;
-    }
-
-    /**
-     * Set url
-     *
-     * @param string $url
-     *
-     * @return VideoBlock
-     */
-    public function setUrl($url)
-    {
-        $this->url = $url;
-
-        return $this;
-    }
-
-    /**
-     * Get url
-     *
-     * @return string
-     */
-    public function getUrl()
-    {
-        return $this->url;
-    }
+    public ?string $title = null;
+    public ?string $url = null;
 }

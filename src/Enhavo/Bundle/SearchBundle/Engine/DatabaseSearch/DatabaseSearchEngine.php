@@ -133,7 +133,7 @@ class DatabaseSearchEngine implements SearchEngineInterface
             $dataSetIndexes = $this->createIndexes($indexes);
             foreach ($dataSetIndexes as $index) {
                 $dataSet->addIndex($index);
-                $index->setLocale($locale);
+                $index->locale = $locale;
             }
 
             $filters = $this->createFilters($resource);
@@ -167,8 +167,8 @@ class DatabaseSearchEngine implements SearchEngineInterface
                 } else {
                     $searchIndex = $dataSetIndexes[$word];
                 }
-                $searchIndex->setWord($word);
-                $searchIndex->setWeight($index->getWeight());
+                $searchIndex->word = $word;
+                $searchIndex->weight = $index->getWeight();
                 $indexes[] = $searchIndex;
             }
             $this->updateIndexes($indexes);
@@ -183,8 +183,8 @@ class DatabaseSearchEngine implements SearchEngineInterface
         $filterData = $this->filterDataProvider->getFilterData($resource);
         foreach ($filterData as $data) {
             $filter = new \Enhavo\Bundle\SearchBundle\Model\Database\Filter();
-            $filter->setKey($data->getKey());
-            $filter->setValue($data->getValue());
+            $filter->key = $data->getKey();
+            $filter->value = $data->getValue();
             $results[] = $filter;
         }
 
@@ -200,9 +200,9 @@ class DatabaseSearchEngine implements SearchEngineInterface
         $minimumWordSize = 3;
         $i = 0;
         foreach ($indexes as $index) {
-            if (is_numeric($index->getWord()) || strlen($index->getWord()) >= $minimumWordSize) {
+            if (is_numeric($index->word) || strlen($index->word) >= $minimumWordSize) {
                 ++$i;
-                $index->setScore($index->getScore() + ($index->getWeight() * $focus));
+                $index->score = $index->score + ($index->weight * $focus);
                 // Focus is a decaying value in terms of the amount of words up to this point.
                 // From 100 words and more, it decays, to e.g. 0.5 at 500 words and 0.3 at 1000 words.
                 $focus = min(1, .01 + 3.5 / (2 + $i * .015));
@@ -220,7 +220,7 @@ class DatabaseSearchEngine implements SearchEngineInterface
 
         if (null === $dataSet) {
             $dataSet = new DataSet();
-            $dataSet->setContent($resource);
+            $dataSet->content = $resource;
             $this->em->persist($dataSet);
         }
 
@@ -234,9 +234,9 @@ class DatabaseSearchEngine implements SearchEngineInterface
         $words = [];
         /** @var Index $index */
         foreach ($dataSet->getIndexes() as $index) {
-            $sumScore = $indexRepository->getSumScoreOfWord($index->getWord());
+            $sumScore = $indexRepository->getSumScoreOfWord($index->word);
             $count = log10(1 + 1 / max(1, current($sumScore)));
-            $words[$index->getWord()] = $count;
+            $words[$index->word] = $count;
         }
 
         /** @var TotalRepository $totalRepository */
@@ -244,16 +244,16 @@ class DatabaseSearchEngine implements SearchEngineInterface
         /** @var Total[] $totalWords */
         $totalWords = $totalRepository->findWords(array_keys($words));
         foreach ($totalWords as $totalWord) {
-            if (isset($words[$totalWord->getWord()])) {
-                $totalWord->setCount($words[$totalWord->getWord()]);
-                unset($words[$totalWord->getWord()]);
+            if (isset($words[$totalWord->word])) {
+                $totalWord->count = $words[$totalWord->word];
+                unset($words[$totalWord->word]);
             }
         }
 
         foreach ($words as $word => $count) {
             $totalWord = new Total();
-            $totalWord->setWord($word);
-            $totalWord->setCount($count);
+            $totalWord->word = $word;
+            $totalWord->count = $count;
             $this->em->persist($totalWord);
         }
 

@@ -24,15 +24,15 @@ class TaxonomyManager
 
     public function updateTerm(Term $term)
     {
-        if (null === $term->getSlug()) {
-            $term->setSlug(Slugifier::slugify($term->getName()));
+        if (null === $term->slug) {
+            $term->slug = Slugifier::slugify($term->name);
         }
     }
 
     public function addTerm(Term $term, string $taxonomyName)
     {
         $taxonomy = $this->taxonomyRepository->findOneBy(['name' => $taxonomyName]);
-        $term->setTaxonomy($taxonomy);
+        $term->taxonomy = $taxonomy;
         $this->updateTerm($term);
     }
 }

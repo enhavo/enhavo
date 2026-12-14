@@ -38,8 +38,7 @@ class BasicValue implements ValueAccessInterface
     /** @var bool|null */
     private $boolean;
 
-    /** @var Setting|null */
-    private $setting;
+    public ?Setting $setting = null;
 
     public function __construct($type = self::TYPE_VARCHAR, ?Setting $setting = null)
     {
@@ -50,16 +49,6 @@ class BasicValue implements ValueAccessInterface
     public function getId(): ?int
     {
         return $this->id;
-    }
-
-    public function getSetting(): ?Setting
-    {
-        return $this->setting;
-    }
-
-    public function setSetting(?Setting $setting): void
-    {
-        $this->setting = $setting;
     }
 
     public function setValue($value)

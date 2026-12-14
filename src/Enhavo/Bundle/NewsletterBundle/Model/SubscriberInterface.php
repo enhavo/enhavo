@@ -13,28 +13,8 @@ namespace Enhavo\Bundle\NewsletterBundle\Model;
 
 interface SubscriberInterface
 {
-    public function setEmail(?string $email): void;
-
-    public function getEmail(): ?string;
-
-    public function setConfirmationToken(?string $token): void;
-
-    /**
-     * Get token
-     */
-    public function getConfirmationToken(): ?string;
-
-    /**
-     * @return \DateTime
-     */
-    public function getCreatedAt();
-
-    /**
-     * @param \DateTime $createdAt
-     */
-    public function setCreatedAt($createdAt);
-
-    public function setSubscription(?string $subscription): void;
-
-    public function getSubscription(): ?string;
+    public ?string $email { get; set; }
+    public ?string $confirmationToken { get; set; }
+    public ?\DateTime $createdAt { get; set; }
+    public ?string $subscription { get; set; }
 }

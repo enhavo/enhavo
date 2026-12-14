@@ -11,6 +11,8 @@
 
 namespace Enhavo\Bundle\NewsletterBundle\Tests\Storage;
 
+use Enhavo\Bundle\NewsletterBundle\Entity\Group;
+use Enhavo\Bundle\NewsletterBundle\Model\Subscriber;
 use Enhavo\Bundle\NewsletterBundle\Client\CleverReachClient;
 use Enhavo\Bundle\NewsletterBundle\Exception\InsertException;
 use Enhavo\Bundle\NewsletterBundle\Exception\NoGroupException;
@@ -33,7 +35,7 @@ class CleverReachTypeStorageTest extends TestCase
     private function createDependencies(): CleverReachTypeStorageTestDependencies
     {
         $dependencies = new CleverReachTypeStorageTestDependencies();
-        $dependencies->subscriber = $this->getMockBuilder(SubscriberInterface::class)->getMock();
+        $dependencies->subscriber = $this->getMockBuilder(Subscriber::class)->getMock();
         $dependencies->eventDispatcher = $this->getMockBuilder(EventDispatcherInterface::class)->getMock();
         $dependencies->apiManager = $this->getMockBuilder(ApiManager::class)->disableOriginalConstructor()->getMock();
         $dependencies->client = new CleverReachClientMock($dependencies->eventDispatcher, CleverReachSymfonyHttpMock::class);
@@ -57,7 +59,7 @@ class CleverReachTypeStorageTest extends TestCase
         ]);
         $dependencies->apiManager->expects($this->exactly(1))->method('getSubscriber')->willReturn([]);
         $dependencies->apiManager->method('createSubscriber')->willReturn([]);
-        $dependencies->subscriber->method('getEmail')->willReturn('to@enhavo.com');
+        $dependencies->subscriber->email = 'to@enhavo.com';
         $this->expectException(InsertException::class);
         $instance->saveSubscriber($dependencies->subscriber);
     }
@@ -74,7 +76,7 @@ class CleverReachTypeStorageTest extends TestCase
         $dependencies->apiManager->expects($this->never())->method('createSubscriber')->willReturn([]);
         $dependencies->apiManager->expects($this->exactly(2))->method('updateSubscriber')->willReturn(['id' => 1]);
         $dependencies->apiManager->expects($this->exactly(2))->method('activateSubscriber')->willReturn(true);
-        $dependencies->subscriber->method('getEmail')->willReturn('to@enhavo.com');
+        $dependencies->subscriber->email = 'to@enhavo.com';
 
         $instance->saveSubscriber($dependencies->subscriber);
     }
@@ -103,8 +105,8 @@ class CleverReachTypeStorageTest extends TestCase
 
             return ['id' => 1];
         });
-        $dependencies->subscriber->method('getEmail')->willReturn('to@enhavo.com');
-        $dependencies->subscriber->method('getSubscription')->willReturn('default');
+        $dependencies->subscriber->email = 'to@enhavo.com';
+        $dependencies->subscriber->subscription = 'default';
         $instance->saveSubscriber($dependencies->subscriber);
     }
 
@@ -112,7 +114,7 @@ class CleverReachTypeStorageTest extends TestCase
     {
         $dependencies = $this->createDependencies();
         $dependencies->subscriber = new GroupAwareSubscriberMock();
-        $dependencies->subscriber->setSubscription('default');
+        $dependencies->subscriber->subscription = 'default';
         $instance = $this->createInstance(new CleverReachStorageType($dependencies->client), [new StorageType()], [
             'client_secret' => '_secret_',
             'client_id' => '_id_',
@@ -132,11 +134,11 @@ class CleverReachTypeStorageTest extends TestCase
 
             return ['id' => 1];
         });
-        $dependencies->subscriber->setEmail('to@enhavo.com');
-        $dependencies->subscriber->setSubscription('default');
+        $dependencies->subscriber->email = 'to@enhavo.com';
+        $dependencies->subscriber->subscription = 'default';
         /** @var GroupInterface|MockObject $group */
-        $group = $this->getMockBuilder(GroupInterface::class)->getMock();
-        $group->method('getCode')->willReturn('11');
+        $group = $this->getMockBuilder(Group::class)->getMock();
+        $group->code = '11';
         $dependencies->subscriber->addGroup($group);
 
         $instance->saveSubscriber($dependencies->subscriber);
@@ -167,8 +169,8 @@ class CleverReachTypeStorageTest extends TestCase
 
             return true;
         });
-        $dependencies->subscriber->method('getEmail')->willReturn('to@enhavo.com');
-        $dependencies->subscriber->method('getSubscription')->willReturn('default');
+        $dependencies->subscriber->email = 'to@enhavo.com';
+        $dependencies->subscriber->subscription = 'default';
         $instance->removeSubscriber($dependencies->subscriber);
     }
 
@@ -195,12 +197,12 @@ class CleverReachTypeStorageTest extends TestCase
 
             return $result;
         });
-        $dependencies->subscriber->method('getEmail')->willReturn('to@enhavo.com');
-        $dependencies->subscriber->method('getSubscription')->willReturn('default');
+        $dependencies->subscriber->email = 'to@enhavo.com';
+        $dependencies->subscriber->subscription = 'default';
         $subscriber = $instance->getSubscriber($dependencies->subscriber);
 
         $this->assertInstanceOf(SubscriberInterface::class, $subscriber);
-        $this->assertEquals('to@enhavo.com', $subscriber->getEmail());
+        $this->assertEquals('to@enhavo.com', $subscriber->email);
     }
 
     public function testGetSubscriberError()
@@ -222,8 +224,8 @@ class CleverReachTypeStorageTest extends TestCase
                 'error' => 404,
             ];
         });
-        $dependencies->subscriber->method('getEmail')->willReturn('to@enhavo.com');
-        $dependencies->subscriber->method('getSubscription')->willReturn('default');
+        $dependencies->subscriber->email = 'to@enhavo.com';
+        $dependencies->subscriber->subscription = 'default';
         $this->expectException(NotFoundException::class);
         $instance->getSubscriber($dependencies->subscriber);
     }
@@ -244,8 +246,8 @@ class CleverReachTypeStorageTest extends TestCase
         ]);
         $dependencies->apiManager->expects($this->once())->method('getSubscriber')->willReturn(['id' => 1]);
         $dependencies->apiManager->expects($this->once())->method('deleteSubscriber')->willReturn(false);
-        $dependencies->subscriber->method('getEmail')->willReturn('to@enhavo.com');
-        $dependencies->subscriber->method('getSubscription')->willReturn('default');
+        $dependencies->subscriber->email = 'to@enhavo.com';
+        $dependencies->subscriber->subscription = 'default';
         $this->expectException(RemoveException::class);
         $instance->removeSubscriber($dependencies->subscriber);
     }
@@ -271,7 +273,7 @@ class CleverReachTypeStorageTest extends TestCase
 
             return ['id' => 1];
         });
-        $dependencies->subscriber->method('getEmail')->willReturn('to@enhavo.com');
+        $dependencies->subscriber->email = 'to@enhavo.com';
 
         $this->assertFalse($instance->exists($dependencies->subscriber));
     }
@@ -305,8 +307,8 @@ class CleverReachTypeStorageTest extends TestCase
 
         $group = $instance->getGroup(123456);
 
-        $this->assertEquals(123456, $group->getCode());
-        $this->assertEquals('group_name', $group->getName());
+        $this->assertEquals(123456, $group->code);
+        $this->assertEquals('group_name', $group->name);
 
         $this->expectException(NoGroupException::class);
         $instance->getGroup(1);
@@ -338,8 +340,8 @@ class CleverReachTypeStorageTest extends TestCase
         $groups = $instance->getGroups();
 
         $this->assertCount(1, $groups);
-        $this->assertEquals(123456, $groups[0]->getCode());
-        $this->assertEquals('group_name', $groups[0]->getName());
+        $this->assertEquals(123456, $groups[0]->code);
+        $this->assertEquals('group_name', $groups[0]->name);
     }
 }
 

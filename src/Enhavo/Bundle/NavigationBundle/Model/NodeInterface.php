@@ -59,46 +59,14 @@ interface NodeInterface
      */
     public function getParent();
 
-    /**
-     * @return Navigation
-     */
-    public function getNavigation();
-
-    public function setNavigation(?Navigation $navigation = null);
-
-    /**
-     * @return int
-     */
-    public function getPosition();
-
-    /**
-     * @param int $position
-     */
-    public function setPosition($position);
-
-    /**
-     * @return string
-     */
-    public function getLabel();
-
-    /**
-     * @param string $label
-     */
-    public function setLabel($label);
-
-    public function getName(): ?string;
-
-    public function setName(?string $name): void;
-
+    public ?Navigation $navigation { get; set; }
+    public ?int $position { get; set; }
+    public ?string $label { get; set; }
+    public ?string $name { get; set; }
     public function getSubject(): ?SubjectInterface;
 
     public function setSubject(?SubjectInterface $navItem): void;
 
-    public function getSubjectId(): ?int;
-
-    public function setSubjectId(?int $navItemId): void;
-
-    public function getSubjectClass(): ?string;
-
-    public function setSubjectClass(?string $navItemClass): void;
+    public ?int $subjectId { get; set; }
+    public ?string $subjectClass { get; set; }
 }

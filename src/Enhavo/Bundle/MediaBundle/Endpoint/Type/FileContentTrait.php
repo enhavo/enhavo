@@ -23,7 +23,7 @@ trait FileContentTrait
 {
     private function createFileResponse(FileContentInterface $file, Request $request): Response
     {
-        $path = $file->getContent()->getFilePath();
+        $path = $file->content->getFilePath();
 
         if (!file_exists($path)) {
             $this->mediaManager->handleFileNotFound($file);
@@ -47,18 +47,18 @@ trait FileContentTrait
         } elseif (!$this->streamingDisabled && $this->streamingThreshold < $fileSize) {
             $response = new StreamedResponse(function () use ($file): void {
                 $outputStream = fopen('php://output', 'wb');
-                $fileStream = fopen($file->getContent()->getFilePath(), 'r');
+                $fileStream = fopen($file->content->getFilePath(), 'r');
                 stream_copy_to_stream($fileStream, $outputStream);
             });
-            $response->headers->set('Content-Type', $file->getMimeType());
+            $response->headers->set('Content-Type', $file->mimeType);
         } elseif ('attachment' === $request->query->get('disposition')) {
             $response = new FileResponse($file);
             $response->headers->set('Content-Type', 'application/octet-stream');
             $response->headers->set('Content-Disposition', sprintf('attachment; filename="%s"', $file->getBasename()));
         } else {
             $response = new FileResponse($file);
-            if ($file->getMimeType()) {
-                $response->headers->set('Content-Type', $file->getMimeType());
+            if ($file->mimeType) {
+                $response->headers->set('Content-Type', $file->mimeType);
             }
         }
 

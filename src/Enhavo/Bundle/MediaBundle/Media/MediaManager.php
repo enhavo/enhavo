@@ -50,9 +50,9 @@ class MediaManager
         if ($file instanceof FileInterface) {
             $this->fileNotFoundHandler->handleFileNotFound($file, $this->fileNotFoundHandlerParameter);
         } elseif ($file instanceof FormatInterface) {
-            $formatName = $file->getName();
-            $originalFile = $file->getFile();
-            if (!file_exists($originalFile->getContent()->getFilePath())) {
+            $formatName = $file->name;
+            $originalFile = $file->file;
+            if (!file_exists($originalFile->content->getFilePath())) {
                 $this->fileNotFoundHandler->handleFileNotFound($originalFile, $this->fileNotFoundHandlerParameter);
             }
             $this->formatManager->applyFormat($originalFile, $formatName);

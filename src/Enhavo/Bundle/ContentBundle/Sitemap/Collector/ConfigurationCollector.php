@@ -38,10 +38,10 @@ class ConfigurationCollector extends AbstractType implements CollectorInterface
         foreach ($entries as $entry) {
             $url = new SitemapUrl();
             if (isset($entry['lastmod'])) {
-                $url->setLastModified(new \DateTime($entry['lastmod']));
+                $url->lastModified = new \DateTime($entry['lastmod']);
             }
             if (isset($entry['loc'])) {
-                $url->setLocation($entry['loc']);
+                $url->location = $entry['loc'];
             }
             $urls[] = $url;
         }

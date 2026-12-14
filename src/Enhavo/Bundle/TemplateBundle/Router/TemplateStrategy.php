@@ -43,7 +43,7 @@ class TemplateStrategy extends AbstractStrategy
         $slug = $this->getProperty($resource, 'slug');
         $parameters = array_merge($parameters, ['slug' => $slug]);
 
-        return $this->getRouter()->generate($template->getRoute()->getName(), $parameters, $referenceType);
+        return $this->getRouter()->generate($template->route->getName(), $parameters, $referenceType);
     }
 
     public function getType()

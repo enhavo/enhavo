@@ -22,14 +22,11 @@ class Content implements SubjectInterface
     /** @var NodeInterface|null */
     private $node;
 
-    /** @var object|null */
-    private $content;
+    public ?object $content = null;
 
-    /** @var string|null */
-    private $contentClass;
+    public ?string $contentClass = null;
 
-    /** @var int|null */
-    private $contentId;
+    public ?int $contentId = null;
 
     public function getId(): ?int
     {
@@ -44,35 +41,5 @@ class Content implements SubjectInterface
     public function setNode(?NodeInterface $node): void
     {
         $this->node = $node;
-    }
-
-    public function getContent(): ?object
-    {
-        return $this->content;
-    }
-
-    public function setContent(?object $content): void
-    {
-        $this->content = $content;
-    }
-
-    public function getContentClass(): ?string
-    {
-        return $this->contentClass;
-    }
-
-    public function setContentClass(?string $contentClass): void
-    {
-        $this->contentClass = $contentClass;
-    }
-
-    public function getContentId(): ?int
-    {
-        return $this->contentId;
-    }
-
-    public function setContentId(?int $contentId): void
-    {
-        $this->contentId = $contentId;
     }
 }

@@ -34,12 +34,12 @@ class PageManager
             return null;
         }
 
-        if (null === $page->getRoute()) {
+        if (null === $page->route) {
             return null;
         }
 
         try {
-            return $this->router->generate($page->getRoute(), $parameters, $referenceType);
+            return $this->router->generate($page->route, $parameters, $referenceType);
         } catch (RouteNotFoundException $e) {
             return null;
         }

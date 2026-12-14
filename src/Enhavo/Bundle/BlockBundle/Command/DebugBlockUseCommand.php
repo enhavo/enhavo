@@ -153,19 +153,30 @@ class DebugBlockUseCommand extends Command
     private function outputFoundConnection($entity, $resource)
     {
         $message = '#'.$entity->getId().' -> '.get_class($resource).', id = '.$resource->getId();
-        if (method_exists($resource, 'getTenant')) {
-            $message .= ', tenant = "'.$resource->getTenant().'"';
+        if (null !== ($tenant = $this->readValue($resource, 'tenant'))) {
+            $message .= ', tenant = "'.$tenant.'"';
         }
-        if (method_exists($resource, 'getTitle')) {
-            $message .= ', title = "'.$resource->getTitle().'"';
+        if (null !== ($title = $this->readValue($resource, 'title'))) {
+            $message .= ', title = "'.$title.'"';
         }
-        if (method_exists($resource, 'getRoute')) {
-            $route = $resource->getRoute();
-            if ($route instanceof RouteInterface) {
-                $message .= ', route = "'.$route->getStaticPrefix().'"';
-            }
+        $route = $this->readValue($resource, 'route');
+        if ($route instanceof RouteInterface) {
+            $message .= ', route = "'.$route->getStaticPrefix().'"';
         }
 
         $this->logger->info($message);
+    }
+
+    private function readValue(object $resource, string $property): mixed
+    {
+        $getter = 'get'.ucfirst($property);
+        if (method_exists($resource, $getter)) {
+            return $resource->$getter();
+        }
+        if (property_exists($resource, $property) && (new \ReflectionProperty($resource, $property))->isPublic()) {
+            return $resource->$property;
+        }
+
+        return null;
     }
 }

@@ -35,12 +35,12 @@ class AssignResolverTest extends TestCase
     public function testGetTenant()
     {
         $tenantOne = new Tenant();
-        $tenantOne->setKey('one');
-        $tenantOne->setDomains(['www.test.com']);
+        $tenantOne->key = 'one';
+        $tenantOne->domains = ['www.test.com'];
 
         $tenantTwo = new Tenant();
-        $tenantTwo->setKey('two');
-        $tenantTwo->setDomains(['www.foobar.com']);
+        $tenantTwo->key = 'two';
+        $tenantTwo->domains = ['www.foobar.com'];
 
         $dependencies = $this->createDependencies();
         $dependencies->provider->method('getTenants')->willReturn([$tenantOne, $tenantTwo]);

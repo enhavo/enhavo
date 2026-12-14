@@ -30,11 +30,6 @@ interface PageInterface
 
     public function removeChild(PageInterface $page): PageInterface;
 
-    public function getSpecial(): ?string;
-
-    public function setSpecial(?string $special): void;
-
-    public function getType(): ?string;
-
-    public function setType(?string $type): void;
+    public ?string $special { get; set; }
+    public ?string $type { get; set; }
 }

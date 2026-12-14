@@ -59,7 +59,7 @@ class FileType extends AbstractType
                     /** @var FileInterface $file */
                     $file = $form->getData();
                     $file->setGarbage(false);
-                    $file->setGarbageTimestamp(null);
+                    $file->garbageTimestamp = null;
 
                     return $file;
                 }

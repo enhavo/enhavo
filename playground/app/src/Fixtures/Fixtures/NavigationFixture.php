@@ -31,8 +31,8 @@ class NavigationFixture extends AbstractFixture
     public function create($args)
     {
         $navigation = $this->container->get('enhavo_navigation.factory.navigation')->createNew();
-        $navigation->setName($args['name']);
-        $navigation->setCode($args['code']);
+        $navigation->name = $args['name'];
+        $navigation->code = $args['code'];
 
         $this->addNodes($navigation, $args['content']);
 

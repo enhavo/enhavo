@@ -21,15 +21,15 @@ class TranslationFileTest extends TestCase
     {
         $translatable = new TranslatableMock();
         $translation = new TranslationFile();
-        $translation->setRefId(1);
-        $translation->setClass(TranslatableMock::class);
-        $translation->setLocale('_de');
-        $translation->setProperty('_prop');
-        $translation->setObject($translatable);
-        $this->assertEquals(1, $translation->getRefId());
-        $this->assertEquals(TranslatableMock::class, $translation->getClass());
-        $this->assertEquals('_de', $translation->getLocale());
-        $this->assertEquals('_prop', $translation->getProperty());
-        $this->assertEquals($translatable, $translation->getObject());
+        $translation->refId = 1;
+        $translation->class = TranslatableMock::class;
+        $translation->locale = '_de';
+        $translation->property = '_prop';
+        $translation->object = $translatable;
+        $this->assertEquals(1, $translation->refId);
+        $this->assertEquals(TranslatableMock::class, $translation->class);
+        $this->assertEquals('_de', $translation->locale);
+        $this->assertEquals('_prop', $translation->property);
+        $this->assertEquals($translatable, $translation->object);
     }
 }

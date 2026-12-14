@@ -66,7 +66,7 @@ class InitTemplate implements InitInterface
         foreach ($templates as $code => $template) {
             $exists = false;
             foreach ($currentTemplates as $currentTemplate) {
-                if ($currentTemplate->getCode() === $code) {
+                if ($currentTemplate->code === $code) {
                     $exists = true;
                     break;
                 }
@@ -75,14 +75,14 @@ class InitTemplate implements InitInterface
                 /* @var Template $newTemplate */
                 $io->writeln(sprintf('Add template "%s"', $code));
                 $newTemplate = $this->templateFactory->createByTemplate($template);
-                $newTemplate->setCode($code);
+                $newTemplate->code = $code;
                 $this->resourceManager->save($newTemplate);
             }
         }
 
         foreach ($currentTemplates as $currentTemplate) {
-            if (!array_key_exists($currentTemplate->getCode(), $templates)) {
-                $io->writeln(sprintf('Remove template "%s"', $currentTemplate->getCode()));
+            if (!array_key_exists($currentTemplate->code, $templates)) {
+                $io->writeln(sprintf('Remove template "%s"', $currentTemplate->code));
                 $this->resourceManager->delete($currentTemplate);
                 $this->em->remove($currentTemplate);
             }

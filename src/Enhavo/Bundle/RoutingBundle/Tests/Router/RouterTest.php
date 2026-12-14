@@ -101,7 +101,7 @@ class RouterTest extends TestCase
         $router = $this->createInstance($dependencies);
 
         $mock = new RouteContentMock();
-        $mock->setSlug('some-slug');
+        $mock->slug = 'some-slug';
 
         $path = $router->generate($mock);
 
@@ -127,7 +127,7 @@ class RouterTest extends TestCase
         $router = $this->createInstance($dependencies);
 
         $mock = new RouteContentMock();
-        $mock->setSlug('some-slug');
+        $mock->slug = 'some-slug';
 
         $path = $router->generate($mock);
 

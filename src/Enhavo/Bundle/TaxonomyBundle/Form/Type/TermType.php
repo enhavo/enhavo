@@ -58,7 +58,7 @@ class TermType extends AbstractType
                             $query->where('p.id != :id');
                             $query->andWhere('p.taxonomy = :taxonomy');
                             $query->setParameter('id', $data->getId());
-                            $query->setParameter('taxonomy', $data->getTaxonomy());
+                            $query->setParameter('taxonomy', $data->taxonomy);
                         }
 
                         return $query;

@@ -33,8 +33,8 @@ class BoxBlock extends AbstractBlock
     {
         $this->content = $content;
         if ($content) {
-            $content->setType(NodeInterface::TYPE_LIST);
-            $content->setProperty('content');
+            $content->type = NodeInterface::TYPE_LIST;
+            $content->property = 'content';
             $content->setParent($this->getNode());
         }
     }

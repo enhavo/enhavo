@@ -53,10 +53,10 @@ class FileTranslator extends AbstractTranslator
     protected function createTranslation($entity, $property, $locale, $value): ?object
     {
         $translation = new TranslationFile();
-        $translation->setObject($entity);
-        $translation->setProperty($property);
-        $translation->setLocale($locale);
-        $translation->setFile($value);
+        $translation->object = $entity;
+        $translation->property = $property;
+        $translation->locale = $locale;
+        $translation->file = $value;
         $this->entityManager->persist($translation);
 
         return $translation;
@@ -65,7 +65,7 @@ class FileTranslator extends AbstractTranslator
     protected function updateTranslation($translation, $value): void
     {
         if ($translation instanceof TranslationFile) {
-            $translation->setFile($value);
+            $translation->file = $value;
             return;
         }
 
@@ -75,7 +75,7 @@ class FileTranslator extends AbstractTranslator
     protected function getTranslationValue($translation)
     {
         if ($translation instanceof TranslationFile) {
-            return $translation->getFile();
+            return $translation->file;
         }
 
         throw new \InvalidArgumentException('Must be of type: ' . TranslationFile::class);

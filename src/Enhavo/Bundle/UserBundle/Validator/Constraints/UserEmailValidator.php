@@ -46,7 +46,7 @@ class UserEmailValidator extends ConstraintValidator
         }
 
         if (is_string($value)) {
-            if ($user->getEmail() !== $value) {
+            if ($user->email !== $value) {
                 $this->context->buildViolation($constraint->message)->addViolation();
             }
         }

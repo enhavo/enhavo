@@ -26,6 +26,6 @@ class ConditionResolver implements ConditionResolverInterface
 
     public function resolve()
     {
-        return $this->resolver->getTenant()->getKey();
+        return $this->resolver->getTenant()->key;
     }
 }

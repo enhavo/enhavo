@@ -22,22 +22,10 @@ interface RevisionInterface
     public const STATE_DELETED = 'deleted';
     public const STATE_ARCHIVE = 'archive';
 
-    public function setRevisionDate(?\DateTime $date);
-
-    public function getRevisionDate(): ?\DateTime;
-
-    public function setRevisionState(?string $state);
-
-    public function getRevisionState(): ?string;
-
-    public function setRevisionSubject(?RevisionInterface $revision);
-
-    public function getRevisionSubject(): ?RevisionInterface;
-
-    public function setRevisionUser(?UserInterface $revision);
-
-    public function getRevisionUser(): ?UserInterface;
-
+    public ?\DateTime $revisionDate { get; set; }
+    public ?string $revisionState { get; set; }
+    public ?RevisionInterface $revisionSubject { get; set; }
+    public ?UserInterface $revisionUser { get; set; }
     public function setRevisionParameters(array $parameters = []);
 
     public function getRevisionParameters(): array;

@@ -28,7 +28,7 @@ class EmailTwoFactorProvider implements TwoFactorProviderInterface
         $user = $context->getUser();
 
         if ($user instanceof TwoFactorInterface) {
-            if ($user->getTwoFactorMethod() === 'email') {
+            if ($user->twoFactorMethod === 'email') {
                 return true;
             }
         }
@@ -48,10 +48,10 @@ class EmailTwoFactorProvider implements TwoFactorProviderInterface
         }
 
         $code = str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
-        $user->setTwoFactorSecretData([
+        $user->twoFactorSecretData = [
             'code' => $code,
             'expires_at' => (new \DateTimeImmutable('+10 minutes'))->getTimestamp(),
-        ]);
+        ];
         $this->entityManager->flush();
 
         if ($user instanceof UserInterface) {
@@ -70,7 +70,7 @@ class EmailTwoFactorProvider implements TwoFactorProviderInterface
         $message = $this->mailerManager->createMessage();
         $message->setSubject($this->translator->trans($configuration->getMailSubject(), [], $configuration->getTranslationDomain()));
         $message->setTemplate($configuration->getMailTemplate());
-        $message->setTo($user->getEmail());
+        $message->setTo($user->email);
         $message->setFrom($configuration->getMailFrom() ?? $this->mailerManager->getDefaults()->getMailFrom());
         $message->setSenderName($this->translator->trans($configuration->getMailSenderName() ?? $this->mailerManager->getDefaults()->getMailSenderName(), [], $configuration->getTranslationDomain()));
         $message->setContentType($configuration->getMailContentType());
@@ -88,7 +88,7 @@ class EmailTwoFactorProvider implements TwoFactorProviderInterface
             return false;
         }
 
-        $data = $user->getTwoFactorSecretData();
+        $data = $user->twoFactorSecretData;
         $code = $data['code'] ?? null;
         $expiresAt = $data['expires_at'] ?? null;
 

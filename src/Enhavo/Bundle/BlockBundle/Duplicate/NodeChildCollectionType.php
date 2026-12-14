@@ -34,7 +34,7 @@ class NodeChildCollectionType extends AbstractDuplicateType
             if (!$parent instanceof NodeInterface) {
                 throw new \InvalidArgumentException(sprintf('Duplicate type %s is only valid on properties of an instance of %s', self::class, NodeInterface::class));
             }
-            if (NodeInterface::TYPE_BLOCK === $parent->getType()) {
+            if (NodeInterface::TYPE_BLOCK === $parent->type) {
                 // Stop on blocks. Iterating through the whole tree from root will create faulty block subtrees that
                 // reference the original blocks instead of the copies. Blocks with children need to add their own
                 // duplication attributes instead.

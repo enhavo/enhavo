@@ -20,48 +20,9 @@ class ArticleTeaserBlock extends AbstractBlock
     public const LAYOUT_1_2 = 1;
     public const LAYOUT_2_1 = 2;
 
-    /**
-     * @var ArticleInterface
-     */
-    private $article;
+    public ?ArticleInterface $article = null;
 
-    /**
-     * @var int|null
-     */
-    private $layout = self::LAYOUT_1_2;
+    public ?int $layout = self::LAYOUT_1_2;
 
-    /**
-     * @var bool|null
-     */
-    private $textLeft = false;
-
-    public function getArticle(): ?ArticleInterface
-    {
-        return $this->article;
-    }
-
-    public function setArticle(?ArticleInterface $article): void
-    {
-        $this->article = $article;
-    }
-
-    public function getLayout(): ?int
-    {
-        return $this->layout;
-    }
-
-    public function setLayout(?int $layout): void
-    {
-        $this->layout = $layout;
-    }
-
-    public function getTextLeft(): ?bool
-    {
-        return $this->textLeft;
-    }
-
-    public function setTextLeft(?bool $textLeft): void
-    {
-        $this->textLeft = $textLeft;
-    }
+    public ?bool $textLeft = false;
 }

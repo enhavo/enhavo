@@ -40,7 +40,7 @@ class TenantManager
     {
         if ($key) {
             foreach ($this->provider->getTenants() as $tenant) {
-                if ($tenant->getKey() == $key) {
+                if ($tenant->key == $key) {
                     return $tenant;
                 }
             }

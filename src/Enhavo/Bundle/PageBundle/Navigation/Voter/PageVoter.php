@@ -31,9 +31,9 @@ class PageVoter implements VoterInterface
     public function vote(NodeInterface $node)
     {
         $subject = $node->getSubject();
-        if ('page' === $node->getName() && $subject instanceof Content && $subject->getContent()) {
+        if ('page' === $node->name && $subject instanceof Content && $subject->content) {
             /** @var Page $page */
-            $page = $subject->getContent();
+            $page = $subject->content;
             if ($this->match($page)) {
                 return VoterInterface::VOTE_IN;
             }
@@ -48,7 +48,7 @@ class PageVoter implements VoterInterface
         $routeName = $request->query->get('_route');
 
         $pageRouteName = null;
-        $pageRoute = $page->getRoute();
+        $pageRoute = $page->route;
         if ($pageRoute instanceof Route) {
             $pageRouteName = $pageRoute->getName();
         }

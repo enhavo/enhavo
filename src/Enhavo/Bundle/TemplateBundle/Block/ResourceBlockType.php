@@ -24,7 +24,7 @@ class ResourceBlockType extends AbstractBlockType
     public function createViewData(BlockInterface $block, Data $data, $resource, array $options)
     {
         /* @var ResourceBlock $block */
-        $data['template'] = $block->getTemplate();
+        $data['template'] = $block->template;
     }
 
     public function configureOptions(OptionsResolver $resolver)

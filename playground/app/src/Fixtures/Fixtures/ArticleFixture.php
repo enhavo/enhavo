@@ -24,11 +24,11 @@ class ArticleFixture extends AbstractFixture
     public function create($args)
     {
         $article = new Article();
-        $article->setTitle($args['title']);
-        $article->setTeaser($args['teaser']);
+        $article->title = $args['title'];
+        $article->teaser = $args['teaser'];
         $article->setPublic($args['public']);
         $article->setPublicationDate(new \DateTime());
-        $article->setPicture($this->createImage($args['picture']));
+        $article->picture = $this->createImage($args['picture']);
         $article->setContent($this->createContent($args['content']));
         foreach ($args['categories'] as $category) {
             $resource = $this->getCategory($category);
@@ -68,9 +68,9 @@ class ArticleFixture extends AbstractFixture
     {
         /** @var Term $term */
         $term = $this->container->get('enhavo_taxonomy.factory.term')->createNew();
-        $term->setName($name);
-        $term->setSlug('/'.strtolower($name));
-        $term->setTaxonomy($this->getTaxonomy('article_category'));
+        $term->name = $name;
+        $term->slug = '/'.strtolower($name);
+        $term->taxonomy = $this->getTaxonomy('article_category');
 
         return $term;
     }
@@ -92,7 +92,7 @@ class ArticleFixture extends AbstractFixture
     {
         /** @var Taxonomy $taxonomy */
         $taxonomy = $this->container->get('enhavo_taxonomy.factory.taxonomy')->createNew();
-        $taxonomy->setName($name);
+        $taxonomy->name = $name;
 
         $this->manager->persist($taxonomy);
 

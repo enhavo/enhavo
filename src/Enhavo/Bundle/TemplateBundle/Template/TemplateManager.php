@@ -82,7 +82,7 @@ class TemplateManager
         foreach ($nodes->getDescendants() as $node) {
             $block = $node->getBlock();
             if ($block instanceof ResourceBlock) {
-                $block->setTemplate($template);
+                $block->template = $template;
             }
         }
     }

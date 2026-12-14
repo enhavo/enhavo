@@ -17,7 +17,7 @@ use Enhavo\Bundle\RoutingBundle\Model\Slugable;
 class RouteContentMock implements Slugable
 {
     private ?int $id = 999;
-    private ?string $slug = null;
+    public ?string $slug = null;
     private ?RouteInterface $route = null;
     private ?string $title = null;
     private ?string $subTitle = null;
@@ -31,16 +31,6 @@ class RouteContentMock implements Slugable
     public function setId(?int $id): void
     {
         $this->id = $id;
-    }
-
-    public function getSlug(): ?string
-    {
-        return $this->slug;
-    }
-
-    public function setSlug($slug): void
-    {
-        $this->slug = $slug;
     }
 
     public function getRoute(): ?RouteInterface

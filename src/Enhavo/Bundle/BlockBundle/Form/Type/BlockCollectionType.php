@@ -44,7 +44,7 @@ class BlockCollectionType extends AbstractType implements FormTypeDescribeAwareI
             'entry_types_prototype_data' => $this->getEntryTypesPrototypeData(),
             'entry_type_name' => 'name',
             'entry_type_resolver' => function (NodeInterface $node) {
-                return $node->getName();
+                return $node->name;
             },
             'allow_add' => true,
             'allow_delete' => true,
@@ -125,7 +125,7 @@ class BlockCollectionType extends AbstractType implements FormTypeDescribeAwareI
         $data = [];
         foreach ($this->blockManager->getBlocks() as $key => $block) {
             $node = new Node();
-            $node->setName($key);
+            $node->name = $key;
             $block = $this->blockManager->getFactory($key)->createNew();
             $node->setBlock($block);
             $data[$key] = $node;

@@ -73,7 +73,7 @@ class TenantSlugStrategy extends AbstractStrategy
      */
     protected function getRoute($resource, $options)
     {
-        $tenant = $this->resolver->getTenant()->getKey();
+        $tenant = $this->resolver->getTenant()->key;
 
         if (is_array($options['route'])) {
             if (!isset($options['route'][$tenant])) {

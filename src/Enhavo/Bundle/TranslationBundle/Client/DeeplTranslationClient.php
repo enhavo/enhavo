@@ -46,7 +46,7 @@ class DeeplTranslationClient implements TranslationClientInterface
         }
 
         foreach ($this->contextProvider->getFiles() as $file) {
-            $context[] = sprintf('A document "%s" with content: %s', $file->getBasename(), $file->getContent()->getContent());
+            $context[] = sprintf('A document "%s" with content: %s', $file->getBasename(), $file->content->getContent());
         }
 
         if (count($context)) {

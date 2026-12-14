@@ -30,7 +30,7 @@ class SettingColumnType extends AbstractColumnType
         if ($resource instanceof Setting) {
             $propertyAccessor = new PropertyAccessor();
             $value = $propertyAccessor->getValue($resource, $options['property']);
-            $data->set('value', $this->settingManager->getViewValue($resource->getKey(), $value));
+            $data->set('value', $this->settingManager->getViewValue($resource->key, $value));
         }
     }
 

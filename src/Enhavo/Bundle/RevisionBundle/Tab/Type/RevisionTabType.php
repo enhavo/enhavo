@@ -54,8 +54,8 @@ class RevisionTabType extends AbstractTabType
 
                 $revisions[] = [
                     'id' => $revision->getId(),
-                    'date' => $this->normalizer->normalize($revision->getRevisionDate(), null, ['groups' => $options['serialization_groups']]),
-                    'user' => $this->normalizer->normalize($revision->getRevisionUser(), null, ['groups' => $options['serialization_groups']]),
+                    'date' => $this->normalizer->normalize($revision->revisionDate, null, ['groups' => $options['serialization_groups']]),
+                    'user' => $this->normalizer->normalize($revision->revisionUser, null, ['groups' => $options['serialization_groups']]),
                     'url' => $this->router->generate($route, $routeParameters),
                 ];
             }

@@ -119,7 +119,7 @@ abstract class AbstractTranslator implements TranslatorInterface
         $translations = $this->findTranslations($entity);
 
         foreach ($translations as $translation) {
-            $this->buffer->store($entity, $translation->getProperty(), $translation->getLocale(), $translation);
+            $this->buffer->store($entity, $translation->property, $translation->locale, $translation);
         }
     }
 

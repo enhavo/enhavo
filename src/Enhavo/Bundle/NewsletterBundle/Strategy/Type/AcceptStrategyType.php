@@ -43,11 +43,11 @@ class AcceptStrategyType extends AbstractStrategyType
     public function addSubscriber(SubscriberInterface $subscriber, array $options)
     {
         $this->preAddSubscriber($subscriber);
-        $subscriber->setCreatedAt(new \DateTime());
+        $subscriber->createdAt = new \DateTime();
         $pending = $this->pendingManager->createFrom($subscriber);
 
         $this->pendingManager->save($pending);
-        $subscriber->setConfirmationToken($pending->getConfirmationToken());
+        $subscriber->confirmationToken = $pending->confirmationToken;
         $this->notifyAdmin($subscriber, $options);
 
         $this->postAddSubscriber($subscriber);
@@ -59,7 +59,7 @@ class AcceptStrategyType extends AbstractStrategyType
     {
         $this->preActivateSubscriber($subscriber);
         $this->getStorage()->saveSubscriber($subscriber);
-        $this->pendingManager->removeBy($subscriber->getEmail(), $subscriber->getSubscription());
+        $this->pendingManager->removeBy($subscriber->email, $subscriber->subscription);
 
         $this->notifySubscriber($subscriber, $options);
         $this->postActivateSubscriber($subscriber);
@@ -73,7 +73,7 @@ class AcceptStrategyType extends AbstractStrategyType
             $senderName = $options['sender_name'];
             $subject = $this->trans($options['subject'], [], $options['translation_domain']);
 
-            $message = $this->newsletterManager->createMessage($from, $senderName, $subscriber->getEmail(), $subject, $template, [
+            $message = $this->newsletterManager->createMessage($from, $senderName, $subscriber->email, $subject, $template, [
                 'subscriber' => $subscriber,
             ], $options['content_type']);
             $this->newsletterManager->sendMessage($message);
@@ -83,8 +83,8 @@ class AcceptStrategyType extends AbstractStrategyType
     private function notifyAdmin(SubscriberInterface $subscriber, array $options)
     {
         $link = $this->router->generate($options['activate_route'], array_merge($options['activate_route_parameters'], [
-            'token' => $subscriber->getConfirmationToken(),
-            'type' => $subscriber->getSubscription(),
+            'token' => $subscriber->confirmationToken,
+            'type' => $subscriber->subscription,
         ]), UrlGeneratorInterface::ABSOLUTE_URL);
 
         $template = $options['admin_template'];
@@ -103,7 +103,7 @@ class AcceptStrategyType extends AbstractStrategyType
     public function exists(SubscriberInterface $subscriber, array $options): bool
     {
         if ($options['check_exists']) {
-            if ($this->pendingManager->findOneBy($subscriber->getEmail(), $subscriber->getSubscription())) {
+            if ($this->pendingManager->findOneBy($subscriber->email, $subscriber->subscription)) {
                 return true;
             }
 

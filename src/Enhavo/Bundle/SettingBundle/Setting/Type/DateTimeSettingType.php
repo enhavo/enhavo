@@ -37,11 +37,11 @@ class DateTimeSettingType extends AbstractSettingType
             throw new \InvalidArgumentException();
         }
 
-        if (null === $settingEntity->getValue()) {
-            $settingEntity->setValue(new DateValue($type, $settingEntity));
+        if (null === $settingEntity->value) {
+            $settingEntity->value = new DateValue($type, $settingEntity);
 
             if ($options['default']) {
-                $settingEntity->getValue()->setValue(new \DateTime($options['default']));
+                $settingEntity->value->setValue(new \DateTime($options['default']));
             }
 
             return;

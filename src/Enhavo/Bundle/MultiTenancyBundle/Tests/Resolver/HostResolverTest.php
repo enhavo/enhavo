@@ -39,12 +39,12 @@ class HostResolverTest extends TestCase
     public function testResolverWithHost()
     {
         $tenantOne = new Tenant();
-        $tenantOne->setKey('one');
-        $tenantOne->setDomains(['www.test.com']);
+        $tenantOne->key = 'one';
+        $tenantOne->domains = ['www.test.com'];
 
         $tenantTwo = new Tenant();
-        $tenantTwo->setKey('two');
-        $tenantTwo->setDomains(['www.foobar.com']);
+        $tenantTwo->key = 'two';
+        $tenantTwo->domains = ['www.foobar.com'];
 
         $dependencies = $this->createDependencies();
         $dependencies->provider->method('getTenants')->willReturn([$tenantOne, $tenantTwo]);
@@ -59,8 +59,8 @@ class HostResolverTest extends TestCase
     public function testResolverNoMatch()
     {
         $tenantOne = new Tenant();
-        $tenantOne->setKey('one');
-        $tenantOne->setDomains(['www.test.com']);
+        $tenantOne->key = 'one';
+        $tenantOne->domains = ['www.test.com'];
 
         $dependencies = $this->createDependencies();
         $dependencies->provider->method('getTenants')->willReturn([$tenantOne]);

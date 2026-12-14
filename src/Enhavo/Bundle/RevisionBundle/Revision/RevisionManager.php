@@ -39,10 +39,10 @@ class RevisionManager
     {
         /** @var RevisionInterface $revision */
         $revision = $this->resourceManager->duplicate($subject, null, ['groups' => 'revision']);
-        $revision->setRevisionState(RevisionInterface::STATE_REVISION);
-        $revision->setRevisionDate(new \DateTime());
-        $revision->setRevisionSubject($subject);
-        $revision->setRevisionUser($user);
+        $revision->revisionState = RevisionInterface::STATE_REVISION;
+        $revision->revisionDate = new \DateTime();
+        $revision->revisionSubject = $subject;
+        $revision->revisionUser = $user;
         $this->em->persist($revision);
         $this->em->flush();
 
@@ -92,15 +92,15 @@ class RevisionManager
     public function softDelete(RevisionInterface $subject): void
     {
         $now = new \DateTime();
-        $subject->setRevisionState(RevisionInterface::STATE_DELETED);
-        $subject->setRevisionDate($now);
+        $subject->revisionState = RevisionInterface::STATE_DELETED;
+        $subject->revisionDate = $now;
 
         /** @var Bin $bin */
         $bin = $this->binFactory->createNew();
-        $bin->setSubject($subject);
-        $bin->setDate($now);
-        $bin->setTitle($subject->getRevisionTitle());
-        $bin->setResourceAlias($this->resourceManager->getMetadata($subject)?->getAlias());
+        $bin->subject = $subject;
+        $bin->date = $now;
+        $bin->title = $subject->getRevisionTitle();
+        $bin->resourceAlias = $this->resourceManager->getMetadata($subject)?->getAlias();
         $this->em->persist($bin);
 
         $this->eventDispatcher->dispatch(new ResourcePreSoftDeleteEvent($subject), 'enhavo_resource.pre_soft_delete');
@@ -110,8 +110,8 @@ class RevisionManager
 
     public function undelete(RevisionInterface $subject): void
     {
-        $subject->setRevisionState(RevisionInterface::STATE_MAIN);
-        $subject->setRevisionDate(null);
+        $subject->revisionState = RevisionInterface::STATE_MAIN;
+        $subject->revisionDate = null;
 
         $this->eventDispatcher->dispatch(new ResourcePreUndeleteEvent($subject), 'enhavo_resource.pre_undelete');
         $this->em->flush();
@@ -130,15 +130,15 @@ class RevisionManager
     public function archive(RevisionInterface $subject): void
     {
         $now = new \DateTime();
-        $subject->setRevisionState(RevisionInterface::STATE_ARCHIVE);
-        $subject->setRevisionDate($now);
+        $subject->revisionState = RevisionInterface::STATE_ARCHIVE;
+        $subject->revisionDate = $now;
 
         /** @var Archive $archive */
         $archive = $this->archiveFactory->createNew();
-        $archive->setSubject($subject);
-        $archive->setDate($now);
-        $archive->setTitle($subject->getRevisionTitle());
-        $archive->setResourceAlias($this->resourceManager->getMetadata($subject)?->getAlias());
+        $archive->subject = $subject;
+        $archive->date = $now;
+        $archive->title = $subject->getRevisionTitle();
+        $archive->resourceAlias = $this->resourceManager->getMetadata($subject)?->getAlias();
         $this->em->persist($archive);
 
         $this->em->flush();
@@ -146,8 +146,8 @@ class RevisionManager
 
     public function dearchive(RevisionInterface $subject): void
     {
-        $subject->setRevisionState(null);
-        $subject->setRevisionDate(null);
+        $subject->revisionState = null;
+        $subject->revisionDate = null;
         $this->em->flush();
     }
 

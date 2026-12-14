@@ -34,7 +34,7 @@ class MediaLibraryManager
     {
         /** @var ItemInterface $item */
         $item = $this->itemFactory->createNew();
-        $item->setFile($file);
+        $item->file = $file;
         $file->setGarbage(false);
 
         return $item;
@@ -42,12 +42,12 @@ class MediaLibraryManager
 
     public function replaceFile(ItemInterface $item, FileInterface $file): void
     {
-        $oldFile = $item->getFile();
+        $oldFile = $item->file;
         $usedFiles = $item->getUsedFiles();
 
-        $oldFile->setChecksum($file->getChecksum());
-        $oldFile->setToken($file->getToken());
-        $oldFile->setContent($file->getContent());
+        $oldFile->checksum = $file->checksum;
+        $oldFile->token = $file->token;
+        $oldFile->content = $file->content;
 
         if ($oldFile instanceof File) {
             $formats = $oldFile->getFormats();
@@ -56,9 +56,9 @@ class MediaLibraryManager
             }
         }
         foreach ($usedFiles as $usedFile) {
-            $usedFile->setChecksum($file->getChecksum());
-            $usedFile->setToken($file->getToken());
-            $usedFile->setContent($file->getContent());
+            $usedFile->checksum = $file->checksum;
+            $usedFile->token = $file->token;
+            $usedFile->content = $file->content;
             if ($usedFile instanceof File) {
                 $formats = $usedFile->getFormats();
                 foreach ($formats as $format) {
@@ -95,7 +95,7 @@ class MediaLibraryManager
 
     public function matchContentType(FileInterface $file): ?string
     {
-        $mimeType = $file->getMimeType();
+        $mimeType = $file->mimeType;
         foreach ($this->contentTypes as $key => $config) {
             $matchers = $config['mime_types'];
             foreach ($matchers as $matcher) {

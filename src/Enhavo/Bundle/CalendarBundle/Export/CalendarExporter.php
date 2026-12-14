@@ -49,14 +49,14 @@ class CalendarExporter
         foreach ($appointments as $appointment) {
             $event = new CalendarEvent();
             $event->setUid(str_pad($appointment->getId(), 32, 0, STR_PAD_LEFT).'_'.$this->calendarExportName);
-            if ($appointment->getDateFrom()) {
-                $event->setStart($appointment->getDateFrom());
+            if ($appointment->dateFrom) {
+                $event->setStart($appointment->dateFrom);
             }
-            if ($appointment->getTitle()) {
-                $event->setSummary($appointment->getTitle());
+            if ($appointment->title) {
+                $event->setSummary($appointment->title);
             }
-            if ($appointment->getTeaser()) {
-                $event->setDescription($appointment->getTeaser());
+            if ($appointment->teaser) {
+                $event->setDescription($appointment->teaser);
             }
             if ($this->getLocationInstance($appointment)) {
                 $event->addLocation($this->getLocationInstance($appointment));
@@ -64,8 +64,8 @@ class CalendarExporter
             if ($this->getGeoInstance($appointment)) {
                 $event->setGeo($this->getGeoInstance($appointment));
             }
-            if ($appointment->getDateTo()) {
-                $event->setEnd($appointment->getDateTo());
+            if ($appointment->dateTo) {
+                $event->setEnd($appointment->dateTo);
             }
             $calendar->addEvent($event);
         }
@@ -79,11 +79,11 @@ class CalendarExporter
     {
         $location = new Location();
         $newline = '\\n';
-        $locationString = 'Location: '.$appointment->getLocationName().$newline.
-            'Street: '.$appointment->getLocationStreet().$newline.
-            'Zip: '.$appointment->getLocationZip().$newline.
-            'City: '.$appointment->getLocationCity().$newline.
-            'Country: '.$appointment->getLocationCountry().$newline;
+        $locationString = 'Location: '.$appointment->locationName.$newline.
+            'Street: '.$appointment->locationStreet.$newline.
+            'Zip: '.$appointment->locationZip.$newline.
+            'City: '.$appointment->locationCity.$newline.
+            'Country: '.$appointment->locationCountry.$newline;
         $location->setName($locationString);
 
         return $location;
@@ -92,8 +92,8 @@ class CalendarExporter
     protected function getGeoInstance(Appointment $appointment)
     {
         $geo = new Geo();
-        $geo->setLatitude($appointment->getLocationLatitude());
-        $geo->setLongitude($appointment->getLocationLongitude());
+        $geo->setLatitude($appointment->locationLatitude);
+        $geo->setLongitude($appointment->locationLongitude);
 
         return $geo;
     }

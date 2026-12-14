@@ -84,7 +84,7 @@ class CommentManager
         if ($form->isSubmitted() && $form->isValid()) {
             /** @var CommentInterface $comment */
             $comment = $form->getData();
-            $comment->setThread($subject->getThread());
+            $comment->thread = $subject->getThread();
             $this->saveComment($comment);
             $form = $this->createSubmitForm();
             $insert = true;

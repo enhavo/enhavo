@@ -70,19 +70,19 @@ class RefreshFormatCommand extends Command
         $notExistingFormats = [];
         $errors = [];
         foreach ($formats as $format) {
-            if ($this->formatManager->existsFormat($format->getName())) {
+            if ($this->formatManager->existsFormat($format->name)) {
                 try {
-                    $this->formatManager->applyFormat($format->getFile(), $format->getName());
+                    $this->formatManager->applyFormat($format->file, $format->name);
                 } catch (FormatException $e) {
                     $errors[] = [
                         'message' => $e->getMessage(),
-                        'format' => $format->getName(),
+                        'format' => $format->name,
                         'id' => $format->getId(),
                     ];
                 }
             } else {
-                if (!in_array($format->getName(), $notExistingFormats)) {
-                    $notExistingFormats[] = $format->getName();
+                if (!in_array($format->name, $notExistingFormats)) {
+                    $notExistingFormats[] = $format->name;
                 }
             }
 

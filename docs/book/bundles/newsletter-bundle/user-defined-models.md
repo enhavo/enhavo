@@ -205,136 +205,21 @@ use Doctrine\Common\Collections\Collection;
 
 class CustomSubscriber implements SubscriberInterface, GroupAwareInterface
 {
-    /**
-     * @var string
-     */
-    private $email;
-
-    /**
-     * @var \DateTime
-     */
-    private $createdAt;
-
-    /**
-     * @var string
-     */
-    private $subscription;
-
-    /**
-     * @var string|null
-     */
-    private $confirmationToken;
-
-    /** @var string|null */
-    private $firstName;
-
-    /** @var string|null */
-    private $lastName;
+    public ?string $email = null;
+    public ?\DateTime $createdAt = null;
+    public ?string $subscription = null;
+    public ?string $confirmationToken = null;
+    public ?string $firstName = null;
+    public ?string $lastName = null;
 
     /**
      * @var GroupInterface[]
      */
     private $groups = [];
 
-    /**
-     * @param string|null $email
-     */
-    public function setEmail(?string $email): void
-    {
-        $this->email = $email;
-    }
-
-    /**
-     * @return string|null
-     */
-    public function getEmail(): ?string
-    {
-        return $this->email;
-    }
-
-    /**
-     * @return \DateTime
-     */
-    public function getCreatedAt()
-    {
-        return $this->createdAt;
-    }
-
-    /**
-     * @param \DateTime $createdAt
-     */
-    public function setCreatedAt($createdAt)
-    {
-        $this->createdAt = $createdAt;
-    }
-
-    /**
-     * @return string|null
-     */
-    public function getSubscription(): ?string
-    {
-        return $this->subscription;
-    }
-
-    /**
-     * @param string|null $subscription
-     */
-    public function setSubscription(?string $subscription): void
-    {
-        $this->subscription = $subscription;
-    }
-
-    /**
-     * @return string|null
-     */
-    public function getConfirmationToken(): ?string
-    {
-        return $this->confirmationToken;
-    }
-
-    /**
-     * @param string|null $token
-     */
-    public function setConfirmationToken(?string $token): void
-    {
-        $this->confirmationToken = $token;
-    }
-
     public function __toString()
     {
         return $this->email;
-    }
-
-    /**
-     * @return string|null
-     */
-    public function getFirstName(): ?string
-    {
-        return $this->firstName;
-    }
-
-    /**
-     * @param string|null $firstName
-     */
-    public function setFirstName(?string $firstName): void
-    {
-        $this->firstName = $firstName;
-    }
-
-    /**
-     * @return string|null
-     */
-    public function getLastName(): ?string
-    {
-        return $this->lastName;
-    }
-
-    /**
-     * @param string|null $lastName
-     */
-    public function setLastName(?string $lastName): void
-    {
-        $this->lastName = $lastName;
     }
 
     /**
@@ -372,42 +257,8 @@ namespace App\Entity;
 
 class CustomLocalSubscriber extends LocalSubscriber
 {
-    /** @var string|null */
-    private $firstName;
-    /** @var string|null */
-    private $lastName;
-
-    /**
-     * @return string|null
-     */
-    public function getFirstName(): ?string
-    {
-        return $this->firstName;
-    }
-
-    /**
-     * @param string|null $firstName
-     */
-    public function setFirstName(?string $firstName): void
-    {
-        $this->firstName = $firstName;
-    }
-
-    /**
-     * @return string|null
-     */
-    public function getLastName(): ?string
-    {
-        return $this->lastName;
-    }
-
-    /**
-     * @param string|null $lastName
-     */
-    public function setLastName(?string $lastName): void
-    {
-        $this->lastName = $lastName;
-    }
+    public ?string $firstName = null;
+    public ?string $lastName = null;
 }
 ```
 
@@ -429,11 +280,11 @@ class CustomLocalSubscriberFactory extends LocalSubscriberFactory
         /** @var CustomSubscriber $subscriber */
         /** @var CustomLocalSubscriber $local */
         $local = $this->createNew();
-        $local->setCreatedAt(new \DateTime());
-        $local->setEmail($subscriber->getEmail());
-        $local->setSubscription($subscriber->getSubscription());
-        $local->setFirstName($subscriber->getFirstName());
-        $local->setLastName($subscriber->getLastName());
+        $local->createdAt = new \DateTime();
+        $local->email = $subscriber->email;
+        $local->subscription = $subscriber->subscription;
+        $local->firstName = $subscriber->firstName;
+        $local->lastName = $subscriber->lastName;
 
         return $local;
     }

@@ -46,7 +46,7 @@ class RevisionAwareRestoreType extends AbstractEndpointType
             throw $this->createNotFoundException();
         }
 
-        $subject = $resource->getSubject();
+        $subject = $resource->subject;
         if (null === $subject) {
             throw $this->createNotFoundException();
         }
@@ -65,7 +65,7 @@ class RevisionAwareRestoreType extends AbstractEndpointType
             $this->revisionManager->dearchive($subject);
         }
 
-        $resource->setSubject(null);
+        $resource->subject = null;
         $this->em->remove($resource);
         $this->em->flush();
 

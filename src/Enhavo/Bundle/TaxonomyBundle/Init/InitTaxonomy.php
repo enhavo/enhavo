@@ -61,7 +61,7 @@ class InitTaxonomy implements InitInterface
                 $io->writeln(sprintf('Create "%s" taxonomy', $key));
                 /** @var Taxonomy $taxonomy */
                 $taxonomy = $this->factory->createNew();
-                $taxonomy->setName($key);
+                $taxonomy->name = $key;
                 $this->em->persist($taxonomy);
             }
         }

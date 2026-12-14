@@ -65,7 +65,7 @@ class SendNewsletterCommand extends Command
             if ($mailsSent === $limit) {
                 break;
             }
-            $output->writeln(sprintf('Start sending newsletter "%s"', $newsletter->getSubject()));
+            $output->writeln(sprintf('Start sending newsletter "%s"', $newsletter->subject));
             $mailsSent += $this->manager->send($newsletter, is_numeric($limit) ? $limit - $mailsSent : null);
         }
 

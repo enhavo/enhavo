@@ -56,7 +56,7 @@ class TenantDoctrineFilterListener
             /** @var TenantDoctrineFilter $filter */
             $filter = $this->entityManager->getFilters()->enable('tenant');
             $filter->setTargetClasses($this->resolveTargetClasses());
-            $filter->setParameter('tenant', $tenant->getKey());
+            $filter->setParameter('tenant', $tenant->key);
         }
     }
 

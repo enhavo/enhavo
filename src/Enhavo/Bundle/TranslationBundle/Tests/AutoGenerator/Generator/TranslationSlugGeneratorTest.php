@@ -88,7 +88,7 @@ class TranslationSlugGeneratorTest extends TestCase
             'unique' => false,
             'overwrite' => false,
         ]);
-        $slug = $entity->getSlug();
+        $slug = $entity->slug;
         $this->assertEquals('harry', $slug);
     }
 
@@ -116,7 +116,7 @@ class TranslationSlugGeneratorTest extends TestCase
             'unique' => false,
             'overwrite' => false,
         ]);
-        $slug = $entity->getSlug();
+        $slug = $entity->slug;
         $this->assertEquals('harry', $slug);
     }
 

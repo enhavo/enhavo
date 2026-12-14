@@ -40,14 +40,14 @@ class MediaLibraryFileUploadEndpointType extends AbstractEndpointType
     public function handleRequest($options, Request $request, Data $data, Context $context): void
     {
         foreach ($context->get('files', []) as $file) {
-            $item = $this->itemRepository->findByChecksum($file->getChecksum())[0] ?? null;
+            $item = $this->itemRepository->findByChecksum($file->checksum)[0] ?? null;
             if (!$item instanceof ItemInterface) {
                 $item = $this->mediaLibraryManager->createItem($this->fileFactory->createFromFile($file));
                 $this->resourceManager->save($item);
             }
 
             if ($file instanceof LibraryFileInterface) {
-                $file->setItem($item);
+                $file->item = $item;
                 $this->resourceManager->save($file);
             }
         }

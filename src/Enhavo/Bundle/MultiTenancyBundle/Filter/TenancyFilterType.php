@@ -33,7 +33,7 @@ class TenancyFilterType extends AbstractFilterType
 
     protected function getInitialValue($options)
     {
-        return null === $options['initial_value'] ? $this->tenantManager->getTenant()->getKey() : $options['initial_value'];
+        return null === $options['initial_value'] ? $this->tenantManager->getTenant()->key : $options['initial_value'];
     }
 
     private function getTenantChoices($options): array
@@ -44,7 +44,7 @@ class TenancyFilterType extends AbstractFilterType
         foreach ($tenants as $key => $tenant) {
             $data[] = [
                 'label' => $propertyAccessor->getValue($tenant, $options['tenantLabelProperty']),
-                'code' => $tenant->getKey(),
+                'code' => $tenant->key,
             ];
         }
 

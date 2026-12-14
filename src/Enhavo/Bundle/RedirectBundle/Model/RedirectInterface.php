@@ -16,19 +16,8 @@ use Enhavo\Bundle\RoutingBundle\Model\RouteInterface;
 
 interface RedirectInterface extends Routeable
 {
-    public function setFrom(?string $value): void;
-
-    public function getFrom(): ?string;
-
-    public function setTo(?string $value): void;
-
-    public function getTo(): ?string;
-
-    public function setCode(?int $code): void;
-
-    public function getCode(): ?int;
-
-    public function setRoute(?RouteInterface $route = null): void;
-
-    public function getRoute(): ?RouteInterface;
+    public ?string $from { get; set; }
+    public ?string $to { get; set; }
+    public ?int $code { get; set; }
+    public ?RouteInterface $route { get; set; }
 }

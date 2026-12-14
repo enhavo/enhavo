@@ -50,7 +50,7 @@ class PasswordExpiredSubscriber implements EventSubscriberInterface
     private function isPasswordExpired(UserInterface $user): bool
     {
         $configuration = $this->configurationProvider->getLoginConfiguration();
-        $updated = $user->getPasswordUpdatedAt() ? clone $user->getPasswordUpdatedAt() : null;
+        $updated = $user->passwordUpdatedAt ? clone $user->passwordUpdatedAt : null;
 
         return
             $configuration->getPasswordMaxAge()

@@ -36,9 +36,9 @@ class LocalChecksumFileStorage implements StorageInterface, StorageChecksumInter
         $this->checkFile($file);
 
         if ($file instanceof FileInterface) {
-            $amount = $this->fileRepository->countByChecksum($file->getChecksum());
+            $amount = $this->fileRepository->countByChecksum($file->checksum);
         } elseif ($file instanceof FormatInterface) {
-            $amount = $this->formatRepository->countByChecksum($file->getChecksum());
+            $amount = $this->formatRepository->countByChecksum($file->checksum);
         }
 
         if (0 === $amount) {
@@ -65,7 +65,7 @@ class LocalChecksumFileStorage implements StorageInterface, StorageChecksumInter
             }
         }
 
-        $this->filesystem->copy($file->getContent()->getFilePath(), $path);
+        $this->filesystem->copy($file->content->getFilePath(), $path);
 
         return new PathContent($path);
     }
@@ -110,7 +110,7 @@ class LocalChecksumFileStorage implements StorageInterface, StorageChecksumInter
 
     private function checkFile(FormatInterface|FileInterface $file): void
     {
-        if (null === $file->getChecksum()) {
+        if (null === $file->checksum) {
             throw new StorageException(sprintf('File with name "%s" need checksum for storing to filesystem.', $file->getBasename()));
         }
     }
@@ -126,23 +126,23 @@ class LocalChecksumFileStorage implements StorageInterface, StorageChecksumInter
             return sprintf(
                 '%s/file/%s',
                 $this->basePath,
-                substr($file->getChecksum(), 0, 2),
+                substr($file->checksum, 0, 2),
             );
         }
 
         return sprintf(
             '%s/format/%s',
             $this->basePath,
-            substr($file->getChecksum(), 0, 2),
+            substr($file->checksum, 0, 2),
         );
     }
 
     private function getFilename(FormatInterface|FileInterface $file): string
     {
         if ($file instanceof FileInterface) {
-            return substr($file->getChecksum(), 2);
+            return substr($file->checksum, 2);
         }
 
-        return substr($file->getChecksum(), 2);
+        return substr($file->checksum, 2);
     }
 }

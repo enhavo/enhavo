@@ -55,26 +55,26 @@ class MailjetClient
 
         $response = $this->client->post(Resources::$Contact, [
             'body' => [
-                'Email' => $subscriber->getEmail(),
+                'Email' => $subscriber->email,
             ],
         ]);
 
         if ($response->success()) {
             foreach ($response->getData() as $contact) {
-                if ($subscriber->getEmail() === $contact['Email']) {
-                    $subscriber->setConfirmationToken($contact['ID']);
+                if ($subscriber->email === $contact['Email']) {
+                    $subscriber->confirmationToken = $contact['ID'];
 
                     return;
                 }
             }
         }
 
-        throw new InsertException(sprintf('Insertion of contact "%s" failed.', $subscriber->getEmail()));
+        throw new InsertException(sprintf('Insertion of contact "%s" failed.', $subscriber->email));
     }
 
     public function addToGroup(SubscriberInterface $subscriber, $groupId): bool
     {
-        $subscriberArray = $this->getSubscriber($subscriber->getConfirmationToken());
+        $subscriberArray = $this->getSubscriber($subscriber->confirmationToken);
 
         $response = $this->client->post(Resources::$ContactManagecontactslists, [
             'id' => $subscriberArray['ID'],
@@ -93,7 +93,7 @@ class MailjetClient
 
     public function removeFromGroup(SubscriberInterface $subscriber, $groupId): bool
     {
-        $subscriberArray = $this->getSubscriber($subscriber->getConfirmationToken());
+        $subscriberArray = $this->getSubscriber($subscriber->confirmationToken);
         $response = $this->client->post(Resources::$ContactManagecontactslists, [
             'id' => $subscriberArray['ID'],
             'body' => [
@@ -136,7 +136,7 @@ class MailjetClient
 
     public function gdprDelete(SubscriberInterface $subscriber, string $clientKey, string $clientSecret)
     {
-        $subscriberArray = $this->getSubscriber($subscriber->getConfirmationToken());
+        $subscriberArray = $this->getSubscriber($subscriber->confirmationToken);
         $client = new CurlHttpClient();
         $response = $client->request('DELETE', sprintf('https://api.mailjet.com/v4/contacts/%s', $subscriberArray['ID']), [
             'auth_basic' => [$clientKey, $clientSecret],

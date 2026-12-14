@@ -66,7 +66,7 @@ class ClaudeTranslationClient implements TranslationClientInterface
         foreach ($this->contextProvider->getFiles() as $file) {
             $systemPrompt[] = [
                 'type' => 'text',
-                'text' => sprintf('A document "%s" with content: %s', $file->getBasename(), $file->getContent()->getContent()),
+                'text' => sprintf('A document "%s" with content: %s', $file->getBasename(), $file->content->getContent()),
                 'cache_control' => ['type' => 'ephemeral'],
             ];
         }

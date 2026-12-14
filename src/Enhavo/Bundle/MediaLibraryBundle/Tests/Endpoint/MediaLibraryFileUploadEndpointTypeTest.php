@@ -66,10 +66,10 @@ class MediaLibraryFileUploadEndpointTypeTest extends TestCase
     {
         $file = new File();
         $file->setBasename('image.txt');
-        $file->setMimeType('text/plain');
-        $file->setChecksum('__CHECKSUM__');
-        $file->setToken('field-token');
-        $file->setContent(new Content('content'));
+        $file->mimeType = 'text/plain';
+        $file->checksum = '__CHECKSUM__';
+        $file->token = 'field-token';
+        $file->content = new Content('content');
         $file->setGarbage(true);
 
         return $file;
@@ -92,7 +92,7 @@ class MediaLibraryFileUploadEndpointTypeTest extends TestCase
         $item = new Item();
         $dependencies->mediaLibraryManager->expects($this->once())->method('createItem')
             ->willReturnCallback(function (File $libraryFile) use ($item) {
-                $item->setFile($libraryFile);
+                $item->file = $libraryFile;
 
                 return $item;
             });
@@ -107,8 +107,8 @@ class MediaLibraryFileUploadEndpointTypeTest extends TestCase
         $this->handle($this->createInstance($dependencies), [$fieldFile]);
 
         $this->assertSame([$item, $fieldFile], $saved);
-        $this->assertNotSame($fieldFile, $item->getFile());
-        $this->assertSame($item, $fieldFile->getItem());
+        $this->assertNotSame($fieldFile, $item->file);
+        $this->assertSame($item, $fieldFile->item);
         $this->assertTrue($fieldFile->isGarbage());
     }
 
@@ -125,7 +125,7 @@ class MediaLibraryFileUploadEndpointTypeTest extends TestCase
 
         $this->handle($this->createInstance($dependencies), [$fieldFile]);
 
-        $this->assertSame($existingItem, $fieldFile->getItem());
+        $this->assertSame($existingItem, $fieldFile->item);
         $this->assertTrue($fieldFile->isGarbage());
     }
 

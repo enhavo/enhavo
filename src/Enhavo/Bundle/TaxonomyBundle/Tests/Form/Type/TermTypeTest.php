@@ -33,9 +33,9 @@ class TermTypeTest extends TypeTestCase
         $form->submit($formData);
         $this->assertTrue($form->isSynchronized());
         $this->assertEquals($term, $form->getData());
-        $this->assertEquals('Food', $term->getName());
-        $this->assertEquals('Food taste very good', $term->getText());
-        $this->assertEquals('food', $term->getSlug());
+        $this->assertEquals('Food', $term->name);
+        $this->assertEquals('Food taste very good', $term->text);
+        $this->assertEquals('food', $term->slug);
     }
 
     public function getExtensions(): array

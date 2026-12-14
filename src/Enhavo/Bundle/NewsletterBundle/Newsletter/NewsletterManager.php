@@ -65,14 +65,14 @@ class NewsletterManager
         foreach ($receivers as $receiver) {
             $this->em->persist($receiver);
 
-            if (!$receiver->getToken()) {
-                $receiver->setToken($this->tokenGenerator->generateToken());
+            if (!$receiver->token) {
+                $receiver->token = $this->tokenGenerator->generateToken();
             }
 
-            $receiver->setNewsletter($newsletter);
+            $receiver->newsletter = $newsletter;
         }
-        $newsletter->setState(NewsletterInterface::STATE_PREPARED);
-        $newsletter->setStartAt(new \DateTime());
+        $newsletter->state = NewsletterInterface::STATE_PREPARED;
+        $newsletter->startAt = new \DateTime();
         $this->em->flush();
     }
 
@@ -88,7 +88,7 @@ class NewsletterManager
 
         $this->logger->info(sprintf('"%s" prepared receiver found', count($newsletter->getReceivers())));
 
-        $newsletter->setState(NewsletterInterface::STATE_SENDING);
+        $newsletter->state = NewsletterInterface::STATE_SENDING;
 
         $mailsSent = 0;
 
@@ -98,7 +98,7 @@ class NewsletterManager
             }
             if (!$receiver->isSent()) {
                 $this->sendNewsletter($receiver);
-                $receiver->setSentAt(new \DateTime());
+                $receiver->sentAt = new \DateTime();
                 $this->em->flush();
                 ++$mailsSent;
             }
@@ -113,8 +113,8 @@ class NewsletterManager
         }
 
         if ($sent) {
-            $newsletter->setState(NewsletterInterface::STATE_SENT);
-            $newsletter->setFinishAt(new \DateTime());
+            $newsletter->state = NewsletterInterface::STATE_SENT;
+            $newsletter->finishAt = new \DateTime();
             $this->em->flush();
         }
 
@@ -123,16 +123,16 @@ class NewsletterManager
 
     private function sendNewsletter(Receiver $receiver): void
     {
-        $newsletter = $receiver->getNewsletter();
-        $message = $this->createMessage($this->from, '', $receiver->getEmail(), $newsletter->getSubject(), $this->getTemplate($newsletter->getTemplate()), [
+        $newsletter = $receiver->newsletter;
+        $message = $this->createMessage($this->from, '', $receiver->email, $newsletter->subject, $this->getTemplate($newsletter->template), [
             'resource' => $newsletter,
             'receiver' => $receiver,
         ], 'text/html');
 
         $message->setContent($this->render($receiver));
 
-        if (!empty($receiver->getNewsletter()->getAttachments())) {
-            $this->addAttachmentsToMessage($receiver->getNewsletter()->getAttachments(), $message);
+        if (!empty($receiver->newsletter->getAttachments())) {
+            $this->addAttachmentsToMessage($receiver->newsletter->getAttachments(), $message);
         }
 
         $this->sendMessage($message);
@@ -143,8 +143,8 @@ class NewsletterManager
         $receivers = $this->provider->getTestReceivers($newsletter);
 
         foreach ($receivers as $receiver) {
-            $receiver->setNewsletter($newsletter);
-            $receiver->setEmail($email);
+            $receiver->newsletter = $newsletter;
+            $receiver->email = $email;
             $this->sendNewsletter($receiver);
         }
     }
@@ -161,7 +161,7 @@ class NewsletterManager
     {
         $receivers = $this->provider->getTestReceivers($newsletter);
         foreach ($receivers as $receiver) {
-            $receiver->setNewsletter($newsletter);
+            $receiver->newsletter = $newsletter;
         }
 
         return $this->render($receivers[0]);
@@ -169,15 +169,15 @@ class NewsletterManager
 
     public function render(Receiver $receiver): string
     {
-        $template = $this->getTemplate($receiver->getNewsletter()->getTemplate());
+        $template = $this->getTemplate($receiver->newsletter->template);
         $content = $this->twig->render($this->templateResolver->resolve($template), [
-            'resource' => $this->normalizer->normalize($receiver->getNewsletter(), null, ['groups' => 'endpoint']),
+            'resource' => $this->normalizer->normalize($receiver->newsletter, null, ['groups' => 'endpoint']),
             'receiver' => $this->normalizer->normalize($receiver, null, ['groups' => 'endpoint']),
         ]);
 
-        $parameters = $receiver->getParameters();
+        $parameters = $receiver->parameters;
         if ($parameters) {
-            $content = $this->parameterParser->parse($content, $receiver->getParameters());
+            $content = $this->parameterParser->parse($content, $receiver->parameters);
         }
 
         return $content;
@@ -218,8 +218,8 @@ class NewsletterManager
 
     public function update(NewsletterInterface $newsletter): void
     {
-        if (null === $newsletter->getSlug()) {
-            $newsletter->setSlug(Slugifier::slugify($newsletter->getSubject()));
+        if (null === $newsletter->slug) {
+            $newsletter->slug = Slugifier::slugify($newsletter->subject);
         }
     }
 }

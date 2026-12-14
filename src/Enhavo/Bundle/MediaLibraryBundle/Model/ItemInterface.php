@@ -19,14 +19,8 @@ interface ItemInterface
 {
     public function getId(): ?int;
 
-    public function getFile(): FileInterface;
-
-    public function setFile(FileInterface $file): void;
-
-    public function getContentType(): ?string;
-
-    public function setContentType(?string $contentType): void;
-
+    public FileInterface $file { get; set; }
+    public ?string $contentType { get; set; }
     /** @return Collection<TermInterface> */
     public function getTags(): Collection;
 

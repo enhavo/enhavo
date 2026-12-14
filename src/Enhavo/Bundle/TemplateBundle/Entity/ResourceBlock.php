@@ -16,18 +16,5 @@ use Enhavo\Bundle\TemplateBundle\Template\Template;
 
 class ResourceBlock extends AbstractBlock
 {
-    /**
-     * @var Template
-     */
-    private $template;
-
-    public function getTemplate(): Template
-    {
-        return $this->template;
-    }
-
-    public function setTemplate(Template $template): void
-    {
-        $this->template = $template;
-    }
+    public ?Template $template = null;
 }

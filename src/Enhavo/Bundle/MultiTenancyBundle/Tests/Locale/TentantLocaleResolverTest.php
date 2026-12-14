@@ -29,7 +29,7 @@ class TentantLocaleResolverTest extends TestCase
 
         $this->assertNull($localeResolver->resolve());
 
-        $tenant->setLocale('ru');
+        $tenant->locale = 'ru';
         $result = $localeResolver->resolve();
         $this->assertEquals('ru', $result);
     }

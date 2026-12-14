@@ -11,6 +11,7 @@
 
 namespace Enhavo\Bundle\NewsletterBundle\Tests\Strategy;
 
+use Enhavo\Bundle\NewsletterBundle\Model\Subscriber;
 use Enhavo\Bundle\FrameworkBundle\Mailer\Message;
 use Enhavo\Bundle\NewsletterBundle\Event\SubscriberEvent;
 use Enhavo\Bundle\NewsletterBundle\Model\SubscriberInterface;
@@ -77,10 +78,8 @@ class StrategyNotifyTypeTest extends TestCase
         });
 
         /** @var SubscriberInterface|MockObject $subscriber */
-        $subscriber = $this->getMockBuilder(SubscriberInterface::class)->getMock();
-        $subscriber->method('getEmail')->willReturn('to@enhavo.com');
-        $subscriber->method('setCreatedAt')->willReturnCallback(function (\DateTime $date): void {
-        });
+        $subscriber = $this->getMockBuilder(Subscriber::class)->getMock();
+        $subscriber->email = 'to@enhavo.com';
 
         $strategyType = new NotifyStrategyType($dependencies->newsletterManager);
         $strategyType->setTranslator($dependencies->translator);
@@ -102,7 +101,7 @@ class StrategyNotifyTypeTest extends TestCase
         $dependencies->storage->expects($this->exactly(1))->method('exists')->willReturn(true);
 
         /** @var SubscriberInterface|MockObject $subscriber */
-        $subscriber = $this->getMockBuilder(SubscriberInterface::class)->getMock();
+        $subscriber = $this->getMockBuilder(Subscriber::class)->getMock();
 
         $strategyType = new NotifyStrategyType($dependencies->newsletterManager);
 

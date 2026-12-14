@@ -39,7 +39,7 @@ class PageSpecialRouteCollector implements RouteCollectorInterface
 
         $pages = $this->pageRepository->findPublishedSpecials();
         foreach ($pages as $page) {
-            $name = sprintf('enhavo_page_page_special_%s', Slugifier::slugify($page->getSpecial()));
+            $name = sprintf('enhavo_page_page_special_%s', Slugifier::slugify($page->special));
             $route = new Route($this->router->generate($page));
             $routeCollection->add($name, $route);
         }

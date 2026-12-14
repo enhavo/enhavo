@@ -43,11 +43,11 @@ class DoubleOptInStrategyType extends AbstractStrategyType
     public function addSubscriber(SubscriberInterface $subscriber, array $options)
     {
         $this->preAddSubscriber($subscriber);
-        $subscriber->setCreatedAt(new \DateTime());
+        $subscriber->createdAt = new \DateTime();
         $pending = $this->pendingManager->createFrom($subscriber);
 
         $this->pendingManager->save($pending);
-        $subscriber->setConfirmationToken($pending->getConfirmationToken());
+        $subscriber->confirmationToken = $pending->confirmationToken;
         $this->notifySubscriber($subscriber, $options);
 
         $this->postAddSubscriber($subscriber);
@@ -59,7 +59,7 @@ class DoubleOptInStrategyType extends AbstractStrategyType
     {
         $this->preActivateSubscriber($subscriber);
         $this->getStorage()->saveSubscriber($subscriber);
-        $this->pendingManager->removeBy($subscriber->getEmail(), $subscriber->getSubscription());
+        $this->pendingManager->removeBy($subscriber->email, $subscriber->subscription);
 
         $this->notifyAdmin($subscriber, $options);
         $this->confirmSubscriber($subscriber, $options);
@@ -71,8 +71,8 @@ class DoubleOptInStrategyType extends AbstractStrategyType
     {
         if ($options['notify']) {
             $link = $this->router->generate($options['activate_route'], array_merge($options['activate_route_parameters'], [
-                'token' => $subscriber->getConfirmationToken(),
-                'type' => $subscriber->getSubscription(),
+                'token' => $subscriber->confirmationToken,
+                'type' => $subscriber->subscription,
             ]), UrlGeneratorInterface::ABSOLUTE_URL);
 
             $template = $options['template'];
@@ -80,7 +80,7 @@ class DoubleOptInStrategyType extends AbstractStrategyType
             $senderName = $options['sender_name'];
             $subject = $this->trans($options['subject'], [], $options['translation_domain']);
 
-            $message = $this->newsletterManager->createMessage($from, $senderName, $subscriber->getEmail(), $subject, $template, [
+            $message = $this->newsletterManager->createMessage($from, $senderName, $subscriber->email, $subject, $template, [
                 'subscriber' => $subscriber,
                 'link' => $link,
             ], $options['content_type']);
@@ -96,11 +96,11 @@ class DoubleOptInStrategyType extends AbstractStrategyType
             $senderName = $options['sender_name'];
             $subject = $this->trans($options['confirmation_subject'], [], $options['translation_domain']);
             $unsubscribeLink = $this->router->generate('enhavo_newsletter_subscriber_unsubscribe', [ // add option to set unsubscribe_route
-                'token' => urlencode($subscriber->getConfirmationToken()),
-                'type' => $subscriber->getSubscription(),
+                'token' => urlencode($subscriber->confirmationToken),
+                'type' => $subscriber->subscription,
             ], UrlGeneratorInterface::ABSOLUTE_URL);
 
-            $message = $this->newsletterManager->createMessage($from, $senderName, $subscriber->getEmail(), $subject, $template, [
+            $message = $this->newsletterManager->createMessage($from, $senderName, $subscriber->email, $subject, $template, [
                 'subscriber' => $subscriber,
                 'unsubscribe_link' => $unsubscribeLink,
             ], $options['content_type']);
@@ -128,7 +128,7 @@ class DoubleOptInStrategyType extends AbstractStrategyType
     public function exists(SubscriberInterface $subscriber, array $options): bool
     {
         if ($options['check_exists']) {
-            if ($this->pendingManager->findOneBy($subscriber->getEmail(), $subscriber->getSubscription())) {
+            if ($this->pendingManager->findOneBy($subscriber->email, $subscriber->subscription)) {
                 return true;
             }
 
@@ -142,11 +142,11 @@ class DoubleOptInStrategyType extends AbstractStrategyType
 
     public function handleExists(SubscriberInterface $subscriber, array $options)
     {
-        $pending = $this->pendingManager->findOneBy($subscriber->getEmail(), $subscriber->getSubscription());
+        $pending = $this->pendingManager->findOneBy($subscriber->email, $subscriber->subscription);
 
         if ($pending) {
             $this->pendingManager->save($pending); // to set a new confirmation token
-            $subscriber->setConfirmationToken($pending->getConfirmationToken());
+            $subscriber->confirmationToken = $pending->confirmationToken;
             $this->notifySubscriber($subscriber, $options);
 
             return $this->trans('subscriber.form.error.sent_again', ['subscriber' => $subscriber], $options['translation_domain']);

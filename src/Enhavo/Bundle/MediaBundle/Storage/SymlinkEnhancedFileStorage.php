@@ -26,7 +26,7 @@ class SymlinkEnhancedFileStorage implements StorageInterface
 
     public function deleteContent(FormatInterface|FileInterface $file): void
     {
-        if (!($file instanceof FormatInterface && $file->getFile() === null)) {
+        if (!($file instanceof FormatInterface && $file->file === null)) {
             $path = $this->getSymlinkPath($file);
             if ($this->fs->exists($path)) {
                 $this->fs->remove($path);
@@ -40,7 +40,7 @@ class SymlinkEnhancedFileStorage implements StorageInterface
     {
         $content = $this->storage->saveContent($file);
 
-        if (!($file instanceof FormatInterface && $file->getFile() === null)) {
+        if (!($file instanceof FormatInterface && $file->file === null)) {
             $path = $this->getSymlinkPath($file);
 
             $dir = dirname($path);
@@ -60,7 +60,7 @@ class SymlinkEnhancedFileStorage implements StorageInterface
     {
         $content = $this->storage->getContent($file);
 
-        if (!($file instanceof FormatInterface && $file->getFile() === null)) {
+        if (!($file instanceof FormatInterface && $file->file === null)) {
             $path = $this->getSymlinkPath($file);
 
             $dir = dirname($path);
@@ -81,7 +81,7 @@ class SymlinkEnhancedFileStorage implements StorageInterface
         if ($file instanceof FileInterface) {
             $url = $this->urlGenerator->generate($file);
         } else {
-            $url = $this->urlGenerator->generateFormat($file->getFile(), $file->getName());
+            $url = $this->urlGenerator->generateFormat($file->file, $file->name);
         }
 
         return $this->publicDir . $url;

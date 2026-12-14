@@ -21,42 +21,10 @@ abstract class Column extends AbstractBlock
     /**
      * @var string
      */
-    private $width = self::WIDTH_CONTAINER;
+    public $width = self::WIDTH_CONTAINER;
 
     /**
      * @var string
      */
-    private $style;
-
-    /**
-     * @return string
-     */
-    public function getWidth()
-    {
-        return $this->width;
-    }
-
-    /**
-     * @param string $width
-     */
-    public function setWidth($width)
-    {
-        $this->width = $width;
-    }
-
-    /**
-     * @return string
-     */
-    public function getStyle()
-    {
-        return $this->style;
-    }
-
-    /**
-     * @param string $style
-     */
-    public function setStyle($style)
-    {
-        $this->style = $style;
-    }
+    public $style;
 }

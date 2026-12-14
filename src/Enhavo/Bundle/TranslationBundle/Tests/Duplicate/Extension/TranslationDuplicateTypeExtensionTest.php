@@ -11,8 +11,8 @@
 
 namespace Enhavo\Bundle\TranslationBundle\Tests\Duplicate\Extension;
 
+use Enhavo\Bundle\MediaBundle\Entity\File;
 use Enhavo\Bundle\MediaBundle\Duplicate\Type\FileDuplicateType;
-use Enhavo\Bundle\MediaBundle\Model\FileInterface;
 use Enhavo\Bundle\ResourceBundle\Duplicate\Duplicate;
 use Enhavo\Bundle\ResourceBundle\Duplicate\DuplicateFactory;
 use Enhavo\Bundle\ResourceBundle\Duplicate\DuplicateTypeExtensionInterface;
@@ -119,10 +119,10 @@ class TranslationDuplicateTypeExtensionTest extends TestCase
 
     public function testDuplicateFile()
     {
-        $file = $this->getMockBuilder(FileInterface::class)->getMock();
-        $fileEn = $this->getMockBuilder(FileInterface::class)->getMock();
-        $newFile = $this->getMockBuilder(FileInterface::class)->getMock();
-        $newFileEn = $this->getMockBuilder(FileInterface::class)->getMock();
+        $file = $this->getMockBuilder(File::class)->getMock();
+        $fileEn = $this->getMockBuilder(File::class)->getMock();
+        $newFile = $this->getMockBuilder(File::class)->getMock();
+        $newFileEn = $this->getMockBuilder(File::class)->getMock();
 
         $dependencies = $this->createDependencies(['en' => $fileEn]);
         $duplicateFactory = $this->getMockBuilder(DuplicateFactory::class)->disableOriginalConstructor()->getMock();

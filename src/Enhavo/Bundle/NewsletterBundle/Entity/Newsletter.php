@@ -27,15 +27,15 @@ class Newsletter implements Slugable, NewsletterInterface, Timestampable
 {
     use TimestampableTrait;
     private ?int $id = null;
-    private ?string $slug = null;
-    private ?string $subject = null;
+    public ?string $slug = null;
+    public ?string $subject = null;
     private ?NodeInterface $content = null;
-    private ?\DateTime $startAt = null;
-    private ?\DateTime $finishAt = null;
-    private ?string $template = null;
+    public ?\DateTime $startAt = null;
+    public ?\DateTime $finishAt = null;
+    public ?string $template = null;
     private Collection $groups;
     private Collection $receivers;
-    private string $state = NewsletterInterface::STATE_CREATED;
+    public string $state = NewsletterInterface::STATE_CREATED;
     private Collection $attachments;
 
     public function __construct()
@@ -55,40 +55,6 @@ class Newsletter implements Slugable, NewsletterInterface, Timestampable
         return $this->id;
     }
 
-    public function getSlug(): ?string
-    {
-        return $this->slug;
-    }
-
-    public function setSlug(?string $slug): void
-    {
-        $this->slug = $slug;
-    }
-
-    /**
-     * Set subject
-     *
-     * @param string $subject
-     *
-     * @return Newsletter
-     */
-    public function setSubject($subject)
-    {
-        $this->subject = $subject;
-
-        return $this;
-    }
-
-    /**
-     * Get subject
-     *
-     * @return string
-     */
-    public function getSubject()
-    {
-        return $this->subject;
-    }
-
     /**
      * Set content
      *
@@ -98,9 +64,9 @@ class Newsletter implements Slugable, NewsletterInterface, Timestampable
     {
         $this->content = $content;
         if ($content) {
-            $content->setType(NodeInterface::TYPE_ROOT);
-            $content->setProperty('content');
-            $content->setResource($this);
+            $content->type = NodeInterface::TYPE_ROOT;
+            $content->property = 'content';
+            $content->resource = $this;
         }
 
         return $this;
@@ -114,36 +80,6 @@ class Newsletter implements Slugable, NewsletterInterface, Timestampable
     public function getContent()
     {
         return $this->content;
-    }
-
-    public function getStartAt(): ?\DateTime
-    {
-        return $this->startAt;
-    }
-
-    public function setStartAt(?\DateTime $startAt): void
-    {
-        $this->startAt = $startAt;
-    }
-
-    public function getFinishAt(): ?\DateTime
-    {
-        return $this->finishAt;
-    }
-
-    public function setFinishAt(?\DateTime $finishAt): void
-    {
-        $this->finishAt = $finishAt;
-    }
-
-    public function getTemplate(): ?string
-    {
-        return $this->template;
-    }
-
-    public function setTemplate(?string $template): void
-    {
-        $this->template = $template;
     }
 
     /**
@@ -170,7 +106,7 @@ class Newsletter implements Slugable, NewsletterInterface, Timestampable
     public function addReceiver(Receiver $receiver)
     {
         $this->receivers[] = $receiver;
-        $receiver->setNewsletter($this);
+        $receiver->newsletter = $this;
 
         return $this;
     }
@@ -178,7 +114,7 @@ class Newsletter implements Slugable, NewsletterInterface, Timestampable
     public function removeReceiver(Receiver $receiver)
     {
         $this->receivers->removeElement($receiver);
-        $receiver->setNewsletter(null);
+        $receiver->newsletter = null;
     }
 
     /**
@@ -215,15 +151,5 @@ class Newsletter implements Slugable, NewsletterInterface, Timestampable
     public function isSent()
     {
         return NewsletterInterface::STATE_SENT == $this->state;
-    }
-
-    public function getState(): string
-    {
-        return $this->state;
-    }
-
-    public function setState(string $state): void
-    {
-        $this->state = $state;
     }
 }

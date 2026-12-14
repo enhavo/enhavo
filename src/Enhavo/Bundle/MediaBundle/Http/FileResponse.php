@@ -27,15 +27,15 @@ class FileResponse extends Response
 
     public function setFile(FileContentInterface $file, $disposition = self::DISPOSITION_INLINE): void
     {
-        $this->setContent($file->getContent()->getContent());
-        $this->headers->set('Content-Type', $file->getMimeType());
+        $this->setContent($file->content->getContent());
+        $this->headers->set('Content-Type', $file->mimeType);
 
         if (self::DISPOSITION_ATTACHMENT === $disposition) {
             $this->headers->set('Content-Disposition', sprintf('%s; filename="%s"', $disposition, $file->getBasename()));
         } else {
             $this->headers->set('Content-Disposition', sprintf('%s', $disposition));
         }
-        $this->headers->set('Content-Length', filesize($file->getContent()->getFilePath()));
-        $this->headers->set('Content-Type', $file->getMimeType());
+        $this->headers->set('Content-Length', filesize($file->content->getFilePath()));
+        $this->headers->set('Content-Type', $file->mimeType);
     }
 }

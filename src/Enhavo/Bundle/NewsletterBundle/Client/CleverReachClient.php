@@ -83,7 +83,7 @@ class CleverReachClient
         $globalAttributes = $data['global_attributes'];
 
         $response = $this->getApiManager()->createSubscriber(
-            $subscriber->getEmail(),
+            $subscriber->email,
             intval($groupId),
             true,
             $attributes,
@@ -114,7 +114,7 @@ class CleverReachClient
         $globalAttributes = $data['global_attributes'];
 
         $response = $this->getApiManager()->updateSubscriber(
-            $subscriber->getEmail(),
+            $subscriber->email,
             intval($groupId),
             $attributes,
             $globalAttributes
@@ -130,7 +130,7 @@ class CleverReachClient
      */
     public function activateSubscriber(SubscriberInterface $subscriber, $groupId)
     {
-        $response = $this->getApiManager()->activateSubscriber($subscriber->getEmail(), intval($groupId));
+        $response = $this->getApiManager()->activateSubscriber($subscriber->email, intval($groupId));
 
         if (true !== $response) {
             throw new ActivateException(sprintf('Activation in group "%s" failed.', $groupId));
@@ -143,7 +143,7 @@ class CleverReachClient
     public function removeSubscriber(SubscriberInterface $subscriber, $groupId)
     {
         $response = $this->getApiManager()->deleteSubscriber(
-            $subscriber->getEmail(),
+            $subscriber->email,
             intval($groupId)
         );
 

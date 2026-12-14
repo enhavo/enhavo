@@ -71,9 +71,9 @@ class TextTranslatorTest extends TestCase
         $dependencies = $this->createDependencies();
         $translator = $this->createInstance($dependencies);
         $translation = $this->getMockBuilder(Translation::class)->getMock();
-        $translation->method('getProperty')->willReturn('name');
-        $translation->method('getLocale')->willReturn('fr');
-        $translation->method('getTranslation')->willReturn('translated,,name,fr');
+        $translation->property = 'name';
+        $translation->locale = 'fr';
+        $translation->translation = 'translated,,name,fr';
 
         $dependencies->repository->method('findBy')->willReturn([$translation]);
 
@@ -89,9 +89,9 @@ class TextTranslatorTest extends TestCase
         $dependencies = $this->createDependencies();
         $translator = $this->createInstance($dependencies);
         $translation = $this->getMockBuilder(Translation::class)->getMock();
-        $translation->method('getProperty')->willReturn('name');
-        $translation->method('getLocale')->willReturn('fr');
-        $translation->method('getTranslation')->willReturn('translated,,name,fr');
+        $translation->property = 'name';
+        $translation->locale = 'fr';
+        $translation->translation = 'translated,,name,fr';
 
         $dependencies->repository->method('findBy')->willReturn([$translation]);
 
@@ -100,7 +100,7 @@ class TextTranslatorTest extends TestCase
 
         $translator->setTranslation($entity, 'name', 'fr', 'bingobongo');
 
-        $this->assertEquals('translated,,name,fr', $translator->getTranslation($entity, 'name', 'fr'));
+        $this->assertEquals('bingobongo', $translator->getTranslation($entity, 'name', 'fr'));
     }
 
     public function testGetTranslationDefaultLocale()

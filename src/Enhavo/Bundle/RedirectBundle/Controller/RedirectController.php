@@ -20,6 +20,6 @@ class RedirectController extends AbstractController
 {
     public function redirectAction(RedirectInterface $contentDocument): Response
     {
-        return new RedirectResponse($contentDocument->getTo(), $contentDocument->getCode());
+        return new RedirectResponse($contentDocument->to, $contentDocument->code);
     }
 }

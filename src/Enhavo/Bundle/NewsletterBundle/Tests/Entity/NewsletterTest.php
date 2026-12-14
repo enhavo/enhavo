@@ -20,10 +20,10 @@ class NewsletterTest extends TestCase
     {
         $newsletter = new Newsletter();
 
-        $this->assertEquals(Newsletter::STATE_CREATED, $newsletter->getState(), 'State should be created as default');
+        $this->assertEquals(Newsletter::STATE_CREATED, $newsletter->state, 'State should be created as default');
         $this->assertFalse($newsletter->isSent(), 'State should be not send as default');
 
-        $newsletter->setState(Newsletter::STATE_SENT);
+        $newsletter->state = Newsletter::STATE_SENT;
         $this->assertTrue($newsletter->isSent(), 'isSent should be true if state was set to sent');
     }
 }

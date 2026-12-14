@@ -55,13 +55,13 @@ class FileTranslatorTest extends TestCase
         $translator = $this->createInstance($dependencies);
 
         /** @var FileInterface|MockObject $file */
-        $file = $this->getMockBuilder(FileInterface::class)->getMock();
+        $file = $this->getMockBuilder(File::class)->getMock();
 
         $entity = new TranslatableMock();
 
         $dependencies->repository->method('findOneBy')->willReturnCallback(function ($options) use ($file) {
             $translation = new TranslationFile();
-            $translation->setFile($file);
+            $translation->file = $file;
 
             return $translation;
         });
@@ -86,7 +86,7 @@ class FileTranslatorTest extends TestCase
 
         $dependencies->repository->method('findOneBy')->willReturnCallback(function () use ($file) {
             $translation = new TranslationFile();
-            $translation->setFile($file);
+            $translation->file = $file;
 
             return $translation;
         });
@@ -114,12 +114,12 @@ class FileTranslatorTest extends TestCase
         $dependencies = $this->createDependencies();
         $translator = $this->createInstance($dependencies);
         /** @var FileInterface|MockObject $file */
-        $file = $this->getMockBuilder(FileInterface::class)->getMock();
+        $file = $this->getMockBuilder(File::class)->getMock();
 
         $translation = new TranslationFile();
-        $translation->setFile($file);
-        $translation->setProperty('file');
-        $translation->setLocale('fr');
+        $translation->file = $file;
+        $translation->property = 'file';
+        $translation->locale = 'fr';
 
         $dependencies->repository->method('findBy')->willReturn([$translation]);
 

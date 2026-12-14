@@ -29,9 +29,9 @@ class LocalSubscriberFactory extends Factory implements LocalSubscriberFactoryIn
     public function createFrom(SubscriberInterface $subscriber): LocalSubscriberInterface
     {
         $local = $this->createNew();
-        $local->setCreatedAt(new \DateTime());
-        $local->setEmail($subscriber->getEmail());
-        $local->setSubscription($subscriber->getSubscription());
+        $local->createdAt = new \DateTime();
+        $local->email = $subscriber->email;
+        $local->subscription = $subscriber->subscription;
 
         return $local;
     }

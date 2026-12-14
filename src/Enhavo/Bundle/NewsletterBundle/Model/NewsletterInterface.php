@@ -30,22 +30,7 @@ interface NewsletterInterface
      */
     public function getId();
 
-    /**
-     * Set subject
-     *
-     * @param string $subject
-     *
-     * @return NewsletterInterface
-     */
-    public function setSubject($subject);
-
-    /**
-     * Get subject
-     *
-     * @return string
-     */
-    public function getSubject();
-
+    public ?string $subject { get; set; }
     /**
      * @return void
      */
@@ -56,10 +41,7 @@ interface NewsletterInterface
      */
     public function getContent();
 
-    public function getTemplate(): ?string;
-
-    public function setTemplate(?string $template);
-
+    public ?string $template { get; set; }
     /**
      * @return bool
      */
@@ -70,13 +52,7 @@ interface NewsletterInterface
      */
     public function isSent();
 
-    /**
-     * @return string
-     */
-    public function getState();
-
-    public function setState(string $state);
-
+    public string $state { get; set; }
     /**
      * Add receiver
      *
@@ -113,13 +89,7 @@ interface NewsletterInterface
      */
     public function getAttachments();
 
-    public function getStartAt(): ?\DateTime;
-
-    public function setStartAt(?\DateTime $startAt): void;
-
-    public function getFinishAt(): ?\DateTime;
-
-    public function setFinishAt(?\DateTime $finishAt): void;
-
+    public ?\DateTime $startAt { get; set; }
+    public ?\DateTime $finishAt { get; set; }
     public ?\DateTime $createdAt { get; set; }
 }

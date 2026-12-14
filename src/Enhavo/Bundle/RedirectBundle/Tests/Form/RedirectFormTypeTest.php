@@ -38,8 +38,8 @@ class RedirectFormTypeTest extends TypeTestCase
         $form->submit($formData);
         $this->assertTrue($form->isSynchronized());
         $this->assertEquals($redirect, $form->getData());
-        $this->assertEquals('302', $redirect->getCode(), 'After submitting code should be set');
-        $this->assertEquals('/', $redirect->getFrom(), 'After submitting from should be set');
-        $this->assertEquals('/index', $redirect->getTo(), 'After submitting to should be set');
+        $this->assertEquals('302', $redirect->code, 'After submitting code should be set');
+        $this->assertEquals('/', $redirect->from, 'After submitting from should be set');
+        $this->assertEquals('/index', $redirect->to, 'After submitting to should be set');
     }
 }

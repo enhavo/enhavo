@@ -13,7 +13,5 @@ namespace Enhavo\Bundle\MultiTenancyBundle\Model;
 
 interface TenantAwareInterface
 {
-    public function getTenant();
-
-    public function setTenant($key);
+    public ?string $tenant { get; set; }
 }

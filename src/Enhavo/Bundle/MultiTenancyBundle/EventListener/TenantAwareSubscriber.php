@@ -38,8 +38,8 @@ class TenantAwareSubscriber implements EventSubscriberInterface
     {
         $resource = $event->getSubject();
         if ($resource instanceof TenantAwareInterface) {
-            if ($resource->getTenant() == null) {
-                $resource->setTenant($this->manager->getTenant()->getKey());
+            if (null == $resource->tenant) {
+                $resource->tenant = $this->manager->getTenant()->key;
             }
         }
     }

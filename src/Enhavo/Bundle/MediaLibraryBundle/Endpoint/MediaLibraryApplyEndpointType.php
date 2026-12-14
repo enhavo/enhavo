@@ -46,7 +46,7 @@ class MediaLibraryApplyEndpointType extends AbstractEndpointType
         $this->denyAccessUnlessGranted($input->getPermission($options['permission']), $resource);
 
         /** @var LibraryFileInterface $file */
-        $file = $resource->getFile();
+        $file = $resource->file;
         $used = $resource->getUsedFiles();
         /** @var LibraryFileInterface $usedFile */
         foreach ($used as $usedFile) {

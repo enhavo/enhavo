@@ -25,7 +25,7 @@ class FileRangeResponse extends Response
 
     public function setFile(FileContentInterface $file, int $start, int $end): void
     {
-        $path = $file->getContent()->getFilePath();
+        $path = $file->content->getFilePath();
         $size = filesize($path);
 
         // Adjust if range is beyond the file size
@@ -44,6 +44,6 @@ class FileRangeResponse extends Response
         $this->headers->set('Content-Range', sprintf('bytes %d-%d/%d', $start, $end, $size));
         $this->headers->set('Accept-Ranges', '0-'.$length);
         $this->headers->set('Content-Length', $length);
-        $this->headers->set('Content-Type', $file->getMimeType());
+        $this->headers->set('Content-Type', $file->mimeType);
     }
 }

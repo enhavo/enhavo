@@ -34,7 +34,7 @@ class PublishCollector extends RepositoryCollector
         $urls = [];
         foreach ($resources as $resource) {
             if ($resource instanceof Publishable && $resource->isPublished()) {
-                if ($resource instanceof SitemapInterface && $resource->isNoIndex()) {
+                if ($resource instanceof SitemapInterface && $resource->noIndex) {
                     continue;
                 }
                 $urls[] = $this->convertToUrl($resource);

@@ -163,7 +163,7 @@ class MailerManager
 
             // MediaBundle is maybe not installed
             if (is_subclass_of($file, 'Enhavo\Bundle\MediaBundle\Model\FileInterface')) {
-                $email->attachFromPath($file->getContent()->getFilePath(), $attachment->getName() ?? $file->getBasename(), $attachment->getMimetype() ?? $file->getMimetype());
+                $email->attachFromPath($file->content->getFilePath(), $attachment->getName() ?? $file->getBasename(), $attachment->getMimetype() ?? $file->mimeType);
             } elseif ($file instanceof File) {
                 $email->attachFromPath($file->getRealPath());
             } elseif (is_string($file)) {

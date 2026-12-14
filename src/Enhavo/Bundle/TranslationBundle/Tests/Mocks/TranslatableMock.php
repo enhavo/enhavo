@@ -23,8 +23,7 @@ class TranslatableMock implements Slugable
         return $this->id;
     }
 
-    /** @var string|null */
-    private $slug;
+    public ?string $slug = null;
 
     private $name;
 
@@ -49,18 +48,5 @@ class TranslatableMock implements Slugable
     public function setFile(FileInterface $file): void
     {
         $this->file = $file;
-    }
-
-    public function getSlug(): ?string
-    {
-        return $this->slug;
-    }
-
-    /**
-     * @param string|null $slug
-     */
-    public function setSlug($slug): void
-    {
-        $this->slug = $slug;
     }
 }

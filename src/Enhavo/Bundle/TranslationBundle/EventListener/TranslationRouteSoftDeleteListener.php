@@ -38,7 +38,7 @@ class TranslationRouteSoftDeleteListener implements EventSubscriberInterface
     public function preSoftDelete(ResourceEvent $event): void
     {
         $resource = $event->getSubject();
-        if ($resource instanceof Routeable && $resource->getRoute() && is_subclass_of($resource, 'Enhavo\Bundle\RevisionBundle\Model\RevisionInterface')) {
+        if ($resource instanceof Routeable && $resource->route && is_subclass_of($resource, 'Enhavo\Bundle\RevisionBundle\Model\RevisionInterface')) {
             $locales = $this->translationManager->getLocales();
             $defaultLocale = $this->translationManager->getDefaultLocale();
 
@@ -69,7 +69,7 @@ class TranslationRouteSoftDeleteListener implements EventSubscriberInterface
     public function preUndelete(ResourceEvent $event): void
     {
         $resource = $event->getSubject();
-        if ($resource instanceof Routeable && $resource->getRoute() && is_subclass_of($resource, 'Enhavo\Bundle\RevisionBundle\Model\RevisionInterface')) {
+        if ($resource instanceof Routeable && $resource->route && is_subclass_of($resource, 'Enhavo\Bundle\RevisionBundle\Model\RevisionInterface')) {
             $locales = $this->translationManager->getLocales();
             $defaultLocale = $this->translationManager->getDefaultLocale();
 

@@ -33,12 +33,12 @@ class SliderBlock extends AbstractBlock
     public function addSlide(SliderBlockSlide $slide): void
     {
         $this->slides->add($slide);
-        $slide->setSlider($this);
+        $slide->slider = $this;
     }
 
     public function removeSlide(SliderBlockSlide $slide): void
     {
         $this->slides->removeElement($slide);
-        $slide->setSlider(null);
+        $slide->slider = null;
     }
 }

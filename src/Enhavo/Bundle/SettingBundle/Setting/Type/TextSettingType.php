@@ -28,11 +28,11 @@ class TextSettingType extends AbstractSettingType
     {
         $settingEntity = $this->parent->getSettingEntity($options, $key);
 
-        if (null === $settingEntity->getValue()) {
-            $settingEntity->setValue(new TextValue($settingEntity));
+        if (null === $settingEntity->value) {
+            $settingEntity->value = new TextValue($settingEntity);
 
             if (null !== $options['default']) {
-                $settingEntity->getValue()->setValue($options['default']);
+                $settingEntity->value->setValue($options['default']);
             }
         }
     }

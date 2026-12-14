@@ -30,8 +30,8 @@ class TenantLocaleResolver implements LocaleResolverInterface
     public function resolve()
     {
         $tenant = $this->tenantResolver->getTenant();
-        if (null !== $tenant->getLocale()) {
-            return $tenant->getLocale();
+        if (null !== $tenant->locale) {
+            return $tenant->locale;
         }
 
         return null;

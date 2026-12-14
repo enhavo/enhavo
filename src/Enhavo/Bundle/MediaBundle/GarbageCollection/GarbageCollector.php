@@ -104,7 +104,7 @@ class GarbageCollector implements GarbageCollectorInterface
     private function processFile(FileInterface $file): bool
     {
         if (!$this->dryRun) {
-            $file->setGarbageCheckedAt($this->garbageCheckTimestamp);
+            $file->garbageCheckedAt = $this->garbageCheckTimestamp;
         }
 
         foreach ($this->voters as $voter) {

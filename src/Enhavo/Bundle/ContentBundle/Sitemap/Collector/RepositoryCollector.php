@@ -70,8 +70,8 @@ class RepositoryCollector extends AbstractType implements CollectorInterface
     protected function convertToUrl(SitemapInterface $resource)
     {
         $url = new SitemapUrl();
-        $url->setLastModified($resource->updatedAt);
-        $url->setLocation($this->router->generate($resource, [], UrlGeneratorInterface::ABSOLUTE_URL));
+        $url->lastModified = $resource->updatedAt;
+        $url->location = $this->router->generate($resource, [], UrlGeneratorInterface::ABSOLUTE_URL);
 
         return $url;
     }
@@ -81,7 +81,7 @@ class RepositoryCollector extends AbstractType implements CollectorInterface
         $resources = $this->getResources();
         $urls = [];
         foreach ($resources as $resource) {
-            if ($resource instanceof SitemapInterface && $resource->isNoIndex()) {
+            if ($resource instanceof SitemapInterface && $resource->noIndex) {
                 continue;
             }
             $urls[] = $this->convertToUrl($resource);

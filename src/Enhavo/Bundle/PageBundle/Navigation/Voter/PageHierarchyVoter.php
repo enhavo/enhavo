@@ -21,9 +21,9 @@ class PageHierarchyVoter extends PageVoter
     public function vote(NodeInterface $node)
     {
         $subject = $node->getSubject();
-        if ('page' === $node->getName() && $subject instanceof Content && $subject->getContent()) {
+        if ('page' === $node->name && $subject instanceof Content && $subject->content) {
             /** @var Page $page */
-            $page = $subject->getContent();
+            $page = $subject->content;
             $descendants = $page->getDescendants();
             foreach ($descendants as $descendant) {
                 if ($this->match($descendant)) {

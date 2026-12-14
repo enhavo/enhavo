@@ -31,16 +31,7 @@ interface NodeInterface
      */
     public function getParent();
 
-    /**
-     * @return string
-     */
-    public function getName();
-
-    /**
-     * @param string $name
-     */
-    public function setName($name);
-
+    public ?string $name { get; set; }
     /**
      * @return BlockInterface
      */
@@ -48,16 +39,7 @@ interface NodeInterface
 
     public function setBlock(?BlockInterface $block = null);
 
-    /**
-     * @return int
-     */
-    public function getPosition();
-
-    /**
-     * @param int $position
-     */
-    public function setPosition($position);
-
+    public ?int $position { get; set; }
     /**
      * @return Collection|NodeInterface[]
      */
@@ -67,36 +49,12 @@ interface NodeInterface
 
     public function removeChild(NodeInterface $child);
 
-    public function getViewData(): ?array;
-
-    public function setViewData(?array $viewData): void;
-
-    public function getProperty(): string;
-
-    public function setProperty(string $property): void;
-
-    /**
-     * @return object
-     */
-    public function getResource();
-
-    /**
-     * @param object $resource
-     */
-    public function setResource($resource): void;
-
-    public function isEnable(): ?bool;
-
-    public function setEnable(?bool $enable);
-
-    public function getType(): ?string;
-
-    public function setType(?string $type): void;
-
-    public function getTemplate(): ?string;
-
-    public function setTemplate(?string $template): void;
-
+    public ?array $viewData { get; set; }
+    public ?string $property { get; set; }
+    public ?object $resource { get; set; }
+    public ?bool $enable { get; set; }
+    public ?string $type { get; set; }
+    public ?string $template { get; set; }
     /**
      * @return NodeInterface[]
      */

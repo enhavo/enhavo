@@ -38,10 +38,10 @@ class ConfigurationProviderTest extends TestCase
         $tenants = $provider->getTenants();
 
         $this->assertCount(2, $tenants);
-        $this->assertEquals('test_key', $tenants[0]->getKey());
-        $this->assertEquals('http://localhost.com', $tenants[0]->getBaseUrl());
-        $this->assertEquals(['localhost.com', 'something.com'], $tenants[0]->getDomains());
-        $this->assertEquals('ROLE_TENANT_TEST', $tenants[0]->getRole());
-        $this->assertEquals('Test', $tenants[0]->getName());
+        $this->assertEquals('test_key', $tenants[0]->key);
+        $this->assertEquals('http://localhost.com', $tenants[0]->baseUrl);
+        $this->assertEquals(['localhost.com', 'something.com'], $tenants[0]->domains);
+        $this->assertEquals('ROLE_TENANT_TEST', $tenants[0]->role);
+        $this->assertEquals('Test', $tenants[0]->name);
     }
 }

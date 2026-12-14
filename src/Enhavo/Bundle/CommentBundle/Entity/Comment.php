@@ -15,33 +15,32 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Enhavo\Bundle\CommentBundle\Model\CommentInterface;
 use Enhavo\Bundle\CommentBundle\Model\CommentSubjectInterface;
-use Enhavo\Bundle\CommentBundle\Model\ThreadInterface;
 use Enhavo\Bundle\UserBundle\Model\UserInterface;
 
 class Comment implements CommentInterface
 {
     private ?int $id = null;
 
-    private ?Thread $thread = null;
+    public ?Thread $thread = null;
 
-    private ?Comment $parent = null;
+    public ?Comment $parent = null;
 
     /** @var Collection|Comment[] */
     private Collection $children;
 
-    private ?string $comment;
+    public ?string $comment;
 
-    private \DateTime $createdAt;
+    public \DateTime $createdAt;
 
-    private ?\DateTime $publishedAt = null;
+    public ?\DateTime $publishedAt = null;
 
     private string $state = CommentInterface::STATE_PENDING;
 
-    private ?string $email = null;
+    public ?string $email = null;
 
-    private ?string $name = null;
+    public ?string $name = null;
 
-    private ?UserInterface $user = null;
+    public ?UserInterface $user = null;
 
     private bool $stateChanged = false;
 
@@ -62,46 +61,6 @@ class Comment implements CommentInterface
         return $this->id;
     }
 
-    public function getThread(): ?ThreadInterface
-    {
-        return $this->thread;
-    }
-
-    public function setThread(?ThreadInterface $thread): void
-    {
-        $this->thread = $thread;
-    }
-
-    public function getParent(): ?Comment
-    {
-        return $this->parent;
-    }
-
-    public function setParent(?Comment $parent): void
-    {
-        $this->parent = $parent;
-    }
-
-    public function getComment(): ?string
-    {
-        return $this->comment;
-    }
-
-    public function setComment(?string $comment): void
-    {
-        $this->comment = $comment;
-    }
-
-    public function getCreatedAt(): ?\DateTime
-    {
-        return $this->createdAt;
-    }
-
-    public function setCreatedAt(?\DateTime $createdAt): void
-    {
-        $this->createdAt = $createdAt;
-    }
-
     /**
      * @return Comment[]|Collection
      */
@@ -112,13 +71,13 @@ class Comment implements CommentInterface
 
     public function addChild(Comment $child)
     {
-        $child->setParent($this);
+        $child->parent = $this;
         $this->children[] = $child;
     }
 
     public function removeChild(Comment $child)
     {
-        $child->setParent(null);
+        $child->parent = null;
         $this->children->removeElement($child);
     }
 
@@ -135,16 +94,6 @@ class Comment implements CommentInterface
         $this->state = CommentInterface::STATE_DENY;
 
         return $this;
-    }
-
-    public function getPublishedAt(): ?\DateTime
-    {
-        return $this->publishedAt;
-    }
-
-    public function setPublishedAt(?\DateTime $publishedAt): void
-    {
-        $this->publishedAt = $publishedAt;
     }
 
     public function getState(): string
@@ -164,10 +113,10 @@ class Comment implements CommentInterface
     {
         $parents = $this->getParents();
         if (count($parents) > 0) {
-            return $parents[count($parents) - 1]->getThread()->getSubject();
+            return $parents[count($parents) - 1]->thread->subject;
         }
 
-        return $this->getThread()->getSubject();
+        return $this->thread->subject;
     }
 
     /**
@@ -176,46 +125,16 @@ class Comment implements CommentInterface
     public function getParents()
     {
         $parents = [];
-        $parent = $this->getParent();
+        $parent = $this->parent;
         do {
             if ($parent) {
                 $parents[] = $parent;
             } else {
                 break;
             }
-        } while ($parent = $parent->getParent());
+        } while ($parent = $parent->parent);
 
         return $parents;
-    }
-
-    public function getEmail(): ?string
-    {
-        return $this->email;
-    }
-
-    public function setEmail(?string $email): void
-    {
-        $this->email = $email;
-    }
-
-    public function getName(): ?string
-    {
-        return $this->name;
-    }
-
-    public function setName(?string $name): void
-    {
-        $this->name = $name;
-    }
-
-    public function getUser(): ?UserInterface
-    {
-        return $this->user;
-    }
-
-    public function setUser(?UserInterface $user): void
-    {
-        $this->user = $user;
     }
 
     public function isStateChanged(): bool

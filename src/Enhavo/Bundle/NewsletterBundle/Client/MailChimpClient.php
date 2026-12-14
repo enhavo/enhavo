@@ -77,9 +77,9 @@ class MailChimpClient
 
         $event = new StorageEvent(StorageEvent::EVENT_MAILCHIMP_PRE_STORE, $subscriber, []);
         $this->eventDispatcher->dispatch($event);
-        $memberID = md5(strtolower($subscriber->getEmail()));
+        $memberID = md5(strtolower($subscriber->email));
         $response = $this->mailchimpClient->lists->setListMember($groupId, $memberID, [
-            'email_address' => $subscriber->getEmail(),
+            'email_address' => $subscriber->email,
             'status_if_new' => 'subscribed',
         ]);
     }

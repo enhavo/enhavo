@@ -42,9 +42,9 @@ class ContactFormTypeTest extends TypeTestCase
         $form->submit($formData);
         $this->assertTrue($form->isSynchronized());
         $this->assertEquals($contact, $form->getData());
-        $this->assertEquals('peter@pan.de', $contact->getEmail(), 'After submitting email should be set');
+        $this->assertEquals('peter@pan.de', $contact->email, 'After submitting email should be set');
         $this->assertEquals('Peter', $contact->getFirstName(), 'After submitting first name should be set');
         $this->assertEquals('Pan', $contact->getLastName(), 'After submitting last name should be set');
-        $this->assertEquals('Where am i', $contact->getMessage(), 'After submitting message should be set');
+        $this->assertEquals('Where am i', $contact->message, 'After submitting message should be set');
     }
 }

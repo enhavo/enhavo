@@ -36,7 +36,7 @@ class CommentFactory extends Factory
         }
         /** @var CommentInterface $comment */
         $comment = $this->createNew();
-        $comment->setThread($thread);
+        $comment->thread = $thread;
 
         return $comment;
     }

@@ -349,7 +349,7 @@ class TranslationManagerTest extends TestCase
 
         $repository->method('findOneBy')->willReturnCallback(function ($options) {
             $translation = new \Enhavo\Bundle\TranslationBundle\Entity\Translation();
-            $translation->setObject(implode(',', $options));
+            $translation->object = implode(',', $options);
 
             return $translation;
         });
@@ -360,7 +360,7 @@ class TranslationManagerTest extends TestCase
 
         $this->assertEquals(',slug,sa-lug,', $result);
 
-        $result = $manager->fetchBySlug('test.class', 'sa-lug', 'en')->getObject();
+        $result = $manager->fetchBySlug('test.class', 'sa-lug', 'en')->object;
 
         $this->assertEquals('sa-lug', $result);
     }

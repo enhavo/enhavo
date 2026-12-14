@@ -17,8 +17,7 @@ class SluggableMock implements Slugable
 {
     public $id;
 
-    /** @var string|null */
-    private $slug;
+    public ?string $slug = null;
 
     /** @var string|null */
     private $name;
@@ -26,19 +25,6 @@ class SluggableMock implements Slugable
     public function getId()
     {
         return $this->id;
-    }
-
-    public function getSlug(): ?string
-    {
-        return $this->slug;
-    }
-
-    /**
-     * @param string|null $slug
-     */
-    public function setSlug($slug): void
-    {
-        $this->slug = $slug;
     }
 
     public function getName(): ?string

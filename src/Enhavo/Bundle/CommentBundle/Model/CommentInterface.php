@@ -11,22 +11,15 @@
 
 namespace Enhavo\Bundle\CommentBundle\Model;
 
+use Enhavo\Bundle\CommentBundle\Entity\Thread;
+
 interface CommentInterface
 {
     public const STATE_PENDING = 'pending';
     public const STATE_PUBLISH = 'publish';
     public const STATE_DENY = 'deny';
 
-    /**
-     * @return self
-     */
-    public function setThread(?ThreadInterface $thread);
-
-    /**
-     * @return mixed
-     */
-    public function getThread(): ?ThreadInterface;
-
+    public ?Thread $thread { get; set; }
     public function publish(): self;
 
     public function deny(): self;

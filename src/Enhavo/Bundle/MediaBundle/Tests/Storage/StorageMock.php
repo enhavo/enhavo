@@ -27,7 +27,7 @@ class StorageMock implements StorageInterface
 
     public function saveContent(FormatInterface|FileInterface $file): ContentInterface
     {
-        return new Content($file->getContent()->getContent(), $this->getPath($file));
+        return new Content($file->content->getContent(), $this->getPath($file));
     }
 
     public function getContent(FormatInterface|FileInterface $file): ContentInterface

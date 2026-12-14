@@ -78,7 +78,7 @@ class Person implements RevisionInterface
         targetEntity: Person::class,
         inversedBy: 'revisions',
     )]
-    private ?RevisionInterface $revisionSubject = null;
+    public ?RevisionInterface $revisionSubject = null;
 
     #[ORM\OneToMany(
         mappedBy: 'revisionSubject',
@@ -88,10 +88,10 @@ class Person implements RevisionInterface
     private Collection $revisions;
 
     #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
-    private ?\DateTime $revisionDate = null;
+    public ?\DateTime $revisionDate = null;
 
     #[ORM\Column(type: Types::STRING, nullable: true)]
-    private ?string $revisionState = null;
+    public ?string $revisionState = null;
 
     #[ORM\Column(type: Types::JSON, nullable: true)]
     private ?array $revisionParameters = [];
@@ -99,7 +99,7 @@ class Person implements RevisionInterface
     #[ORM\ManyToOne(
         targetEntity: \Enhavo\Bundle\UserBundle\Model\UserInterface::class,
     )]
-    private ?UserInterface $revisionUser = null;
+    public ?UserInterface $revisionUser = null;
 
     #[ORM\Column(type: Types::INTEGER, nullable: true)]
     private ?int $amountChildren = null;

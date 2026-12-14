@@ -72,7 +72,7 @@ class SymlinkEnhancedFileStorageTest extends TestCase
 
         $file = new File();
         $file->setBasename('hello.txt');
-        $file->setContent(new Content('1'));
+        $file->content = new Content('1');
 
         $instance->saveContent($file);
 
@@ -88,7 +88,7 @@ class SymlinkEnhancedFileStorageTest extends TestCase
 
         $file = new File();
         $file->setBasename('hello.txt');
-        $file->setContent(new Content('1'));
+        $file->content = new Content('1');
 
         $dependencies->storage->saveContent($file);
 
@@ -109,7 +109,7 @@ class SymlinkEnhancedFileStorageTest extends TestCase
 
         $file = new File();
         $file->setBasename('hello.txt');
-        $file->setContent(new Content());
+        $file->content = new Content();
 
         $instance->saveContent($file);
 

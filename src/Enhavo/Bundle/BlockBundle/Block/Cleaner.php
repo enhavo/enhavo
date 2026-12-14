@@ -226,7 +226,7 @@ class Cleaner
 
         /** @var Node $node */
         foreach ($nodes as $node) {
-            if (NodeInterface::TYPE_ROOT !== $node->getType()) {
+            if (NodeInterface::TYPE_ROOT !== $node->type) {
                 $nodesToDelete[] = $node;
                 $this->outputLogger->write('.', Level::Debug);
             }

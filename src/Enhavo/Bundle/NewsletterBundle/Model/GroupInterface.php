@@ -26,10 +26,6 @@ interface GroupInterface
      */
     public function getSubscribers();
 
-    /**
-     * Get code for storage service mapping
-     */
-    public function getCode();
-
-    public function getName();
+    public ?string $code { get; }
+    public ?string $name { get; }
 }

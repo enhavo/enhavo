@@ -57,7 +57,7 @@ EOT
 
         $password = $input->getArgument('password');
 
-        $user->setPlainPassword($password);
+        $user->plainPassword = $password;
         $this->userManager->changePassword($user);
 
         $output->writeln(sprintf('Changed password for user <comment>%s</comment>', $user->getUserIdentifier()));

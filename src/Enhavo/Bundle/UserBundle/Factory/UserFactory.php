@@ -33,7 +33,7 @@ class UserFactory extends Factory
         $user = parent::createNew();
 
         if ($this->twoFactorDefaultEnabled && $this->twoFactorDefaultMethod && $user instanceof TwoFactorInterface) {
-            $user->setTwoFactorMethod($this->twoFactorDefaultMethod);
+            $user->twoFactorMethod = $this->twoFactorDefaultMethod;
         }
 
         return $user;

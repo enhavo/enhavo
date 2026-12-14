@@ -48,7 +48,7 @@ class NodeCollectionType extends AbstractType
             'entry_types_prototype_data' => $this->getEntryTypesPrototypeData(),
             'entry_type_name' => 'name',
             'entry_type_resolver' => function (NodeInterface $node) {
-                return $node->getName();
+                return $node->name;
             },
             'prototype_storage' => 'enhavo_navigation',
             'allow_add' => true,
@@ -93,7 +93,7 @@ class NodeCollectionType extends AbstractType
         foreach ($this->navItemManager->getNavItems() as $key => $item) {
             /** @var NodeInterface $node */
             $node = new $this->class();
-            $node->setName($key);
+            $node->name = $key;
             $modelClass = $item->getModel();
             if (null !== $modelClass) {
                 $node->setSubject(new $modelClass());

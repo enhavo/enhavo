@@ -53,10 +53,10 @@ class TextTranslator extends AbstractTranslator
     protected function createTranslation($entity, $property, $locale, $value): Translation
     {
         $translation = new Translation();
-        $translation->setObject($entity);
-        $translation->setProperty($property);
-        $translation->setLocale($locale);
-        $translation->setTranslation($value);
+        $translation->object = $entity;
+        $translation->property = $property;
+        $translation->locale = $locale;
+        $translation->translation = $value;
         $this->entityManager->persist($translation);
 
         return $translation;
@@ -65,7 +65,7 @@ class TextTranslator extends AbstractTranslator
     protected function updateTranslation($translation, $value): void
     {
         if ($translation instanceof Translation) {
-            $translation->setTranslation($value);
+            $translation->translation = $value;
             return;
         }
 
@@ -94,7 +94,7 @@ class TextTranslator extends AbstractTranslator
     protected function getTranslationValue($translation)
     {
         if ($translation instanceof Translation) {
-            return $translation->getTranslation();
+            return $translation->translation;
         }
 
         throw new \InvalidArgumentException('Must be of type: ' . Translation::class);

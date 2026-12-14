@@ -29,13 +29,13 @@ class RouteManager
     public function update($resource)
     {
         if ($resource instanceof Routeable) {
-            if (null === $resource->getRoute()) {
+            if (null === $resource->route) {
                 /** @var Route $route */
                 $route = $this->routeFactory->createNew();
-                $resource->setRoute($route);
+                $resource->route = $route;
             }
 
-            $route = $resource->getRoute();
+            $route = $resource->route;
             $route->setContent($resource);
 
             if (empty($route->getName())) {
@@ -46,9 +46,9 @@ class RouteManager
         $this->autoGenerator->generate($resource);
 
         if ($resource instanceof Routeable) {
-            $route = $resource->getRoute();
+            $route = $resource->route;
             if ($route && empty($route->getStaticPrefix())) {
-                $resource->setRoute(null);
+                $resource->route = null;
                 $this->em->remove($route);
             }
         }

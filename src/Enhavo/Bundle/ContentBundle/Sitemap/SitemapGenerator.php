@@ -71,26 +71,26 @@ class SitemapGenerator
         foreach ($urls as $url) {
             $xml->startElement('url');
 
-            $xml->writeElement('loc', $url->getLocation());
+            $xml->writeElement('loc', $url->location);
 
-            if ($url->getLastModified()) {
-                $xml->writeElement('lastmod', $url->getLastModified()->format('c'));
+            if ($url->lastModified) {
+                $xml->writeElement('lastmod', $url->lastModified->format('c'));
             }
 
             /** @var SitemapImage $image */
-            foreach ($url->getImages() as $image) {
+            foreach ($url->images as $image) {
                 $xml->startElement('image:image');
-                $xml->writeElement('image:loc', $image->getLocation());
+                $xml->writeElement('image:loc', $image->location);
                 $xml->endElement();
             }
 
             /** @var SitemapVideo $video */
-            foreach ($url->getVideos() as $video) {
+            foreach ($url->videos as $video) {
                 $xml->startElement('video:video');
-                $xml->writeElement('video:thumbnail_loc', $video->getThumbnailLocation());
-                $xml->writeElement('video:title', $video->getTitle());
-                $xml->writeElement('video:description', $video->getDescription());
-                $xml->writeElement('video:content_loc', $video->getContentLocation());
+                $xml->writeElement('video:thumbnail_loc', $video->thumbnailLocation);
+                $xml->writeElement('video:title', $video->title);
+                $xml->writeElement('video:description', $video->description);
+                $xml->writeElement('video:content_loc', $video->contentLocation);
                 $xml->endElement();
             }
 

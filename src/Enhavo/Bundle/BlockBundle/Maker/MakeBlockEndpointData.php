@@ -126,8 +126,8 @@ class MakeBlockEndpointData extends AbstractMaker
         /** @var Node $blockNode */
         $blockNode = $this->nodeFactory->createNew();
         $blockNode->setBlock($blockInstance);
-        $blockNode->setName($blockName);
-        $blockNode->setTemplate($blockType->getTemplate());
+        $blockNode->name = $blockName;
+        $blockNode->template = $blockType->getTemplate();
 
         $normalized = $this->normalize($blockNode);
 

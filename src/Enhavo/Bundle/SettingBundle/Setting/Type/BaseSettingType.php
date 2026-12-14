@@ -39,14 +39,14 @@ class BaseSettingType extends AbstractSettingType implements SettingTypeInterfac
         $settingEntity = $this->repository->findOneBy(['key' => $key]);
         if (null === $settingEntity) {
             $settingEntity = $this->factory->createNew();
-            $settingEntity->setKey($key);
+            $settingEntity->key = $key;
             $this->em->persist($settingEntity);
         }
 
-        $settingEntity->setLabel($options['label'] ?? $key);
-        $settingEntity->setTranslationDomain($options['translation_domain']);
-        $settingEntity->setGroup($options['group']);
-        $settingEntity->setPosition($this->getSettingKeyPosition($key));
+        $settingEntity->label = $options['label'] ?? $key;
+        $settingEntity->translationDomain = $options['translation_domain'];
+        $settingEntity->group = $options['group'];
+        $settingEntity->position = $this->getSettingKeyPosition($key);
 
         return $settingEntity;
     }
@@ -81,7 +81,7 @@ class BaseSettingType extends AbstractSettingType implements SettingTypeInterfac
             throw SettingNotExists::entityNotFound();
         }
 
-        return $settingEntity->getValue();
+        return $settingEntity->value;
     }
 
     public function getGroup(array $options, $key = null)

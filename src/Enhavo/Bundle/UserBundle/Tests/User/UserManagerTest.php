@@ -102,8 +102,8 @@ class UserManagerTest extends TestCase
     {
         $user = new UserMock();
         $user->setCustomerId('1337');
-        $user->setEmail('user@enhavo.com');
-        $user->setPlainPassword('password');
+        $user->email = 'user@enhavo.com';
+        $user->plainPassword = 'password';
 
         $dependencies = $this->createDependencies();
         $dependencies->eventDispatcher->expects($this->once())->method('dispatch')->willReturnCallback(function ($event, $name) use ($user) {
@@ -150,8 +150,8 @@ class UserManagerTest extends TestCase
 
         $this->assertEquals('1337.user@enhavo.com', $user->getUserIdentifier());
         $this->assertEquals('password.hashed', $user->getPassword());
-        $this->assertNull($user->getPlainPassword());
-        $this->assertEquals('__TOKEN__', $user->getConfirmationToken());
+        $this->assertNull($user->plainPassword);
+        $this->assertEquals('__TOKEN__', $user->confirmationToken);
         $this->assertFalse($user->isEnabled());
     }
 
@@ -159,9 +159,9 @@ class UserManagerTest extends TestCase
     {
         $user = new UserMock();
         $user->setCustomerId('1337');
-        $user->setEmail('user@enhavo.com');
-        $user->setPlainPassword('password');
-        $user->setConfirmationToken('__TOKEN__');
+        $user->email = 'user@enhavo.com';
+        $user->plainPassword = 'password';
+        $user->confirmationToken = '__TOKEN__';
         $user->setEnabled(false);
 
         $dependencies = $this->createDependencies();
@@ -206,8 +206,8 @@ class UserManagerTest extends TestCase
 
         $this->assertEquals('1337.user@enhavo.com', $user->getUserIdentifier());
         $this->assertEquals('password.hashed', $user->getPassword());
-        $this->assertNull($user->getPlainPassword());
-        $this->assertNull($user->getConfirmationToken());
+        $this->assertNull($user->plainPassword);
+        $this->assertNull($user->confirmationToken);
         $this->assertTrue($user->isEnabled());
     }
 
@@ -215,8 +215,8 @@ class UserManagerTest extends TestCase
     {
         $user = new UserMock();
         $user->setCustomerId('1337');
-        $user->setEmail('user@enhavo.com');
-        $user->setPlainPassword('password');
+        $user->email = 'user@enhavo.com';
+        $user->plainPassword = 'password';
 
         $dependencies = $this->createDependencies();
         $dependencies->eventDispatcher->expects($this->once())->method('dispatch')->willReturnCallback(function ($event, $name) use ($user) {
@@ -264,16 +264,16 @@ class UserManagerTest extends TestCase
 
         $this->assertEquals('1337.user@enhavo.com', $user->getUserIdentifier());
         $this->assertEquals('password.hashed', $user->getPassword());
-        $this->assertNull($user->getPlainPassword());
-        $this->assertEquals('__TOKEN__', $user->getConfirmationToken());
+        $this->assertNull($user->plainPassword);
+        $this->assertEquals('__TOKEN__', $user->confirmationToken);
     }
 
     public function testChangePassword()
     {
         $user = new UserMock();
         $user->setCustomerId('1337');
-        $user->setEmail('user@enhavo.com');
-        $user->setPlainPassword('password');
+        $user->email = 'user@enhavo.com';
+        $user->plainPassword = 'password';
 
         $dependencies = $this->createDependencies();
         $dependencies->eventDispatcher->expects($this->once())->method('dispatch')->willReturnCallback(function ($event, $name) use ($user) {
@@ -289,15 +289,15 @@ class UserManagerTest extends TestCase
 
         $manager->changePassword($user);
         $this->assertEquals('password.hashed', $user->getPassword());
-        $this->assertNull($user->getConfirmationToken());
+        $this->assertNull($user->confirmationToken);
     }
 
     public function testChangeEmail()
     {
         $user = new UserMock();
         $user->setCustomerId('1337');
-        $user->setEmail('old@mail.com');
-        $user->setPlainPassword('password');
+        $user->email = 'old@mail.com';
+        $user->plainPassword = 'password';
 
         $dependencies = $this->createDependencies();
         $dependencies->mailerManager->expects($this->exactly(1))->method('createMessage')->willReturnCallback(function () {
@@ -325,7 +325,7 @@ class UserManagerTest extends TestCase
 
         $manager->changeEmail($user, 'new@mail.com', $configuration);
 
-        $this->assertEquals('new@mail.com', $user->getEmail());
+        $this->assertEquals('new@mail.com', $user->email);
         $this->assertEquals('1337.new@mail.com', $user->getUserIdentifier());
     }
 
@@ -333,10 +333,10 @@ class UserManagerTest extends TestCase
     {
         $user = new UserMock();
         $user->setCustomerId('1337');
-        $user->setEmail('activate@enhavo.com');
+        $user->email = 'activate@enhavo.com';
         $user->setEnabled(false);
-        $user->setConfirmationToken('token');
-        $user->setPlainPassword('');
+        $user->confirmationToken = 'token';
+        $user->plainPassword = '';
 
         $dependencies = $this->createDependencies();
         $dependencies->eventDispatcher->expects($this->once())->method('dispatch')->willReturnCallback(function ($event, $name) use ($user) {
@@ -355,7 +355,7 @@ class UserManagerTest extends TestCase
         $manager->activate($user);
 
         $this->assertTrue($user->isEnabled());
-        $this->assertNull($user->getConfirmationToken());
+        $this->assertNull($user->confirmationToken);
     }
 
     public function testLogin()
@@ -363,7 +363,7 @@ class UserManagerTest extends TestCase
         $user = new UserMock();
         $user->addRole(UserInterface::ROLE_DEFAULT);
         $user->setCustomerId('1337');
-        $user->setEmail('activate@enhavo.com');
+        $user->email = 'activate@enhavo.com';
         $user->setEnabled(true);
 
         $request = new Request();
@@ -386,12 +386,12 @@ class UserManagerTest extends TestCase
 
         $user = new UserMock();
         $user->setCustomerId('123');
-        $user->setEmail('test@test.com');
-        $user->setPlainPassword('somepass');
+        $user->email = 'test@test.com';
+        $user->plainPassword = 'somepass';
 
         $manager->update($user);
 
-        $this->assertNull($user->getPlainPassword());
+        $this->assertNull($user->plainPassword);
     }
 }
 
@@ -399,7 +399,7 @@ class CustomerIdUserIdentifierProvider implements UserIdentifierProviderInterfac
 {
     public function getUserIdentifier(\Symfony\Component\Security\Core\User\UserInterface $user): string
     {
-        return $user->getCustomerId().'.'.$user->getEmail();
+        return $user->getCustomerId().'.'.$user->email;
     }
 
     public function getUserIdentifierByPropertyValues(array $values): string

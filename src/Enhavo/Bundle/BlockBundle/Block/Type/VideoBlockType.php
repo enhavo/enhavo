@@ -55,7 +55,7 @@ class VideoBlockType extends AbstractBlockType
 
         /* @var $block VideoBlock */
         try {
-            $data->set('video', $videoFactory->create($block->getUrl()));
+            $data->set('video', $videoFactory->create($block->url));
         } catch (\Exception $e) {
             if ('Enhavo\Bundle\ContentBundle\Exception\VideoException' === get_class($e)) {
                 $data->set('video', null);

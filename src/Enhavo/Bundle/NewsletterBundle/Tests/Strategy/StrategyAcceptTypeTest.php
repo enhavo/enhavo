@@ -11,6 +11,7 @@
 
 namespace Enhavo\Bundle\NewsletterBundle\Tests\Strategy;
 
+use Enhavo\Bundle\NewsletterBundle\Model\Subscriber;
 use Enhavo\Bundle\FrameworkBundle\Mailer\Message;
 use Enhavo\Bundle\NewsletterBundle\Entity\PendingSubscriber;
 use Enhavo\Bundle\NewsletterBundle\Event\SubscriberEvent;
@@ -84,12 +85,9 @@ class StrategyAcceptTypeTest extends TestCase
         });
 
         /** @var SubscriberInterface|MockObject $subscriber */
-        $subscriber = $this->getMockBuilder(SubscriberInterface::class)->getMock();
-        $subscriber->expects($this->once())->method('setCreatedAt')->willReturnCallback(function (\DateTime $date): void {
-        });
-        $subscriber->expects($this->once())->method('setConfirmationToken');
-        $subscriber->expects($this->once())->method('getSubscription')->willReturn('default');
-        $subscriber->expects($this->once())->method('getConfirmationToken')->willReturn('__TOKEN__');
+        $subscriber = $this->getMockBuilder(Subscriber::class)->getMock();
+        $subscriber->subscription = 'default';
+        $subscriber->confirmationToken = '__TOKEN__';
 
         $strategyType = new AcceptStrategyType($dependencies->newsletterManager, $dependencies->pendingManager, $dependencies->router);
         $strategyType->setTranslator($dependencies->translator);
@@ -133,9 +131,9 @@ class StrategyAcceptTypeTest extends TestCase
         });
 
         /** @var SubscriberInterface|MockObject $subscriber */
-        $subscriber = $this->getMockBuilder(SubscriberInterface::class)->getMock();
-        $subscriber->method('getEmail')->willReturn('to@enhavo.com');
-        $subscriber->method('getSubscription')->willReturn('default');
+        $subscriber = $this->getMockBuilder(Subscriber::class)->getMock();
+        $subscriber->email = 'to@enhavo.com';
+        $subscriber->subscription = 'default';
 
         $strategyType = new AcceptStrategyType($dependencies->newsletterManager, $dependencies->pendingManager, $dependencies->router);
         $strategyType->setTranslator($dependencies->translator);
@@ -166,9 +164,9 @@ class StrategyAcceptTypeTest extends TestCase
         $dependencies->storage->expects($this->once())->method('exists')->willReturn(true);
 
         /** @var SubscriberInterface|MockObject $subscriber */
-        $subscriber = $this->getMockBuilder(SubscriberInterface::class)->getMock();
-        $subscriber->method('getEmail')->willReturn('to@enhavo.com');
-        $subscriber->method('getSubscription')->willReturn('default');
+        $subscriber = $this->getMockBuilder(Subscriber::class)->getMock();
+        $subscriber->email = 'to@enhavo.com';
+        $subscriber->subscription = 'default';
 
         $strategyType = new AcceptStrategyType($dependencies->newsletterManager, $dependencies->pendingManager, $dependencies->router);
 
@@ -185,9 +183,9 @@ class StrategyAcceptTypeTest extends TestCase
         $strategy->setStorage($dependencies->storage);
         $this->assertEquals(true, $strategy->exists($subscriber));
 
-        $subscriber = $this->getMockBuilder(SubscriberInterface::class)->getMock();
-        $subscriber->method('getEmail')->willReturn('to@enhavo.com');
-        $subscriber->method('getSubscription')->willReturn('missing');
+        $subscriber = $this->getMockBuilder(Subscriber::class)->getMock();
+        $subscriber->email = 'to@enhavo.com';
+        $subscriber->subscription = 'missing';
 
         $this->assertEquals(true, $strategy->exists($subscriber));
 

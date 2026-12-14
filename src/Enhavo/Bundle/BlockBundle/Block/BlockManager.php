@@ -33,7 +33,6 @@ class BlockManager
         private readonly Cleaner $cleaner,
         private readonly array $configurations,
     ) {
-
     }
 
     private function initBlocks(): void
@@ -67,17 +66,17 @@ class BlockManager
     public function createViewData(NodeInterface $node, $resource = null): void
     {
         $this->walk($node, function (NodeInterface $node) use ($resource): void {
-            if (NodeInterface::TYPE_BLOCK === $node->getType()) {
-                $node->setResource($resource);
-                $viewData = $node->getBlock() ? $this->getBlock($node->getName())->createViewData($node->getBlock(), $resource) : [];
-                $node->setViewData($viewData);
+            if (NodeInterface::TYPE_BLOCK === $node->type) {
+                $node->resource = $resource;
+                $viewData = $node->getBlock() ? $this->getBlock($node->name)->createViewData($node->getBlock(), $resource) : [];
+                $node->viewData = $viewData;
             }
         });
 
         $this->walk($node, function (NodeInterface $node) use ($resource): void {
-            if (NodeInterface::TYPE_BLOCK === $node->getType()) {
-                $viewData = $node->getBlock() ? $this->getBlock($node->getName())->finishViewData($node->getBlock(), $node->getViewData(), $resource) : [];
-                $node->setViewData($viewData);
+            if (NodeInterface::TYPE_BLOCK === $node->type) {
+                $viewData = $node->getBlock() ? $this->getBlock($node->name)->finishViewData($node->getBlock(), $node->viewData, $resource) : [];
+                $node->viewData = $viewData;
             }
         });
     }
@@ -119,8 +118,8 @@ class BlockManager
             return null;
         }
 
-        if ($rootNode->getResource()) {
-            return $rootNode->getResource();
+        if ($rootNode->resource) {
+            return $rootNode->resource;
         }
 
         if ($rootNode->getId()) {

@@ -15,5 +15,5 @@ interface SitemapInterface
 {
     public ?\DateTime $updatedAt { get; }
 
-    public function isNoIndex();
+    public bool $noIndex { get; }
 }

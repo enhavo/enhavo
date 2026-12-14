@@ -17,25 +17,11 @@ interface FormatInterface extends FileContentInterface
 {
     public function getId(): ?int;
 
-    public function setMimeType(string $mimeType);
-
-    public function setExtension(?string $extension): void;
-
-    public function getName(): string;
-
-    public function setName(string $filename);
-
-    public function getParameters(): array;
-
-    public function setParameters(array $parameters): void;
-
-    public function setContent(ContentInterface $content);
-
-    public function setFile(?FileInterface $file);
-
-    public function getFile(): ?FileInterface;
-
-    public function getLockAt(): ?\DateTime;
-
-    public function setLockAt(?\DateTime $lockAt);
+    public ?string $mimeType { get; set; }
+    public ?string $extension { get; set; }
+    public ?string $name { get; set; }
+    public array $parameters { get; set; }
+    public ?ContentInterface $content { get; set; }
+    public ?FileInterface $file { get; set; }
+    public ?\DateTime $lockAt { get; set; }
 }

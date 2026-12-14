@@ -56,7 +56,7 @@ class CleverReachStorageType extends AbstractStorageType
         $this->client->init($options['client_id'], $options['client_secret'], $options['attributes'], $options['global_attributes']);
 
         foreach ($groups as $group) {
-            if ($this->client->exists($subscriber->getEmail(), $group)) {
+            if ($this->client->exists($subscriber->email, $group)) {
                 $this->client->updateSubscriber($subscriber, $group);
                 $this->client->activateSubscriber($subscriber, $group);
             } else {
@@ -78,7 +78,7 @@ class CleverReachStorageType extends AbstractStorageType
         $this->client->init($options['client_id'], $options['client_secret'], $options['attributes'], $options['global_attributes']);
 
         foreach ($groups as $group) {
-            if (!$this->client->exists($subscriber->getEmail(), $group)) {
+            if (!$this->client->exists($subscriber->email, $group)) {
                 continue;
             }
             $this->client->removeSubscriber($subscriber, $group);
@@ -95,9 +95,9 @@ class CleverReachStorageType extends AbstractStorageType
     {
         $this->client->init($options['client_id'], $options['client_secret'], $options['attributes'], $options['global_attributes']);
 
-        $response = $this->client->getSubscriber($subscriber->getEmail());
+        $response = $this->client->getSubscriber($subscriber->email);
 
-        $subscriber->setEmail($response['email']);
+        $subscriber->email = $response['email'];
         $this->setAttributes($subscriber, $options['attributes'], $response['attributes']);
         $this->setAttributes($subscriber, $options['global_attributes'], $response['global_attributes']);
 
@@ -114,7 +114,7 @@ class CleverReachStorageType extends AbstractStorageType
         // subscriber has to be in ALL given groups to return true
         $groups = $this->mapGroups($subscriber, $options['groups']);
         foreach ($groups as $group) {
-            if (!$this->client->exists($subscriber->getEmail(), $group)) {
+            if (!$this->client->exists($subscriber->email, $group)) {
                 return false;
             }
         }
@@ -187,7 +187,7 @@ class CleverReachStorageType extends AbstractStorageType
             $groups = [];
 
             foreach ($groupsValues as $groupsValue) {
-                $groups[] = $groupsValue->getCode();
+                $groups[] = $groupsValue->code;
             }
         }
 

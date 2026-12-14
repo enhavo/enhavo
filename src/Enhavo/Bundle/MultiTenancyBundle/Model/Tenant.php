@@ -13,87 +13,16 @@ namespace Enhavo\Bundle\MultiTenancyBundle\Model;
 
 class Tenant implements TenantInterface
 {
-    /** @var string */
-    private $key;
+    public ?string $key = null;
 
-    /** @var string */
-    private $name;
+    public ?string $name = null;
 
-    /** @var string */
-    private $role;
+    public ?string $role = null;
 
-    /** @var string */
-    private $baseUrl;
+    public ?string $baseUrl = null;
 
     /** @var string[] */
-    private $domains = [];
+    public array $domains = [];
 
-    /** @var string|null */
-    private $locale;
-
-    public function getKey(): string
-    {
-        return $this->key;
-    }
-
-    public function setKey(string $key): void
-    {
-        $this->key = $key;
-    }
-
-    public function getName(): string
-    {
-        return $this->name;
-    }
-
-    public function setName(string $name): void
-    {
-        $this->name = $name;
-    }
-
-    public function getRole(): string
-    {
-        return $this->role;
-    }
-
-    public function setRole(string $role): void
-    {
-        $this->role = $role;
-    }
-
-    public function getBaseUrl(): string
-    {
-        return $this->baseUrl;
-    }
-
-    public function setBaseUrl(string $baseUrl): void
-    {
-        $this->baseUrl = $baseUrl;
-    }
-
-    /**
-     * @return string[]
-     */
-    public function getDomains(): array
-    {
-        return $this->domains;
-    }
-
-    /**
-     * @param string[] $domains
-     */
-    public function setDomains(array $domains): void
-    {
-        $this->domains = $domains;
-    }
-
-    public function getLocale(): ?string
-    {
-        return $this->locale;
-    }
-
-    public function setLocale(?string $locale): void
-    {
-        $this->locale = $locale;
-    }
+    public ?string $locale = null;
 }

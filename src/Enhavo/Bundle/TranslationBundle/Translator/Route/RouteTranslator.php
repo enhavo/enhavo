@@ -98,15 +98,14 @@ class RouteTranslator extends AbstractTranslator
         }
 
         $translationRoute = new TranslationRoute();
-        $translationRoute->setLocale($locale);
-        $translationRoute->setProperty($property);
-        $translationRoute->setRoute($value);
+        $translationRoute->locale = $locale;
+        $translationRoute->property = $property;
+        $translationRoute->route = $value;
 
         $this->entityManager->persist($translationRoute);
 
         return $translationRoute;
     }
-
 
     public function getRepository(): EntityRepository
     {
@@ -120,7 +119,7 @@ class RouteTranslator extends AbstractTranslator
         }
 
         if ($translation instanceof TranslationRoute) {
-            $translation->setRoute($value);
+            $translation->route = $value;
             return;
         }
 
@@ -130,7 +129,7 @@ class RouteTranslator extends AbstractTranslator
     protected function getTranslationValue($translation)
     {
         if ($translation instanceof TranslationRoute) {
-            return $translation->getRoute();
+            return $translation->route;
         }
 
         throw new \InvalidArgumentException('Must be of type: ' . TranslationRoute::class);

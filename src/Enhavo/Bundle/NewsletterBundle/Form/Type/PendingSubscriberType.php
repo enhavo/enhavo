@@ -46,12 +46,12 @@ class PendingSubscriberType extends AbstractType
             /** @var PendingSubscriber $pendingSubscriber */
             $pendingSubscriber = $event->getData();
 
-            $subscription = $this->subscriptionManager->getSubscription($pendingSubscriber->getSubscription());
+            $subscription = $this->subscriptionManager->getSubscription($pendingSubscriber->subscription);
             $formConfig = $subscription->getFormConfig();
 
-            if ($pendingSubscriber->getData() instanceof GroupAwareInterface) {
+            if ($pendingSubscriber->data instanceof GroupAwareInterface) {
                 /** @var GroupAwareInterface $data */
-                $data = $pendingSubscriber->getData();
+                $data = $pendingSubscriber->data;
                 /** @var Group $group */
                 foreach ($data->getGroups() as $group) {
                     $data->removeGroup($group);

@@ -28,16 +28,9 @@ interface UserInterface extends BaseUserInterface, GroupableInterface, PasswordA
 
     public function setUserIdentifier(string $userIdentifier): void;
 
-    public function setUsername(?string $username);
-
-    public function getEmail();
-
-    public function setEmail(?string $email);
-
-    public function getPlainPassword();
-
-    public function setPlainPassword(?string $password);
-
+    public ?string $username { get; set; }
+    public ?string $email { get; set; }
+    public ?string $plainPassword { get; set; }
     public function setPassword(?string $password);
 
     public function isSuperAdmin();
@@ -48,16 +41,11 @@ interface UserInterface extends BaseUserInterface, GroupableInterface, PasswordA
 
     public function setSuperAdmin(bool $superAdmin);
 
-    public function getConfirmationToken();
-
-    public function setConfirmationToken(?string $confirmationToken);
-
-    public function setPasswordRequestedAt(?\DateTime $date = null);
-
+    public ?string $confirmationToken { get; set; }
+    public ?\DateTime $passwordRequestedAt { get; set; }
     public function isPasswordRequestNonExpired($ttl);
 
-    public function setLastLogin(?\DateTime $time = null);
-
+    public ?\DateTime $lastLogin { get; set; }
     public function hasRole(?string $role);
 
     public function setRoles(array $roles);
@@ -66,19 +54,11 @@ interface UserInterface extends BaseUserInterface, GroupableInterface, PasswordA
 
     public function removeRole(?string $role);
 
-    public function isVerified(): bool;
-
-    public function setVerified(bool $verified): void;
-
+    public bool $verified { get; set; }
     public function getFailedLoginAttempts(): int;
 
     public function setFailedLoginAttempts(int $failedLoginAttempts): void;
 
-    public function setLastFailedLoginAttempt(?\DateTime $lastFailedLoginAttempt): void;
-
-    public function getLastFailedLoginAttempt(): ?\DateTime;
-
-    public function getPasswordUpdatedAt(): ?\DateTime;
-
-    public function setPasswordUpdatedAt(?\DateTime $passwordUpdatedAt): void;
+    public ?\DateTime $lastFailedLoginAttempt { get; set; }
+    public ?\DateTime $passwordUpdatedAt { get; set; }
 }

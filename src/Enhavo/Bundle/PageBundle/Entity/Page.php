@@ -24,11 +24,11 @@ class Page extends Content implements PageInterface, RevisionInterface
     use RevisionTrait;
 
     private ?NodeInterface $content = null;
-    private ?string $special = null;
-    private ?string $type = null;
+    public ?string $special = null;
+    public ?string $type = null;
     private ?PageInterface $parent = null;
     private Collection $children;
-    private ?int $position = null;
+    public ?int $position = null;
 
     public function __construct()
     {
@@ -40,9 +40,9 @@ class Page extends Content implements PageInterface, RevisionInterface
     {
         $this->content = $content;
         if ($content) {
-            $content->setType(NodeInterface::TYPE_ROOT);
-            $content->setProperty('content');
-            $content->setResource($this);
+            $content->type = NodeInterface::TYPE_ROOT;
+            $content->property = 'content';
+            $content->resource = $this;
         }
 
         return $this;
@@ -51,26 +51,6 @@ class Page extends Content implements PageInterface, RevisionInterface
     public function getContent(): ?NodeInterface
     {
         return $this->content;
-    }
-
-    public function getSpecial(): ?string
-    {
-        return $this->special;
-    }
-
-    public function setSpecial(?string $special): void
-    {
-        $this->special = $special;
-    }
-
-    public function getType(): ?string
-    {
-        return $this->type;
-    }
-
-    public function setType(?string $type): void
-    {
-        $this->type = $type;
     }
 
     public function getParent(): ?self
@@ -146,18 +126,8 @@ class Page extends Content implements PageInterface, RevisionInterface
         return $descendants;
     }
 
-    public function getPosition(): ?int
-    {
-        return $this->position;
-    }
-
-    public function setPosition(?int $position): void
-    {
-        $this->position = $position;
-    }
-
     public function getRevisionTitle(): ?string
     {
-        return $this->getTitle();
+        return $this->title;
     }
 }

@@ -89,13 +89,13 @@ class NewsletterManagerTest extends TestCase
     private function createTestReceiver()
     {
         $receiver = new Receiver();
-        $receiver->setEmail('test@test.de');
-        $receiver->setToken('__TRACKING_TOKEN__');
-        $receiver->setParameters([
+        $receiver->email = 'test@test.de';
+        $receiver->token = '__TRACKING_TOKEN__';
+        $receiver->parameters = [
             'firstname' => 'Harry',
             'lastname' => 'Hirsch',
             'token' => '__ID_TOKEN__',
-        ]);
+        ];
 
         return $receiver;
     }
@@ -103,8 +103,8 @@ class NewsletterManagerTest extends TestCase
     private function createDummyNewsletter(): Newsletter
     {
         $newsletter = new Newsletter();
-        $newsletter->setTemplate('default');
-        $newsletter->setSubject('subject');
+        $newsletter->template = 'default';
+        $newsletter->subject = 'subject';
 
         return $newsletter;
     }
@@ -117,7 +117,7 @@ class NewsletterManagerTest extends TestCase
         $newsletterManager = $this->createInstance($this->createDependencies());
 
         $newsletter = $this->createDummyNewsletter();
-        $newsletter->setState(Newsletter::STATE_PREPARED);
+        $newsletter->state = Newsletter::STATE_PREPARED;
 
         $this->expectException(SendException::class);
         $newsletterManager->prepare($newsletter);
@@ -126,7 +126,7 @@ class NewsletterManagerTest extends TestCase
     public function testPrepare()
     {
         $receiverOne = new Receiver();
-        $receiverOne->setToken('alreadyHasAToken');
+        $receiverOne->token = 'alreadyHasAToken';
 
         $receiverTwo = new Receiver();
         $dependency = $this->createDependencies();
@@ -143,15 +143,15 @@ class NewsletterManagerTest extends TestCase
         $newsletterManager = $this->createInstance($dependency);
 
         $newsletter = $this->createDummyNewsletter();
-        $newsletter->setState(Newsletter::STATE_CREATED);
-        $newsletter->setStartAt(null);
+        $newsletter->state = Newsletter::STATE_CREATED;
+        $newsletter->startAt = null;
 
         $newsletterManager->prepare($newsletter);
 
-        $this->assertEquals(Newsletter::STATE_PREPARED, $newsletter->getState());
-        $this->assertEquals('alreadyHasAToken', $receiverOne->getToken());
-        $this->assertEquals('aGeneratedToken', $receiverTwo->getToken());
-        $this->assertInstanceOf(\DateTime::class, $newsletter->getStartAt());
+        $this->assertEquals(Newsletter::STATE_PREPARED, $newsletter->state);
+        $this->assertEquals('alreadyHasAToken', $receiverOne->token);
+        $this->assertEquals('aGeneratedToken', $receiverTwo->token);
+        $this->assertInstanceOf(\DateTime::class, $newsletter->startAt);
     }
 
     public function testSending()
@@ -164,18 +164,18 @@ class NewsletterManagerTest extends TestCase
         ]]);
 
         $receiverOne = new Receiver();
-        $receiverOne->setEmail('peter@pan.de');
+        $receiverOne->email = 'peter@pan.de';
         $receiverTwo = new Receiver();
-        $receiverTwo->setEmail('james@bond.com');
+        $receiverTwo->email = 'james@bond.com';
 
         $newsletter = $newsletter = $this->createDummyNewsletter();
-        $newsletter->setState(Newsletter::STATE_PREPARED);
+        $newsletter->state = Newsletter::STATE_PREPARED;
         $newsletter->addReceiver($receiverOne);
         $newsletter->addReceiver($receiverTwo);
 
         $newsletterManager->send($newsletter, 1);
 
-        $this->assertEquals(Newsletter::STATE_SENDING, $newsletter->getState());
+        $this->assertEquals(Newsletter::STATE_SENDING, $newsletter->state);
         $this->assertTrue($receiverOne->isSent());
         $this->assertFalse($receiverTwo->isSent());
     }
@@ -194,16 +194,16 @@ class NewsletterManagerTest extends TestCase
         ]]);
 
         $receiver = new Receiver();
-        $receiver->setEmail('james@bond.com');
+        $receiver->email = 'james@bond.com';
 
         $content = new Content('attachmentContent');
         $file = new File();
-        $file->setContent($content);
+        $file->content = $content;
 
         $newsletter = $this->createDummyNewsletter();
-        $newsletter->setTemplate('other');
+        $newsletter->template = 'other';
         $newsletter->addAttachment($file);
-        $newsletter->setState(Newsletter::STATE_PREPARED);
+        $newsletter->state = Newsletter::STATE_PREPARED;
         $newsletter->addReceiver($receiver);
 
         $newsletterManager->send($newsletter, 1);
@@ -211,7 +211,7 @@ class NewsletterManagerTest extends TestCase
         $this->assertCount(1, $messageContainer->message->getAttachments());
         /** @var File $attachment */
         $attachment = $messageContainer->message->getAttachments()[0];
-        $this->assertEquals('attachmentContent', $attachment->getFile()->getContent()->getContent());
+        $this->assertEquals('attachmentContent', $attachment->getFile()->content->getContent());
     }
 
     public function testFinishSending()
@@ -224,19 +224,19 @@ class NewsletterManagerTest extends TestCase
         ]]);
 
         $receiverOne = new Receiver();
-        $receiverOne->setEmail('peter@pan.de');
-        $receiverOne->setSentAt(new \DateTime());
+        $receiverOne->email = 'peter@pan.de';
+        $receiverOne->sentAt = new \DateTime();
         $receiverTwo = new Receiver();
-        $receiverTwo->setEmail('james@bond.com');
+        $receiverTwo->email = 'james@bond.com';
 
         $newsletter = $this->createDummyNewsletter();
-        $newsletter->setState(Newsletter::STATE_PREPARED);
+        $newsletter->state = Newsletter::STATE_PREPARED;
         $newsletter->addReceiver($receiverOne);
         $newsletter->addReceiver($receiverTwo);
 
         $newsletterManager->send($newsletter, 1);
 
-        $this->assertEquals(Newsletter::STATE_SENT, $newsletter->getState());
+        $this->assertEquals(Newsletter::STATE_SENT, $newsletter->state);
         $this->assertTrue($receiverTwo->isSent());
     }
 
@@ -246,8 +246,8 @@ class NewsletterManagerTest extends TestCase
         $newsletterManager = $this->createInstance($dependency);
 
         $newsletter = $this->createDummyNewsletter();
-        $newsletter->setTemplate('other');
-        $newsletter->setState(Newsletter::STATE_CREATED);
+        $newsletter->template = 'other';
+        $newsletter->state = Newsletter::STATE_CREATED;
         $this->expectException(SendException::class);
         $newsletterManager->send($newsletter);
     }
@@ -258,8 +258,8 @@ class NewsletterManagerTest extends TestCase
         $newsletterManager = $this->createInstance($dependency);
 
         $newsletter = $this->createDummyNewsletter();
-        $newsletter->setTemplate('other');
-        $newsletter->setState(Newsletter::STATE_SENT);
+        $newsletter->template = 'other';
+        $newsletter->state = Newsletter::STATE_SENT;
         $this->expectException(SendException::class);
         $newsletterManager->send($newsletter);
     }
@@ -274,8 +274,8 @@ class NewsletterManagerTest extends TestCase
 
         $newsletter = new Newsletter();
         $receiver = new Receiver();
-        $receiver->setNewsletter($newsletter);
-        $receiver->setParameters(['param1' => 'someValue']);
+        $receiver->newsletter = $newsletter;
+        $receiver->parameters = ['param1' => 'someValue'];
 
         $content = $newsletterManager->render($receiver);
         $this->assertEquals('tpl.html.twig.managed.rendered.parsed', $content);
@@ -292,9 +292,9 @@ class NewsletterManagerTest extends TestCase
         ]]);
 
         $newsletter = new Newsletter();
-        $newsletter->setTemplate('other');
+        $newsletter->template = 'other';
         $receiver = new Receiver();
-        $receiver->setNewsletter($newsletter);
+        $receiver->newsletter = $newsletter;
 
         $content = $newsletterRenderer->render($receiver);
         $this->assertEquals('pathToOtherTemplate.twig.managed.rendered', $content);
@@ -307,7 +307,7 @@ class NewsletterManagerTest extends TestCase
 
         $newsletter = new Newsletter();
         $receiver = new Receiver();
-        $receiver->setNewsletter($newsletter);
+        $receiver->newsletter = $newsletter;
 
         $this->expectException(\Exception::class);
         $newsletterRenderer->render($receiver);
@@ -330,9 +330,9 @@ class NewsletterManagerTest extends TestCase
     {
         $messageContainer = new MessageContainer();
         $newsletter = $this->createDummyNewsletter();
-        $newsletter->setTemplate('other');
+        $newsletter->template = 'other';
         $receiver = new Receiver();
-        $receiver->setNewsletter($newsletter);
+        $receiver->newsletter = $newsletter;
 
         $dependency = $this->createDependencies();
         $dependency->mailerManager->method('createMessage')->willReturn(new Message());
@@ -361,9 +361,9 @@ class NewsletterManagerTest extends TestCase
     {
         $messageContainer = new MessageContainer();
         $newsletter = $this->createDummyNewsletter();
-        $newsletter->setTemplate('other');
+        $newsletter->template = 'other';
         $receiver = new Receiver();
-        $receiver->setNewsletter($newsletter);
+        $receiver->newsletter = $newsletter;
 
         $dependency = $this->createDependencies();
         $dependency->mailerManager->method('createMessage')->willReturn(new Message());

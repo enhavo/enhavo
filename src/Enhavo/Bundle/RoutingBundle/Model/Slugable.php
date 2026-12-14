@@ -13,7 +13,5 @@ namespace Enhavo\Bundle\RoutingBundle\Model;
 
 interface Slugable
 {
-    public function getSlug(): ?string;
-
-    public function setSlug(?string $slug);
+    public ?string $slug { get; set; }
 }

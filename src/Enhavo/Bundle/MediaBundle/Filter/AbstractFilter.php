@@ -27,9 +27,9 @@ abstract class AbstractFilter extends AbstractType implements FilterInterface
     protected function getContent($file)
     {
         if ($file instanceof FileInterface) {
-            return $file->getContent();
+            return $file->content;
         } elseif ($file instanceof FormatInterface) {
-            return $file->getContent();
+            return $file->content;
         } elseif ($file instanceof ContentInterface) {
             return $file;
         }
@@ -40,18 +40,18 @@ abstract class AbstractFilter extends AbstractType implements FilterInterface
     protected function setMimeType($file, $mimeType)
     {
         if ($file instanceof FileInterface) {
-            $file->setMimeType($mimeType);
+            $file->mimeType = $mimeType;
         } elseif ($file instanceof FormatInterface) {
-            $file->setMimeType($mimeType);
+            $file->mimeType = $mimeType;
         }
     }
 
     protected function setExtension($file, $extension)
     {
         if ($file instanceof FileInterface) {
-            $file->setExtension($extension);
+            $file->extension = $extension;
         } elseif ($file instanceof FormatInterface) {
-            $file->setExtension($extension);
+            $file->extension = $extension;
         }
     }
 

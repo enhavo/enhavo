@@ -38,8 +38,8 @@ class EnvResolver implements ResolverInterface
         if (!empty($envValue)) {
             $keys = [];
             foreach ($this->provider->getTenants() as $tenant) {
-                $keys[] = $tenant->getKey();
-                if ($tenant->getKey() === $envValue) {
+                $keys[] = $tenant->key;
+                if ($tenant->key === $envValue) {
                     return $tenant;
                 }
             }

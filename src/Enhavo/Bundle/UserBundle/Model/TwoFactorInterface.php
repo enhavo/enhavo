@@ -13,15 +13,7 @@ namespace Enhavo\Bundle\UserBundle\Model;
 
 interface TwoFactorInterface
 {
-    public function getTwoFactorMethod(): ?string;
-
-    public function setTwoFactorMethod(?string $method): void;
-
-    public function getTwoFactorRecoveryCode(): ?string;
-
-    public function setTwoFactorRecoveryCode(?string $code): void;
-
-    public function getTwoFactorSecretData(): mixed;
-
-    public function setTwoFactorSecretData(mixed $data): void;
+    public ?string $twoFactorMethod { get; set; }
+    public ?string $twoFactorRecoveryCode { get; set; }
+    public mixed $twoFactorSecretData { get; set; }
 }

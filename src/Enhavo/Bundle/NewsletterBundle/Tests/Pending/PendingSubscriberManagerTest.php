@@ -51,7 +51,7 @@ class PendingSubscriberManagerTest extends TestCase
         $manager->save($subscriber);
         $manager->save($subscriber, false);
 
-        $this->assertEquals('__TOKEN__', $subscriber->getConfirmationToken());
+        $this->assertEquals('__TOKEN__', $subscriber->confirmationToken);
     }
 
     public function testRemove()
@@ -119,18 +119,18 @@ class PendingSubscriberManagerTest extends TestCase
         $manager = $this->createInstance($dependencies);
         $date = new \DateTime();
         $subscriber = new Subscriber();
-        $subscriber->setEmail('create@enhavo.com');
-        $subscriber->setCreatedAt($date);
-        $subscriber->setSubscription('default');
+        $subscriber->email = 'create@enhavo.com';
+        $subscriber->createdAt = $date;
+        $subscriber->subscription = 'default';
 
         $pendingSubscriber = $manager->createFrom($subscriber);
-        $this->assertEquals('create@enhavo.com', $pendingSubscriber->getEmail());
-        $this->assertEquals($subscriber->getEmail(), $pendingSubscriber->getEmail());
-        $this->assertEquals('default', $pendingSubscriber->getSubscription());
-        $this->assertEquals($subscriber->getSubscription(), $pendingSubscriber->getSubscription());
-        $this->assertEquals($subscriber, $pendingSubscriber->getData());
-        $this->assertEquals($date, $pendingSubscriber->getCreatedAt());
-        $this->assertEquals($subscriber->getCreatedAt(), $pendingSubscriber->getCreatedAt());
+        $this->assertEquals('create@enhavo.com', $pendingSubscriber->email);
+        $this->assertEquals($subscriber->email, $pendingSubscriber->email);
+        $this->assertEquals('default', $pendingSubscriber->subscription);
+        $this->assertEquals($subscriber->subscription, $pendingSubscriber->subscription);
+        $this->assertEquals($subscriber, $pendingSubscriber->data);
+        $this->assertEquals($date, $pendingSubscriber->createdAt);
+        $this->assertEquals($subscriber->createdAt, $pendingSubscriber->createdAt);
         $this->assertEquals('create@enhavo.com', (string) $pendingSubscriber);
     }
 }

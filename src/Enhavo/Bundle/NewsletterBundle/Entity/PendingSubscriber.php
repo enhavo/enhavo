@@ -26,25 +26,24 @@ class PendingSubscriber
     /**
      * @var string
      */
-    private $email;
+    public $email;
 
     /**
      * @var \DateTime
      */
-    private $createdAt;
+    public $createdAt;
 
     /**
      * @var string
      */
-    private $confirmationToken;
+    public $confirmationToken;
 
     /**
      * @var string
      */
-    private $subscription;
+    public $subscription;
 
-    /** @var SubscriberInterface */
-    private $data;
+    public ?SubscriberInterface $data = null;
 
     /**
      * Get id
@@ -54,78 +53,6 @@ class PendingSubscriber
     public function getId()
     {
         return $this->id;
-    }
-
-    public function setEmail($email)
-    {
-        $this->email = $email;
-    }
-
-    /**
-     * Get email
-     *
-     * @return string
-     */
-    public function getEmail()
-    {
-        return $this->email;
-    }
-
-    public function setConfirmationToken($confirmationToken)
-    {
-        $this->confirmationToken = $confirmationToken;
-    }
-
-    /**
-     * Get token
-     *
-     * @return string
-     */
-    public function getConfirmationToken()
-    {
-        return $this->confirmationToken;
-    }
-
-    /**
-     * @return \DateTime
-     */
-    public function getCreatedAt()
-    {
-        return $this->createdAt;
-    }
-
-    /**
-     * @param \DateTime $createdAt
-     */
-    public function setCreatedAt($createdAt)
-    {
-        $this->createdAt = $createdAt;
-    }
-
-    /**
-     * @return string
-     */
-    public function getSubscription()
-    {
-        return $this->subscription;
-    }
-
-    /**
-     * @param string $subscription
-     */
-    public function setSubscription($subscription)
-    {
-        $this->subscription = $subscription;
-    }
-
-    public function getData(): SubscriberInterface
-    {
-        return $this->data;
-    }
-
-    public function setData(SubscriberInterface $data): void
-    {
-        $this->data = $data;
     }
 
     public function __toString()

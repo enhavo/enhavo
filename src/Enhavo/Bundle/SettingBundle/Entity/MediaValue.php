@@ -30,8 +30,7 @@ class MediaValue implements ValueAccessInterface
     /** @var FileInterface[]|Collection|null */
     private $files;
 
-    /** @var Setting|null */
-    private $setting;
+    public ?Setting $setting = null;
 
     public function __construct($multiple = false, ?Setting $setting = null)
     {
@@ -57,15 +56,5 @@ class MediaValue implements ValueAccessInterface
     public function getValue()
     {
         return $this->multiple ? $this->files : $this->file;
-    }
-
-    public function getSetting(): ?Setting
-    {
-        return $this->setting;
-    }
-
-    public function setSetting(?Setting $setting): void
-    {
-        $this->setting = $setting;
     }
 }

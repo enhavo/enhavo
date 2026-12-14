@@ -15,18 +15,5 @@ use Enhavo\Bundle\BlockBundle\Entity\AbstractBlock;
 
 class ContactBlock extends AbstractBlock
 {
-    /**
-     * @var string|null
-     */
-    private $key;
-
-    public function getKey(): ?string
-    {
-        return $this->key;
-    }
-
-    public function setKey(?string $key): void
-    {
-        $this->key = $key;
-    }
+    public ?string $key = null;
 }

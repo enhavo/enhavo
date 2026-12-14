@@ -83,15 +83,15 @@ class BlockManagerTest extends TestCase
 
         $childBlock = new BlockManagerTextBlock();
         $childNode = new Node();
-        $childNode->setName('text');
+        $childNode->name = 'text';
         $childNode->setBlock($childBlock);
-        $childNode->setType(NodeInterface::TYPE_BLOCK);
+        $childNode->type = NodeInterface::TYPE_BLOCK;
 
         $block = new BlockManagerTextBlock();
         $node = new Node();
-        $node->setName('text');
+        $node->name = 'text';
         $node->setBlock($block);
-        $node->setType(NodeInterface::TYPE_BLOCK);
+        $node->type = NodeInterface::TYPE_BLOCK;
         $node->addChild($childNode);
 
         $manager->createViewData($node);
@@ -99,12 +99,12 @@ class BlockManagerTest extends TestCase
         $this->assertEquals([
             'foo' => 'bar',
             'hello' => 'world',
-        ], $node->getViewData());
+        ], $node->viewData);
 
         $this->assertEquals([
             'foo' => 'bar',
             'hello' => 'world',
-        ], $node->getChildren()[0]->getViewData());
+        ], $node->getChildren()[0]->viewData);
     }
 }
 

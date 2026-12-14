@@ -33,7 +33,7 @@ class TenantAwareUrlColumnType extends UrlColumnType
 
         $url = $router->generate($resource, [], UrlGenerator::ABSOLUTE_PATH, $resolverType);
         if ($resource instanceof TenantAwareInterface) {
-            $domain = $tenantManager->getTenant($resource->getTenant())->getBaseUrl();
+            $domain = $tenantManager->getTenant($resource->tenant)->baseUrl;
         } else {
             $domain = $request->getHost();
         }

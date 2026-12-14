@@ -45,7 +45,7 @@ class VerificationConfirmEndpointType extends AbstractEndpointType
         }
 
         if ($this->isCsrfTokenValid('user-verification', $csrfToken)) {
-            if (!$user->isVerified()) {
+            if (!$user->verified) {
                 $this->userManager->requestVerification($user, $configuration);
             }
         } else {

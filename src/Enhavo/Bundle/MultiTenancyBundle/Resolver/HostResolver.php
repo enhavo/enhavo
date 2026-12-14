@@ -39,7 +39,7 @@ class HostResolver implements ResolverInterface
 
         $host = $request->getHost();
         foreach ($this->provider->getTenants() as $tenant) {
-            foreach ($tenant->getDomains() as $domain) {
+            foreach ($tenant->domains as $domain) {
                 if ($domain === $host) {
                     return $tenant;
                 }

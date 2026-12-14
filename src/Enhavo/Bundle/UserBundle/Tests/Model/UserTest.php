@@ -36,10 +36,10 @@ class UserTest extends TestCase
         $this->assertFalse($user->isSuperAdmin());
 
         $group = new Group();
-        $group->setName('_test');
+        $group->name = '_test';
         $user->addGroup($group);
         $this->assertContains($group, $user->getGroups());
-        $this->assertContains($group->getName(), $user->getGroupNames());
+        $this->assertContains($group->name, $user->getGroupNames());
         $user->removeGroup($group);
         $this->assertNotContains($group, $user->getGroups());
     }

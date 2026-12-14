@@ -77,11 +77,11 @@ class UserManager
         $this->updatePassword($user);
 
         if ($user instanceof ApiTokenAwareInterface) {
-            if ($user->getApiAccess() && null === $user->getApiToken()) {
+            if ($user->apiAccess && null === $user->apiToken) {
                 $this->updateApiToken($user, false);
-            } elseif (!$user->getApiAccess() && null !== $user->getApiToken()) {
-                $user->setApiToken(null);
-                $user->setApiTokenCreatedAt(null);
+            } elseif (!$user->apiAccess && null !== $user->apiToken) {
+                $user->apiToken = null;
+                $user->apiTokenCreatedAt = null;
             }
         }
 
@@ -93,8 +93,8 @@ class UserManager
     public function updateApiToken(UserInterface $user, $flush = true): string
     {
         $token = $this->tokenGenerator->generateToken(32);
-        $user->setApiToken($token);
-        $user->setApiTokenCreatedAt(new \DateTime());
+        $user->apiToken = $token;
+        $user->apiTokenCreatedAt = new \DateTime();
 
         if ($flush) {
             $this->em->flush();
@@ -110,7 +110,7 @@ class UserManager
 
     public function updateLoggedIn(UserInterface $user, $flush = true): void
     {
-        $user->setLastLogin(new \DateTime());
+        $user->lastLogin = new \DateTime();
 
         if ($flush) {
             $this->em->flush();
@@ -120,13 +120,13 @@ class UserManager
     private function enable(UserInterface $user): void
     {
         $user->setEnabled(true);
-        $user->setConfirmationToken(null);
+        $user->confirmationToken = null;
     }
 
     public function verify(UserInterface $user, $flush = true): void
     {
-        $user->setVerified(true);
-        $user->setConfirmationToken(null);
+        $user->verified = true;
+        $user->confirmationToken = null;
 
         if ($flush) {
             $this->em->flush();
@@ -135,10 +135,10 @@ class UserManager
 
     public function changePassword(UserInterface $user): void
     {
-        $user->setLastFailedLoginAttempt(null);
+        $user->lastFailedLoginAttempt = null;
         $user->setFailedLoginAttempts(0);
-        $user->setPasswordUpdatedAt(new \DateTime());
-        $user->setConfirmationToken(null);
+        $user->passwordUpdatedAt = new \DateTime();
+        $user->confirmationToken = null;
         $this->update($user);
         $event = new UserEvent($user);
         $this->eventDispatcher->dispatch($event, UserEvent::PASSWORD_CHANGED);
@@ -169,21 +169,21 @@ class UserManager
 
     private function hashPassword(UserInterface $user): void
     {
-        $plainPassword = $user->getPlainPassword();
+        $plainPassword = $user->plainPassword;
         if (0 === strlen($plainPassword)) {
             return;
         }
-        $hashedPassword = $this->userPasswordHasher->hashPassword($user, $user->getPlainPassword());
+        $hashedPassword = $this->userPasswordHasher->hashPassword($user, $user->plainPassword);
         $user->setPassword($hashedPassword);
         $user->eraseCredentials();
     }
 
     public function register(UserInterface $user, RegistrationRegisterConfiguration $configuration): void
     {
-        $user->setConfirmationToken($this->tokenGenerator->generateToken());
+        $user->confirmationToken = $this->tokenGenerator->generateToken();
 
         $user->setEnabled($configuration->isAutoEnabled());
-        $user->setVerified($configuration->isAutoVerified());
+        $user->verified = $configuration->isAutoVerified();
 
         $this->add($user);
 
@@ -198,7 +198,7 @@ class UserManager
         $message->setContext([
             'user' => $user,
             'confirmation_url' => $this->router->generate($configuration->getConfirmationRoute(), [
-                'token' => $user->getConfirmationToken(),
+                'token' => $user->confirmationToken,
             ], UrlGeneratorInterface::ABSOLUTE_URL),
             'configuration' => $configuration,
         ]);
@@ -241,8 +241,8 @@ class UserManager
 
     public function resetPassword(UserInterface $user, ResetPasswordRequestConfiguration $configuration): void
     {
-        $user->setConfirmationToken($this->tokenGenerator->generateToken());
-        $user->setPasswordRequestedAt(new \DateTime());
+        $user->confirmationToken = $this->tokenGenerator->generateToken();
+        $user->passwordRequestedAt = new \DateTime();
         $this->update($user);
         $event = new UserEvent($user);
         $this->eventDispatcher->dispatch($event, UserEvent::PASSWORD_RESET_REQUESTED);
@@ -258,7 +258,7 @@ class UserManager
         $message->setContext([
             'user' => $user,
             'confirmation_url' => $this->router->generate($configuration->getConfirmationRoute(), [
-                'token' => $user->getConfirmationToken(),
+                'token' => $user->confirmationToken,
             ], UrlGeneratorInterface::ABSOLUTE_URL),
         ]);
         $this->mailerManager->sendMessage($message);
@@ -266,7 +266,7 @@ class UserManager
 
     public function requestChangeEmail(UserInterface $user, ChangeEmailRequestConfiguration $configuration): void
     {
-        $user->setConfirmationToken($this->tokenGenerator->generateToken());
+        $user->confirmationToken = $this->tokenGenerator->generateToken();
         $this->update($user);
 
         if ($configuration->isMailEnabled()) {
@@ -280,7 +280,7 @@ class UserManager
         $message->setContext([
             'user' => $user,
             'confirmation_url' => $this->router->generate($configuration->getConfirmationRoute(), [
-                'token' => $user->getConfirmationToken(),
+                'token' => $user->confirmationToken,
             ], UrlGeneratorInterface::ABSOLUTE_URL),
             'configuration' => $configuration,
         ]);
@@ -289,9 +289,9 @@ class UserManager
 
     public function changeEmail(UserInterface $user, $newEmail, ChangeEmailConfirmConfiguration $configuration): void
     {
-        $user->setEmail($newEmail);
-        $user->setVerified(false);
-        $user->setConfirmationToken($this->tokenGenerator->generateToken());
+        $user->email = $newEmail;
+        $user->verified = false;
+        $user->confirmationToken = $this->tokenGenerator->generateToken();
         $this->update($user);
         $event = new UserEvent($user);
         $this->eventDispatcher->dispatch($event, UserEvent::EMAIl_CHANGED);
@@ -307,7 +307,7 @@ class UserManager
         $message->setContext([
             'user' => $user,
             'confirmation_url' => $this->router->generate($configuration->getConfirmationRoute(), [
-                'token' => $user->getConfirmationToken(),
+                'token' => $user->confirmationToken,
             ], UrlGeneratorInterface::ABSOLUTE_URL),
             'configuration' => $configuration,
         ]);
@@ -336,11 +336,11 @@ class UserManager
 
     public function requestVerification(UserInterface $user, VerificationRequestConfiguration $configuration): void
     {
-        if ($user->isVerified()) {
+        if ($user->verified) {
             return;
         }
 
-        $user->setConfirmationToken($this->tokenGenerator->generateToken());
+        $user->confirmationToken = $this->tokenGenerator->generateToken();
         $this->update($user);
 
         if ($configuration->isMailEnabled()) {
@@ -354,7 +354,7 @@ class UserManager
         $message->setContext([
             'user' => $user,
             'confirmation_url' => $this->router->generate($configuration->getConfirmationRoute(), [
-                'token' => $user->getConfirmationToken(),
+                'token' => $user->confirmationToken,
             ], UrlGeneratorInterface::ABSOLUTE_URL),
             'configuration' => $configuration,
         ]);
@@ -366,7 +366,7 @@ class UserManager
         $message = $this->mailerManager->createMessage();
         $message->setSubject($this->translator->trans($configuration->getMailSubject(), [], $configuration->getTranslationDomain()));
         $message->setTemplate($configuration->getMailTemplate());
-        $message->setTo($user->getEmail());
+        $message->setTo($user->email);
         $message->setFrom($configuration->getMailFrom() ?? $this->mailerManager->getDefaults()->getMailFrom());
         $message->setSenderName($this->translator->trans($configuration->getMailSenderName() ?? $this->mailerManager->getDefaults()->getMailSenderName(), [], $configuration->getTranslationDomain()));
         $message->setContentType($configuration->getMailContentType() ?? Message::CONTENT_TYPE_PLAIN);

@@ -4,7 +4,7 @@ A slug is a url friendly version of a text, e.g. `running-shoe-x`. Unlike a
 route, it's just a string property, that you can use in static routes like
 `/product/{slug}`.
 
-Implement the `Slugable` interface and add a `slug` property.
+Implement the `Slugable` interface and add a public `slug` property.
 
 ```php
 use Enhavo\Bundle\RoutingBundle\Model\Slugable;
@@ -13,17 +13,7 @@ use Enhavo\Bundle\RoutingBundle\Model\Slugable;
 class Product implements Slugable
 {
     #[ORM\Column(type: 'string', nullable: true, unique: true)]
-    private ?string $slug = null;
-
-    public function getSlug(): ?string
-    {
-        return $this->slug;
-    }
-
-    public function setSlug(?string $slug): void
-    {
-        $this->slug = $slug;
-    }
+    public ?string $slug = null;
 
     // ...
 }

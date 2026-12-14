@@ -102,7 +102,7 @@ class TemplateFileEndpointType extends AbstractEndpointType
             $targetPath .= '.'.$extension;
         }
 
-        $this->fs->dumpFile($targetPath, $format->getContent()->getContent());
+        $this->fs->dumpFile($targetPath, $format->content->getContent());
 
         return $targetPath;
     }

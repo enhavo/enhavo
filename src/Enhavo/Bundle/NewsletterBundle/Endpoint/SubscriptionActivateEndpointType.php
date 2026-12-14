@@ -40,7 +40,7 @@ class SubscriptionActivateEndpointType extends AbstractEndpointType
             throw new TokenExpiredException();
         }
 
-        $subscriber = $pendingSubscriber->getData();
+        $subscriber = $pendingSubscriber->data;
 
         $strategy->activateSubscriber($subscriber);
 

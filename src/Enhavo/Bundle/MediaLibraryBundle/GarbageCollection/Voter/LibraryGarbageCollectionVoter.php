@@ -19,7 +19,7 @@ class LibraryGarbageCollectionVoter implements GarbageCollectionVoterInterface
 {
     public function vote(FileInterface $file): string
     {
-        if ($file instanceof LibraryFileInterface && $file->getItem()) {
+        if ($file instanceof LibraryFileInterface && $file->item) {
             return self::VOTE_KEEP;
         }
 

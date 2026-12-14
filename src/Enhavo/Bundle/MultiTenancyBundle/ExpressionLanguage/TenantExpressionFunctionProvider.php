@@ -28,7 +28,7 @@ class TenantExpressionFunctionProvider implements ResourceExpressionFunctionProv
             new ExpressionFunction('tenant', function () {
                 return '$this->getTenant()';
             }, function () {
-                return $this->resolver->getTenant()->getKey();
+                return $this->resolver->getTenant()->key;
             }),
         ];
     }

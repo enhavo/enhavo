@@ -21,8 +21,7 @@ class Node implements NodeInterface
     /** @var int|null */
     private $id;
 
-    /** @var string|null */
-    private $name;
+    public ?string $name = null;
 
     /** @var Collection */
     private $children;
@@ -33,20 +32,15 @@ class Node implements NodeInterface
     /** @var SubjectInterface|null */
     private $subject;
 
-    /** @var int|null */
-    private $subjectId;
+    public ?int $subjectId = null;
 
-    /** @var string|null */
-    private $subjectClass;
+    public ?string $subjectClass = null;
 
-    /** @var Navigation|null */
-    private $navigation;
+    public ?Navigation $navigation = null;
 
-    /** @var int|null */
-    private $position;
+    public ?int $position = null;
 
-    /** @var string|null */
-    private $label;
+    public ?string $label = null;
 
     /**
      * Constructor
@@ -152,61 +146,6 @@ class Node implements NodeInterface
     }
 
     /**
-     * @return Navigation
-     */
-    public function getNavigation()
-    {
-        return $this->navigation;
-    }
-
-    public function setNavigation(?Navigation $navigation = null)
-    {
-        $this->navigation = $navigation;
-    }
-
-    /**
-     * @return int
-     */
-    public function getPosition()
-    {
-        return $this->position;
-    }
-
-    /**
-     * @param int $position
-     */
-    public function setPosition($position)
-    {
-        $this->position = $position;
-    }
-
-    /**
-     * @return string
-     */
-    public function getLabel()
-    {
-        return $this->label;
-    }
-
-    /**
-     * @param string $label
-     */
-    public function setLabel($label)
-    {
-        $this->label = $label;
-    }
-
-    public function getName(): ?string
-    {
-        return $this->name;
-    }
-
-    public function setName(?string $name): void
-    {
-        $this->name = $name;
-    }
-
-    /**
      * @return object|null
      */
     public function getSubject(): ?SubjectInterface
@@ -221,25 +160,5 @@ class Node implements NodeInterface
         }
         $this->subject = $subject;
         $this->subject->setNode($this);
-    }
-
-    public function getSubjectId(): ?int
-    {
-        return $this->subjectId;
-    }
-
-    public function setSubjectId(?int $subjectId): void
-    {
-        $this->subjectId = $subjectId;
-    }
-
-    public function getSubjectClass(): ?string
-    {
-        return $this->subjectClass;
-    }
-
-    public function setSubjectClass(?string $subjectClass): void
-    {
-        $this->subjectClass = $subjectClass;
     }
 }

@@ -42,7 +42,7 @@ class TemplateController extends AbstractController
      */
     public function showResourceAction($contentDocument, Request $request)
     {
-        $template = $this->templateManager->getTemplate($contentDocument->getCode());
+        $template = $this->templateManager->getTemplate($contentDocument->code);
         $resource = $this->templateManager->getResource($template, $request);
 
         if (empty($resource)) {

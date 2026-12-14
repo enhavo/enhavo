@@ -34,7 +34,7 @@ class TermFactory extends Factory
     {
         /** @var TermInterface $term */
         $term = $this->createNew();
-        $term->setTaxonomy($this->getTaxonomyByName($taxonomy));
+        $term->taxonomy = $this->getTaxonomyByName($taxonomy);
 
         return $term;
     }

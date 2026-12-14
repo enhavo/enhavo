@@ -52,7 +52,7 @@ class CreateDummyFileNotFoundHandler implements FileNotFoundHandlerInterface
             }
         }
 
-        $file->setContent($content);
+        $file->content = $content;
     }
 
     public function handleDelete(FormatInterface|FileInterface $file, StorageInterface $storage, FileNotFoundException $exception, array $parameters = []): void
@@ -82,7 +82,7 @@ class CreateDummyFileNotFoundHandler implements FileNotFoundHandlerInterface
 
         $image->paste($box, new Point(150, 150));
 
-        $path = $this->getSavePath($file->getChecksum(), $parameters);
+        $path = $this->getSavePath($file->checksum, $parameters);
         $this->filesystem->dumpFile($path, '');
         $image->save($path, [
             'format' => 'jpg',
@@ -93,17 +93,17 @@ class CreateDummyFileNotFoundHandler implements FileNotFoundHandlerInterface
 
     private function isImage(FileInterface|FormatInterface $file): bool
     {
-        return 'image' == strtolower(substr($file->getMimeType(), 0, 5));
+        return 'image' == strtolower(substr($file->mimeType, 0, 5));
     }
 
     private function isPdf(FileInterface|FormatInterface $file): bool
     {
-        return 'application/pdf' === $file->getMimeType();
+        return 'application/pdf' === $file->mimeType;
     }
 
     private function createPdf(FileInterface|FormatInterface $file, array $parameters)
     {
-        $path = $this->getSavePath($file->getChecksum(), $parameters);
+        $path = $this->getSavePath($file->checksum, $parameters);
 
         // Empty PDF
         $this->filesystem->dumpFile($path, base64_decode(
@@ -135,7 +135,7 @@ class CreateDummyFileNotFoundHandler implements FileNotFoundHandlerInterface
 
     private function createBlankFile(FileInterface|FormatInterface $file, array $parameters): ContentInterface
     {
-        $path = $this->getSavePath($file->getChecksum(), $parameters);
+        $path = $this->getSavePath($file->checksum, $parameters);
         $this->filesystem->dumpFile($path, '');
 
         return new PathContent($path);
@@ -147,7 +147,7 @@ class CreateDummyFileNotFoundHandler implements FileNotFoundHandlerInterface
             return null;
         }
 
-        $path = $this->getSavePath($file->getChecksum(), $parameters);
+        $path = $this->getSavePath($file->checksum, $parameters);
         if ($this->filesystem->exists($path)) {
             return new PathContent($path);
         }

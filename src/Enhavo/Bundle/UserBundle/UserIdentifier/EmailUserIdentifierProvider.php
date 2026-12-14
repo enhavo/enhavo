@@ -19,7 +19,7 @@ class EmailUserIdentifierProvider implements UserIdentifierProviderInterface
     public function getUserIdentifier(UserInterface $user): string
     {
         if ($user instanceof \Enhavo\Bundle\UserBundle\Model\UserInterface) {
-            return $user->getEmail();
+            return $user->email;
         }
 
         throw new UserIdentifierException(sprintf('Type "%s" not supported', get_class($user)));

@@ -25,14 +25,14 @@ class AdminUrlGenerator implements UrlGeneratorInterface
     public function generate(FileInterface $file, $referenceType = SymfonyUrlGenerator::ABSOLUTE_PATH): string
     {
         return $this->router->generate('enhavo_media_admin_api_file', [
-            'token' => $file->getToken(),
+            'token' => $file->token,
         ], $referenceType);
     }
 
     public function generateFormat(FileInterface $file, string $format, $referenceType = SymfonyUrlGenerator::ABSOLUTE_PATH): string
     {
         return $this->router->generate('enhavo_media_admin_api_file_format', [
-            'token' => $file->getToken(),
+            'token' => $file->token,
             'format' => $format,
         ], $referenceType);
     }

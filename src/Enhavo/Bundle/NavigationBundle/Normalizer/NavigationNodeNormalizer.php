@@ -37,7 +37,7 @@ class NavigationNodeNormalizer extends AbstractDataNormalizer
         /* @var NodeInterface $object */
         $data->set('active', $this->navigationManager->isActive($object));
 
-        $item = $this->itemManager->getNavItem($object->getName());
+        $item = $this->itemManager->getNavItem($object->name);
         $data->set('template', $this->resolveTemplate($item->getTemplate()));
         $data->set('component', $item->getComponent());
     }

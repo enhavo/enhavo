@@ -29,25 +29,13 @@ class Thread implements ThreadInterface
      */
     private $comments;
 
-    /**
-     * @var bool
-     */
-    private $enable = true;
+    public bool $enable = true;
 
-    /**
-     * @var CommentSubjectInterface
-     */
-    private $subject;
+    public ?CommentSubjectInterface $subject = null;
 
-    /**
-     * @var string|null
-     */
-    private $subjectClass;
+    public ?string $subjectClass = null;
 
-    /**
-     * @var int|null
-     */
-    private $subjectId;
+    public ?int $subjectId = null;
 
     /**
      * Thread constructor.
@@ -68,13 +56,13 @@ class Thread implements ThreadInterface
 
     public function addComment(CommentInterface $comment)
     {
-        $comment->setThread($this);
+        $comment->thread = $this;
         $this->comments[] = $comment;
     }
 
     public function removeComment(CommentInterface $comment)
     {
-        $comment->setThread(null);
+        $comment->thread = null;
         $this->comments->removeElement($comment);
     }
 
@@ -84,45 +72,5 @@ class Thread implements ThreadInterface
     public function getComments(): Collection
     {
         return $this->comments;
-    }
-
-    public function isEnable(): bool
-    {
-        return $this->enable;
-    }
-
-    public function setEnable(bool $enable): void
-    {
-        $this->enable = $enable;
-    }
-
-    public function getSubject(): ?CommentSubjectInterface
-    {
-        return $this->subject;
-    }
-
-    public function setSubject(?CommentSubjectInterface $subject): void
-    {
-        $this->subject = $subject;
-    }
-
-    public function getSubjectClass(): ?string
-    {
-        return $this->subjectClass;
-    }
-
-    public function setSubjectClass(?string $subjectClass): void
-    {
-        $this->subjectClass = $subjectClass;
-    }
-
-    public function getSubjectId(): ?int
-    {
-        return $this->subjectId;
-    }
-
-    public function setSubjectId(?int $subjectId): void
-    {
-        $this->subjectId = $subjectId;
     }
 }

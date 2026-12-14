@@ -11,8 +11,8 @@
 
 namespace Enhavo\Bundle\MediaBundle\Tests\Cache;
 
+use Enhavo\Bundle\MediaBundle\Entity\File;
 use Enhavo\Bundle\MediaBundle\Cache\HttpCache;
-use Enhavo\Bundle\MediaBundle\Model\FileInterface;
 use Enhavo\Bundle\MediaBundle\Routing\UrlGeneratorInterface;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
@@ -82,7 +82,7 @@ class HttpCacheTest extends TestCase
 
         $dependencies->requestStack->method('getMainRequest')->willReturn($request);
 
-        $file = $this->getMockBuilder(FileInterface::class)->getMock();
+        $file = $this->getMockBuilder(File::class)->getMock();
         $instance->invalid($file, 'format');
 
         $this->expectNotToPerformAssertions();

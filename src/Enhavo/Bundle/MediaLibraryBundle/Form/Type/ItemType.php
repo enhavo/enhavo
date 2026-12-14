@@ -63,8 +63,8 @@ class ItemType extends AbstractType
             $data = $event->getData();
             $urlValue = '';
 
-            if ($data && $data->getFile() && $data->getFile() instanceof FileInterface) {
-                $urlValue = $this->themeUrlGenerator->generate($data->getFile());
+            if ($data && $data->file && $data->file instanceof FileInterface) {
+                $urlValue = $this->themeUrlGenerator->generate($data->file);
             }
 
             $form->add('url', TextType::class, [

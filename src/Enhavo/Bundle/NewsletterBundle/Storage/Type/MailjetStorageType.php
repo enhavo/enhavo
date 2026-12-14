@@ -64,7 +64,7 @@ class MailjetStorageType extends AbstractStorageType
             $this->client->gdprDelete($subscriber, $options['client_key'], $options['client_secret']);
         } else {
             foreach ($groups as $group) {
-                if (!$this->client->exists($subscriber->getConfirmationToken(), $group)) {
+                if (!$this->client->exists($subscriber->confirmationToken, $group)) {
                     continue;
                 }
                 $this->client->removeFromGroup($subscriber, $group);
@@ -76,11 +76,11 @@ class MailjetStorageType extends AbstractStorageType
     {
         $this->client->init($options['client_key'], $options['client_secret']);
 
-        $response = $this->client->getSubscriber($subscriber->getEmail() ?? $subscriber->getConfirmationToken());
+        $response = $this->client->getSubscriber($subscriber->email ?? $subscriber->confirmationToken);
 
         if ($response) {
-            $subscriber->setEmail($response['Email']);
-            $subscriber->setConfirmationToken($response['ID']);
+            $subscriber->email = $response['Email'];
+            $subscriber->confirmationToken = $response['ID'];
         } else {
             throw new NotFoundHttpException('No Subscriber found');
         }
@@ -98,7 +98,7 @@ class MailjetStorageType extends AbstractStorageType
         // subscriber has to be in ALL given groups to return true
         $groups = $this->mapGroups($subscriber, $options['groups']);
         foreach ($groups as $group) {
-            if ($this->client->exists($subscriber->getEmail(), $group)) {
+            if ($this->client->exists($subscriber->email, $group)) {
                 return true;
             }
         }
@@ -125,7 +125,7 @@ class MailjetStorageType extends AbstractStorageType
             $groups = [];
 
             foreach ($groupsValues as $groupsValue) {
-                $groups[] = $groupsValue->getCode();
+                $groups[] = $groupsValue->code;
             }
         }
 

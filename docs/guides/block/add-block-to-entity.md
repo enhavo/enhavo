@@ -27,9 +27,9 @@ class Product
     {
         $this->content = $content;
         if ($content) {
-            $content->setType(NodeInterface::TYPE_ROOT);
-            $content->setProperty('content');
-            $content->setResource($this);
+            $content->type = NodeInterface::TYPE_ROOT;
+            $content->property = 'content';
+            $content->resource = $this;
         }
     }
 

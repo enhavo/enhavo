@@ -20,10 +20,9 @@ class Link implements SubjectInterface
     private $id;
 
     /** @var string */
-    private $link;
+    public $link;
 
-    /** @var string|null */
-    private $target;
+    public ?string $target = null;
 
     /** @var Node|null */
     private $node;
@@ -34,32 +33,6 @@ class Link implements SubjectInterface
     public function getId()
     {
         return $this->id;
-    }
-
-    /**
-     * @return string
-     */
-    public function getLink()
-    {
-        return $this->link;
-    }
-
-    /**
-     * @param string $link
-     */
-    public function setLink($link)
-    {
-        $this->link = $link;
-    }
-
-    public function getTarget(): ?string
-    {
-        return $this->target;
-    }
-
-    public function setTarget(?string $target): void
-    {
-        $this->target = $target;
     }
 
     public function getNode(): ?NodeInterface

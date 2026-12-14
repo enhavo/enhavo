@@ -35,6 +35,7 @@ class SubscriptionAddEndpointTypeTest extends TestCase
     {
         $dependencies = new SubscriptionAddEndpointTypeDependencies();
         $dependencies->subscriptionManager = $this->getMockBuilder(SubscriptionManager::class)->disableOriginalConstructor()->getMock();
+        $dependencies->subscriptionManager->method('createModel')->willReturn(new Subscriber());
         $dependencies->translator = $this->getMockBuilder(TranslatorInterface::class)->disableOriginalConstructor()->getMock();
         $dependencies->vueForm = $this->getMockBuilder(VueForm::class)->disableOriginalConstructor()->getMock();
 

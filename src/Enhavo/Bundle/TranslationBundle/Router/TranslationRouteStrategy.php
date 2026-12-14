@@ -32,7 +32,7 @@ class TranslationRouteStrategy extends AbstractStrategy
     public function generate($resource, $parameters = [], $referenceType = UrlGeneratorInterface::ABSOLUTE_PATH, $options = []): string
     {
         if (!$this->accessControl->isAccess()) {
-            return $this->router->generate($resource->getRoute()->getName(), $parameters, $referenceType);
+            return $this->router->generate($resource->route->getName(), $parameters, $referenceType);
         }
 
         $locale = $this->localeResolver->resolve();
@@ -44,7 +44,7 @@ class TranslationRouteStrategy extends AbstractStrategy
             return $this->router->generate($value->getName(), $parameters, $referenceType);
         }
 
-        return $this->router->generate($resource->getRoute()->getName(), $parameters, $referenceType);
+        return $this->router->generate($resource->route->getName(), $parameters, $referenceType);
     }
 
     public function getType()

@@ -26,10 +26,9 @@ class Node implements NodeInterface, CustomNameInterface
     /** @var int */
     private $id;
 
-    private string $uuid;
+    public string $uuid;
 
-    /** @var int */
-    private $position;
+    public ?int $position = null;
 
     /** @var NodeInterface */
     private $parent;
@@ -37,35 +36,26 @@ class Node implements NodeInterface, CustomNameInterface
     /** @var NodeInterface[]|Collection */
     private $children;
 
-    /** @var string */
-    private $name;
+    public ?string $name = null;
 
     /** @var BlockInterface */
     private $block;
 
-    /** @var int */
-    private $blockId;
+    public ?int $blockId = null;
 
-    /** @var string */
-    private $blockClass;
+    public ?string $blockClass = null;
 
-    /** @var array */
-    private $viewData;
+    public ?array $viewData = null;
 
-    /** @var string */
-    private $property;
+    public ?string $property = null;
 
-    /** @var object */
-    private $resource;
+    public ?object $resource = null;
 
-    /** @var bool */
-    private $enable;
+    public ?bool $enable = null;
 
-    /** @var string */
-    private $type;
+    public ?string $type = null;
 
-    /** @var string */
-    private $template;
+    public ?string $template = null;
 
     public function __construct()
     {
@@ -83,16 +73,6 @@ class Node implements NodeInterface, CustomNameInterface
         return $this->id;
     }
 
-    public function getUuid(): ?string
-    {
-        return $this->uuid;
-    }
-
-    public function setUuid(?string $uuid): void
-    {
-        $this->uuid = $uuid;
-    }
-
     /**
      * Set container
      *
@@ -104,8 +84,8 @@ class Node implements NodeInterface, CustomNameInterface
 
         if (null === $parent) {
             $this->setBlock(null);
-            $this->setBlockId(null);
-            $this->setBlockClass(null);
+            $this->blockId = null;
+            $this->blockClass = null;
         }
 
         return $this;
@@ -114,32 +94,6 @@ class Node implements NodeInterface, CustomNameInterface
     public function getParent(): ?NodeInterface
     {
         return $this->parent;
-    }
-
-    /**
-     * @return string
-     */
-    public function getName()
-    {
-        return $this->name;
-    }
-
-    /**
-     * @param string $name
-     */
-    public function setName($name)
-    {
-        $this->name = $name;
-    }
-
-    public function getTemplate(): ?string
-    {
-        return $this->template;
-    }
-
-    public function setTemplate(?string $template): void
-    {
-        $this->template = $template;
     }
 
     public function getBlock(): ?BlockInterface
@@ -154,47 +108,11 @@ class Node implements NodeInterface, CustomNameInterface
         }
 
         if ($block) {
-            $this->setType(NodeInterface::TYPE_BLOCK);
+            $this->type = NodeInterface::TYPE_BLOCK;
             $block->setNode($this);
         }
 
         $this->block = $block;
-    }
-
-    public function getBlockId(): ?int
-    {
-        return $this->blockId;
-    }
-
-    public function setBlockId(?int $blockId = null): void
-    {
-        $this->blockId = $blockId;
-    }
-
-    public function getBlockClass(): ?string
-    {
-        return $this->blockClass;
-    }
-
-    public function setBlockClass(?string $blockClass = null): void
-    {
-        $this->blockClass = $blockClass;
-    }
-
-    /**
-     * @return int
-     */
-    public function getPosition()
-    {
-        return $this->position;
-    }
-
-    /**
-     * @param int $position
-     */
-    public function setPosition($position)
-    {
-        $this->position = $position;
     }
 
     /**
@@ -215,62 +133,6 @@ class Node implements NodeInterface, CustomNameInterface
     {
         $this->children->removeElement($child);
         $child->setParent(null);
-    }
-
-    public function getViewData(): ?array
-    {
-        return $this->viewData;
-    }
-
-    public function setViewData(?array $viewData): void
-    {
-        $this->viewData = $viewData;
-    }
-
-    public function getProperty(): string
-    {
-        return $this->property;
-    }
-
-    public function setProperty(string $property): void
-    {
-        $this->property = $property;
-    }
-
-    /**
-     * @return object
-     */
-    public function getResource()
-    {
-        return $this->resource;
-    }
-
-    /**
-     * @param object $resource
-     */
-    public function setResource($resource): void
-    {
-        $this->resource = $resource;
-    }
-
-    public function isEnable(): ?bool
-    {
-        return $this->enable;
-    }
-
-    public function setEnable(?bool $enable): void
-    {
-        $this->enable = $enable;
-    }
-
-    public function getType(): ?string
-    {
-        return $this->type;
-    }
-
-    public function setType(?string $type): void
-    {
-        $this->type = $type;
     }
 
     /**

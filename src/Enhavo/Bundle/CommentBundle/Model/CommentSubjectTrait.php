@@ -32,6 +32,6 @@ trait CommentSubjectTrait
     public function setThread(?ThreadInterface $thread)
     {
         $this->thread = $thread;
-        $this->thread->setSubject($this);
+        $this->thread->subject = $this;
     }
 }
