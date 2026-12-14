@@ -25,6 +25,8 @@ if ('/oauth/token.php' === $path) {
     require __DIR__.'/error-404.php';
 } elseif ('/server/error-403' === $path) {
     require __DIR__.'/error-403.php';
+} elseif (str_starts_with($path, '/v3/groups.json/')) {
+    require __DIR__.'/receivers.php';
 } else {
     header('HTTP/1.1 404 Not Found');
 }

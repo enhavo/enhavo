@@ -9,32 +9,34 @@
  * file that was distributed with this source code.
  */
 
-namespace Enhavo\Component\Mailjet;
+namespace Enhavo\Component\Mailjet\Client;
 
 use Enhavo\Component\Mailjet\Exception\RequestException;
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
-use Symfony\Component\HttpClient\HttpClient;
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
 use Symfony\Contracts\HttpClient\Exception\HttpExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-class ApiManager implements ApiManagerInterface
+class MailjetClient
 {
     public const API_ENDPOINT = 'https://api.mailjet.com/';
 
-    private readonly HttpClientInterface $client;
+    public const LIST_ACTION_ADD_FORCE = 'addforce';
+    public const LIST_ACTION_ADD_NO_FORCE = 'addnoforce';
+    public const LIST_ACTION_REMOVE = 'remove';
+    public const LIST_ACTION_UNSUBSCRIBE = 'unsub';
+
     private readonly LoggerInterface $logger;
     private readonly string $endpoint;
 
     public function __construct(
+        private readonly HttpClientInterface $client,
         private readonly string $apiKey,
         private readonly string $apiSecret,
-        ?HttpClientInterface $client = null,
         ?LoggerInterface $logger = null,
         ?string $endpoint = null,
     ) {
-        $this->client = $client ?? HttpClient::create();
         $this->logger = $logger ?? new NullLogger();
         $this->endpoint = rtrim($endpoint ?? self::API_ENDPOINT, '/').'/';
     }

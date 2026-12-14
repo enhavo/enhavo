@@ -2,18 +2,19 @@ services:
     Enhavo\Bundle\NewsletterBundle\Client\CleverReachClient:
         arguments:
             - '@event_dispatcher'
-            - 'Enhavo\Component\CleverReach\Http\SymfonyAdapter'
+            - '@http_client'
+            - '@?logger'
 
     Enhavo\Bundle\NewsletterBundle\Client\MailChimpClient:
         arguments:
             - '@event_dispatcher'
-            - '@?http_client'
+            - '@http_client'
             - '@?logger'
 
     Enhavo\Bundle\NewsletterBundle\Client\MailjetClient:
         arguments:
             - '@event_dispatcher'
-            - '@?http_client'
+            - '@http_client'
             - '@?logger'
 
     Enhavo\Bundle\NewsletterBundle\Validator\Constraints\SubscriberExistsValidator:

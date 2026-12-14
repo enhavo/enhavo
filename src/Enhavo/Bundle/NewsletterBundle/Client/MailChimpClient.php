@@ -13,8 +13,7 @@ namespace Enhavo\Bundle\NewsletterBundle\Client;
 
 use Enhavo\Bundle\NewsletterBundle\Event\StorageEvent;
 use Enhavo\Bundle\NewsletterBundle\Model\SubscriberInterface;
-use Enhavo\Component\Mailchimp\ApiManager;
-use Enhavo\Component\Mailchimp\ApiManagerInterface;
+use Enhavo\Component\Mailchimp\Client\MailchimpClient as ApiClient;
 use Enhavo\Component\Mailchimp\Exception\RequestException;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
@@ -23,13 +22,13 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 class MailChimpClient
 {
-    private ?ApiManagerInterface $apiManager = null;
+    private ?ApiClient $apiClient = null;
 
     private array $bodyParameters = [];
 
     public function __construct(
         private readonly EventDispatcherInterface $eventDispatcher,
-        private readonly ?HttpClientInterface $httpClient = null,
+        private readonly HttpClientInterface $httpClient,
         private readonly ?LoggerInterface $logger = null,
     ) {
     }
@@ -39,16 +38,16 @@ class MailChimpClient
      */
     public function init(string $serverPrefix, string $apiKey, array $bodyParameters)
     {
-        if (null === $this->apiManager) {
+        if (null === $this->apiClient) {
             $this->bodyParameters = $bodyParameters;
-            $this->apiManager = $this->createApiManager($serverPrefix, $apiKey);
-            $this->apiManager->ping();
+            $this->apiClient = $this->createApiClient($serverPrefix, $apiKey);
+            $this->apiClient->ping();
         }
     }
 
-    protected function createApiManager(string $serverPrefix, string $apiKey): ApiManagerInterface
+    protected function createApiClient(string $serverPrefix, string $apiKey): ApiClient
     {
-        return new ApiManager($apiKey, $serverPrefix, $this->httpClient, $this->logger);
+        return new ApiClient($this->httpClient, $apiKey, $serverPrefix, $this->logger);
     }
 
     /**
@@ -60,7 +59,7 @@ class MailChimpClient
 
         $event = new StorageEvent(StorageEvent::EVENT_MAILCHIMP_PRE_STORE, $subscriber, []);
         $this->eventDispatcher->dispatch($event);
-        $this->apiManager->setListMember($groupId, $subscriber->email, [
+        $this->apiClient->setListMember($groupId, $subscriber->email, [
             'email_address' => $subscriber->email,
             'status_if_new' => 'subscribed',
         ]);
@@ -71,7 +70,7 @@ class MailChimpClient
      */
     public function exists($email, string $groupId): bool
     {
-        return null !== $this->apiManager->getListMember($groupId, $email);
+        return null !== $this->apiClient->getListMember($groupId, $email);
     }
 
     private function createBodyParameters(SubscriberInterface $subscriber, array $bodyParameters)

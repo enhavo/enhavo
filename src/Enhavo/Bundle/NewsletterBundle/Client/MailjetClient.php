@@ -14,8 +14,7 @@ namespace Enhavo\Bundle\NewsletterBundle\Client;
 use Enhavo\Bundle\NewsletterBundle\Event\StorageEvent;
 use Enhavo\Bundle\NewsletterBundle\Exception\InsertException;
 use Enhavo\Bundle\NewsletterBundle\Model\SubscriberInterface;
-use Enhavo\Component\Mailjet\ApiManager;
-use Enhavo\Component\Mailjet\ApiManagerInterface;
+use Enhavo\Component\Mailjet\Client\MailjetClient as ApiClient;
 use Enhavo\Component\Mailjet\Exception\RequestException;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
@@ -23,25 +22,25 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 class MailjetClient
 {
-    private ?ApiManagerInterface $apiManager = null;
+    private ?ApiClient $apiClient = null;
 
     public function __construct(
         private readonly EventDispatcherInterface $eventDispatcher,
-        private readonly ?HttpClientInterface $httpClient = null,
+        private readonly HttpClientInterface $httpClient,
         private readonly ?LoggerInterface $logger = null,
     ) {
     }
 
     public function init(string $clientKey, string $clientSecret)
     {
-        if (null === $this->apiManager) {
-            $this->apiManager = $this->createApiManager($clientKey, $clientSecret);
+        if (null === $this->apiClient) {
+            $this->apiClient = $this->createApiClient($clientKey, $clientSecret);
         }
     }
 
-    protected function createApiManager(string $clientKey, string $clientSecret): ApiManagerInterface
+    protected function createApiClient(string $clientKey, string $clientSecret): ApiClient
     {
-        return new ApiManager($clientKey, $clientSecret, $this->httpClient, $this->logger);
+        return new ApiClient($this->httpClient, $clientKey, $clientSecret, $this->logger);
     }
 
     /**
@@ -53,7 +52,7 @@ class MailjetClient
         $this->eventDispatcher->dispatch($event);
 
         try {
-            $contact = $this->apiManager->createContact($subscriber->email);
+            $contact = $this->apiClient->createContact($subscriber->email);
         } catch (RequestException $exception) {
             throw new InsertException(sprintf('Insertion of contact "%s" failed.', $subscriber->email), 0, $exception);
         }
@@ -72,7 +71,7 @@ class MailjetClient
         $subscriberArray = $this->getSubscriber($subscriber->confirmationToken);
 
         try {
-            $this->apiManager->addContactToList($subscriberArray['ID'], $groupId);
+            $this->apiClient->addContactToList($subscriberArray['ID'], $groupId);
         } catch (RequestException) {
             return false;
         }
@@ -85,7 +84,7 @@ class MailjetClient
         $subscriberArray = $this->getSubscriber($subscriber->confirmationToken);
 
         try {
-            $this->apiManager->removeContactFromList($subscriberArray['ID'], $groupId);
+            $this->apiClient->removeContactFromList($subscriberArray['ID'], $groupId);
         } catch (RequestException) {
             return false;
         }
@@ -98,7 +97,7 @@ class MailjetClient
      */
     public function getSubscriber($id): ?array
     {
-        $contact = $this->apiManager->getContact($id);
+        $contact = $this->apiClient->getContact($id);
 
         if (null !== $contact && ($contact['ID'] == $id || $contact['Email'] == $id)) {
             return $contact;
@@ -123,7 +122,7 @@ class MailjetClient
         $subscriberArray = $this->getSubscriber($subscriber->confirmationToken);
 
         try {
-            $this->apiManager->deleteContact($subscriberArray['ID']);
+            $this->apiClient->deleteContact($subscriberArray['ID']);
         } catch (RequestException) {
             return false;
         }

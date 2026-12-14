@@ -18,14 +18,15 @@ use Enhavo\Bundle\NewsletterBundle\Exception\NotFoundException;
 use Enhavo\Bundle\NewsletterBundle\Exception\RemoveException;
 use Enhavo\Bundle\NewsletterBundle\Exception\UpdateException;
 use Enhavo\Bundle\NewsletterBundle\Model\SubscriberInterface;
-use Enhavo\Component\CleverReach\ApiManager;
+use Enhavo\Component\CleverReach\Client\CleverReachClient as ApiClient;
+use Psr\Log\LoggerInterface;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\PropertyAccess\PropertyAccessor;
+use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 class CleverReachClient
 {
-    /** @var ApiManager */
-    private $apiManager;
+    private ?ApiClient $apiClient = null;
 
     /** @var array */
     private $attributes;
@@ -36,19 +37,11 @@ class CleverReachClient
     /** @var bool */
     private $initialized = false;
 
-    /** @var EventDispatcherInterface */
-    private $eventDispatcher;
-
-    /** @var string */
-    private $adapterClass;
-
-    /**
-     * CleverReachClient constructor.
-     */
-    public function __construct(EventDispatcherInterface $eventDispatcher, string $adapterClass)
-    {
-        $this->eventDispatcher = $eventDispatcher;
-        $this->adapterClass = $adapterClass;
+    public function __construct(
+        private readonly EventDispatcherInterface $eventDispatcher,
+        private readonly HttpClientInterface $httpClient,
+        private readonly ?LoggerInterface $logger = null,
+    ) {
     }
 
     public function init(string $clientId, string $clientSecret, array $attributes, array $globalAttributes)
@@ -57,11 +50,15 @@ class CleverReachClient
             $this->attributes = $attributes;
             $this->globalAttributes = $globalAttributes;
 
-            $adapter = new $this->adapterClass();
-            $adapter->authorize($clientId, $clientSecret);
-            $this->apiManager = new ApiManager($adapter);
+            $this->apiClient = $this->createApiClient();
+            $this->apiClient->authorize($clientId, $clientSecret);
             $this->initialized = true;
         }
+    }
+
+    protected function createApiClient(): ApiClient
+    {
+        return new ApiClient($this->httpClient, $this->logger);
     }
 
     /**
@@ -82,7 +79,7 @@ class CleverReachClient
         $attributes = $data['attributes'];
         $globalAttributes = $data['global_attributes'];
 
-        $response = $this->getApiManager()->createSubscriber(
+        $response = $this->getApiClient()->createSubscriber(
             $subscriber->email,
             intval($groupId),
             true,
@@ -113,7 +110,7 @@ class CleverReachClient
         $attributes = $data['attributes'];
         $globalAttributes = $data['global_attributes'];
 
-        $response = $this->getApiManager()->updateSubscriber(
+        $response = $this->getApiClient()->updateSubscriber(
             $subscriber->email,
             intval($groupId),
             $attributes,
@@ -130,7 +127,7 @@ class CleverReachClient
      */
     public function activateSubscriber(SubscriberInterface $subscriber, $groupId)
     {
-        $response = $this->getApiManager()->activateSubscriber($subscriber->email, intval($groupId));
+        $response = $this->getApiClient()->activateSubscriber($subscriber->email, intval($groupId));
 
         if (true !== $response) {
             throw new ActivateException(sprintf('Activation in group "%s" failed.', $groupId));
@@ -142,7 +139,7 @@ class CleverReachClient
      */
     public function removeSubscriber(SubscriberInterface $subscriber, $groupId)
     {
-        $response = $this->getApiManager()->deleteSubscriber(
+        $response = $this->getApiClient()->deleteSubscriber(
             $subscriber->email,
             intval($groupId)
         );
@@ -154,7 +151,7 @@ class CleverReachClient
 
     public function getSubscriber(string $email)
     {
-        $response = $this->getApiManager()->getSubscriber($email);
+        $response = $this->getApiClient()->getSubscriber($email);
 
         if (isset($response['error'])) {
             throw new NotFoundException(sprintf('No user found with e-mail "%s"', $email));
@@ -168,7 +165,7 @@ class CleverReachClient
      */
     public function exists($eMail, $groupId)
     {
-        $response = $this->getApiManager()->getSubscriber($eMail, intval($groupId));
+        $response = $this->getApiClient()->getSubscriber($eMail, intval($groupId));
 
         if (isset($response['id'])) {
             return true;
@@ -179,12 +176,12 @@ class CleverReachClient
 
     public function getGroup($groupId)
     {
-        return $this->getApiManager()->getGroup(intval($groupId));
+        return $this->getApiClient()->getGroup(intval($groupId));
     }
 
     public function getGroups()
     {
-        return $this->getApiManager()->getGroups();
+        return $this->getApiClient()->getGroups();
     }
 
     private function createAttributes(SubscriberInterface $subscriber, array $attributes)
@@ -213,8 +210,8 @@ class CleverReachClient
         return $data;
     }
 
-    protected function getApiManager(): ApiManager
+    protected function getApiClient(): ApiClient
     {
-        return $this->apiManager;
+        return $this->apiClient;
     }
 }

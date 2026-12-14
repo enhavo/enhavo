@@ -15,29 +15,31 @@ composer require enhavo/mailjet
 
 ## Usage
 
-**Create an API manager**
+**Create a client**
 
 ```php
-use Enhavo\Component\Mailjet\ApiManager;
+use Enhavo\Component\Mailjet\Client\MailjetClient;
+use Symfony\Component\HttpClient\HttpClient;
 
-$apiManager = new ApiManager('<API_KEY>', '<API_SECRET>');
+// Pass any Symfony HTTP client, e.g. the "http_client" service
+$client = new MailjetClient(HttpClient::create(), '<API_KEY>', '<API_SECRET>');
 
-// or pass your own HTTP client and logger
-$apiManager = new ApiManager('<API_KEY>', '<API_SECRET>', $httpClient, $logger);
+// optionally with a logger
+$client = new MailjetClient($httpClient, '<API_KEY>', '<API_SECRET>', $logger);
 ```
 
 **Create a contact and add it to a list**
 
 ```php
-$contact = $apiManager->createContact('<EMAIL>');
+$contact = $client->createContact('<EMAIL>');
 
-$apiManager->addContactToList($contact['ID'], '<LIST_ID>');
+$client->addContactToList($contact['ID'], '<LIST_ID>');
 ```
 
 **Get a contact by ID or email**
 
 ```php
-$contact = $apiManager->getContact('<EMAIL>');
+$contact = $client->getContact('<EMAIL>');
 
 if (null === $contact) {
     // contact does not exist
@@ -47,15 +49,15 @@ if (null === $contact) {
 **Remove a contact from a list, or delete it (GDPR)**
 
 ```php
-$apiManager->removeContactFromList('<CONTACT_ID>', '<LIST_ID>');
+$client->removeContactFromList('<CONTACT_ID>', '<LIST_ID>');
 
-$apiManager->deleteContact('<CONTACT_ID>');
+$client->deleteContact('<CONTACT_ID>');
 ```
 
 **Any other endpoint**
 
 ```php
-$apiManager->request('GET', 'v3/REST/contactmetadata');
+$client->request('GET', 'v3/REST/contactmetadata');
 ```
 
 Failed requests throw `Enhavo\Component\Mailjet\Exception\RequestException`, with the HTTP status as code and the decoded error in `$exception->response`.

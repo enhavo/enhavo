@@ -15,24 +15,26 @@ composer require enhavo/mailchimp
 
 ## Usage
 
-**Create an API manager**
+**Create a client**
 
 ```php
-use Enhavo\Component\Mailchimp\ApiManager;
+use Enhavo\Component\Mailchimp\Client\MailchimpClient;
+use Symfony\Component\HttpClient\HttpClient;
 
+// Pass any Symfony HTTP client, e.g. the "http_client" service.
 // The server prefix (e.g. "us6") is read from the API key
-$apiManager = new ApiManager('<API_KEY>');
+$client = new MailchimpClient(HttpClient::create(), '<API_KEY>');
 
-// or pass the server and your own HTTP client and logger
-$apiManager = new ApiManager('<API_KEY>', 'us6', $httpClient, $logger);
+// or pass the server and a logger
+$client = new MailchimpClient($httpClient, '<API_KEY>', 'us6', $logger);
 
-$apiManager->ping();
+$client->ping();
 ```
 
 **Add or update a list member**
 
 ```php
-$apiManager->setListMember('<LIST_ID>', '<EMAIL>', [
+$client->setListMember('<LIST_ID>', '<EMAIL>', [
     'email_address' => '<EMAIL>',
     'status_if_new' => 'subscribed',
 ]);
@@ -41,7 +43,7 @@ $apiManager->setListMember('<LIST_ID>', '<EMAIL>', [
 **Get a list member**
 
 ```php
-$member = $apiManager->getListMember('<LIST_ID>', '<EMAIL>');
+$member = $client->getListMember('<LIST_ID>', '<EMAIL>');
 
 if (null === $member) {
     // member does not exist
@@ -51,7 +53,7 @@ if (null === $member) {
 **Any other endpoint**
 
 ```php
-$apiManager->request('GET', 'lists/<LIST_ID>/merge-fields');
+$client->request('GET', 'lists/<LIST_ID>/merge-fields');
 ```
 
 Failed requests throw `Enhavo\Component\Mailchimp\Exception\RequestException`, with the HTTP status as code and the decoded error in `$exception->response`.

@@ -9,22 +9,20 @@
  * file that was distributed with this source code.
  */
 
-namespace Enhavo\Component\Mailchimp;
+namespace Enhavo\Component\Mailchimp\Client;
 
 use Enhavo\Component\Mailchimp\Exception\ConfigurationException;
 use Enhavo\Component\Mailchimp\Exception\RequestException;
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
-use Symfony\Component\HttpClient\HttpClient;
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
 use Symfony\Contracts\HttpClient\Exception\HttpExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-class ApiManager implements ApiManagerInterface
+class MailchimpClient
 {
     public const API_ENDPOINT = 'https://%s.api.mailchimp.com/3.0/';
 
-    private readonly HttpClientInterface $client;
     private readonly LoggerInterface $logger;
     private readonly string $endpoint;
 
@@ -34,13 +32,12 @@ class ApiManager implements ApiManagerInterface
      * @param string|null $endpoint custom endpoint, e.g. for testing. Overrides the server
      */
     public function __construct(
+        private readonly HttpClientInterface $client,
         private readonly string $apiKey,
         ?string $server = null,
-        ?HttpClientInterface $client = null,
         ?LoggerInterface $logger = null,
         ?string $endpoint = null,
     ) {
-        $this->client = $client ?? HttpClient::create();
         $this->logger = $logger ?? new NullLogger();
         $this->endpoint = rtrim($endpoint ?? sprintf(self::API_ENDPOINT, $server ?? self::getServerFromApiKey($apiKey)), '/').'/';
     }

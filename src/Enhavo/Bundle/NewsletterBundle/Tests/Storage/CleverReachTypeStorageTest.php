@@ -11,24 +11,24 @@
 
 namespace Enhavo\Bundle\NewsletterBundle\Tests\Storage;
 
-use Enhavo\Bundle\NewsletterBundle\Entity\Group;
-use Enhavo\Bundle\NewsletterBundle\Model\Subscriber;
 use Enhavo\Bundle\NewsletterBundle\Client\CleverReachClient;
+use Enhavo\Bundle\NewsletterBundle\Entity\Group;
 use Enhavo\Bundle\NewsletterBundle\Exception\InsertException;
 use Enhavo\Bundle\NewsletterBundle\Exception\NoGroupException;
 use Enhavo\Bundle\NewsletterBundle\Exception\NotFoundException;
 use Enhavo\Bundle\NewsletterBundle\Exception\RemoveException;
 use Enhavo\Bundle\NewsletterBundle\Model\GroupInterface;
+use Enhavo\Bundle\NewsletterBundle\Model\Subscriber;
 use Enhavo\Bundle\NewsletterBundle\Model\SubscriberInterface;
 use Enhavo\Bundle\NewsletterBundle\Storage\Storage;
 use Enhavo\Bundle\NewsletterBundle\Storage\Type\CleverReachStorageType;
 use Enhavo\Bundle\NewsletterBundle\Storage\Type\StorageType;
 use Enhavo\Bundle\NewsletterBundle\Tests\Mocks\GroupAwareSubscriberMock;
-use Enhavo\Component\CleverReach\ApiManager;
-use Enhavo\Component\CleverReach\Http\SymfonyAdapter;
+use Enhavo\Component\CleverReach\Client\CleverReachClient as ApiClient;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
+use Symfony\Component\HttpClient\MockHttpClient;
 
 class CleverReachTypeStorageTest extends TestCase
 {
@@ -37,9 +37,9 @@ class CleverReachTypeStorageTest extends TestCase
         $dependencies = new CleverReachTypeStorageTestDependencies();
         $dependencies->subscriber = $this->getMockBuilder(Subscriber::class)->getMock();
         $dependencies->eventDispatcher = $this->getMockBuilder(EventDispatcherInterface::class)->getMock();
-        $dependencies->apiManager = $this->getMockBuilder(ApiManager::class)->disableOriginalConstructor()->getMock();
-        $dependencies->client = new CleverReachClientMock($dependencies->eventDispatcher, CleverReachSymfonyHttpMock::class);
-        $dependencies->client->_apiManager = $dependencies->apiManager;
+        $dependencies->apiClient = $this->getMockBuilder(ApiClient::class)->disableOriginalConstructor()->getMock();
+        $dependencies->client = new CleverReachClientMock($dependencies->eventDispatcher, new MockHttpClient());
+        $dependencies->client->_apiClient = $dependencies->apiClient;
 
         return $dependencies;
     }
@@ -57,8 +57,8 @@ class CleverReachTypeStorageTest extends TestCase
             'client_id' => '_id_',
             'groups' => ['11', '22'],
         ]);
-        $dependencies->apiManager->expects($this->exactly(1))->method('getSubscriber')->willReturn([]);
-        $dependencies->apiManager->method('createSubscriber')->willReturn([]);
+        $dependencies->apiClient->expects($this->exactly(1))->method('getSubscriber')->willReturn([]);
+        $dependencies->apiClient->method('createSubscriber')->willReturn([]);
         $dependencies->subscriber->email = 'to@enhavo.com';
         $this->expectException(InsertException::class);
         $instance->saveSubscriber($dependencies->subscriber);
@@ -72,10 +72,10 @@ class CleverReachTypeStorageTest extends TestCase
             'client_id' => '_id_',
             'groups' => ['11', '22'],
         ]);
-        $dependencies->apiManager->expects($this->exactly(2))->method('getSubscriber')->willReturn(['id' => 1]);
-        $dependencies->apiManager->expects($this->never())->method('createSubscriber')->willReturn([]);
-        $dependencies->apiManager->expects($this->exactly(2))->method('updateSubscriber')->willReturn(['id' => 1]);
-        $dependencies->apiManager->expects($this->exactly(2))->method('activateSubscriber')->willReturn(true);
+        $dependencies->apiClient->expects($this->exactly(2))->method('getSubscriber')->willReturn(['id' => 1]);
+        $dependencies->apiClient->expects($this->never())->method('createSubscriber')->willReturn([]);
+        $dependencies->apiClient->expects($this->exactly(2))->method('updateSubscriber')->willReturn(['id' => 1]);
+        $dependencies->apiClient->expects($this->exactly(2))->method('activateSubscriber')->willReturn(true);
         $dependencies->subscriber->email = 'to@enhavo.com';
 
         $instance->saveSubscriber($dependencies->subscriber);
@@ -95,8 +95,8 @@ class CleverReachTypeStorageTest extends TestCase
                 'subscription' => 'subscription',
             ],
         ]);
-        $dependencies->apiManager->expects($this->exactly(2))->method('getSubscriber')->willReturn([]);
-        $dependencies->apiManager->expects($this->exactly(2))->method('createSubscriber')->willReturnCallback(function ($email, $group, $active, $attributes, $globalAttributes) {
+        $dependencies->apiClient->expects($this->exactly(2))->method('getSubscriber')->willReturn([]);
+        $dependencies->apiClient->expects($this->exactly(2))->method('createSubscriber')->willReturnCallback(function ($email, $group, $active, $attributes, $globalAttributes) {
             $this->assertEquals('to@enhavo.com', $email);
             $this->assertTrue($active);
             $this->assertIsNumeric($group);
@@ -125,7 +125,7 @@ class CleverReachTypeStorageTest extends TestCase
                 'subscription' => 'subscription',
             ],
         ]);
-        $dependencies->apiManager->expects($this->exactly(1))->method('createSubscriber')->willReturnCallback(function ($email, $group, $active, $attributes, $globalAttributes) {
+        $dependencies->apiClient->expects($this->exactly(1))->method('createSubscriber')->willReturnCallback(function ($email, $group, $active, $attributes, $globalAttributes) {
             $this->assertEquals('to@enhavo.com', $email);
             $this->assertTrue($active);
             $this->assertEquals(11, $group);
@@ -162,8 +162,8 @@ class CleverReachTypeStorageTest extends TestCase
                 'subscription' => 'subscription',
             ],
         ]);
-        $dependencies->apiManager->expects($this->exactly(2))->method('getSubscriber')->willReturn(['id' => 1]);
-        $dependencies->apiManager->expects($this->exactly(2))->method('deleteSubscriber')->willReturnCallback(function ($email, $group) {
+        $dependencies->apiClient->expects($this->exactly(2))->method('getSubscriber')->willReturn(['id' => 1]);
+        $dependencies->apiClient->expects($this->exactly(2))->method('deleteSubscriber')->willReturnCallback(function ($email, $group) {
             $this->assertEquals('to@enhavo.com', $email);
             $this->assertIsNumeric($group);
 
@@ -188,7 +188,7 @@ class CleverReachTypeStorageTest extends TestCase
                 'subscription' => 'subscription',
             ],
         ]);
-        $dependencies->apiManager->expects($this->exactly(1))->method('getSubscriber')->willReturnCallback(function ($email) {
+        $dependencies->apiClient->expects($this->exactly(1))->method('getSubscriber')->willReturnCallback(function ($email) {
             $result = [
                 'email' => $email,
                 'attributes' => [],
@@ -219,7 +219,7 @@ class CleverReachTypeStorageTest extends TestCase
                 'subscription' => 'subscription',
             ],
         ]);
-        $dependencies->apiManager->expects($this->exactly(1))->method('getSubscriber')->willReturnCallback(function ($email) {
+        $dependencies->apiClient->expects($this->exactly(1))->method('getSubscriber')->willReturnCallback(function ($email) {
             return [
                 'error' => 404,
             ];
@@ -244,8 +244,8 @@ class CleverReachTypeStorageTest extends TestCase
                 'subscription' => 'subscription',
             ],
         ]);
-        $dependencies->apiManager->expects($this->once())->method('getSubscriber')->willReturn(['id' => 1]);
-        $dependencies->apiManager->expects($this->once())->method('deleteSubscriber')->willReturn(false);
+        $dependencies->apiClient->expects($this->once())->method('getSubscriber')->willReturn(['id' => 1]);
+        $dependencies->apiClient->expects($this->once())->method('deleteSubscriber')->willReturn(false);
         $dependencies->subscriber->email = 'to@enhavo.com';
         $dependencies->subscriber->subscription = 'default';
         $this->expectException(RemoveException::class);
@@ -266,7 +266,7 @@ class CleverReachTypeStorageTest extends TestCase
                 'subscription' => 'subscription',
             ],
         ]);
-        $dependencies->apiManager->expects($this->exactly(2))->method('getSubscriber')->willReturnCallback(function ($email, $group) {
+        $dependencies->apiClient->expects($this->exactly(2))->method('getSubscriber')->willReturnCallback(function ($email, $group) {
             if (11 !== $group) {
                 return [];
             }
@@ -292,7 +292,7 @@ class CleverReachTypeStorageTest extends TestCase
                 'subscription' => 'subscription',
             ],
         ]);
-        $dependencies->apiManager->expects($this->exactly(2))->method('getGroup')->willReturnCallback(function ($groupId) {
+        $dependencies->apiClient->expects($this->exactly(2))->method('getGroup')->willReturnCallback(function ($groupId) {
             if (123456 === $groupId) {
                 return [
                     'id' => 123456,
@@ -328,7 +328,7 @@ class CleverReachTypeStorageTest extends TestCase
                 'subscription' => 'subscription',
             ],
         ]);
-        $dependencies->apiManager->expects($this->once())->method('getGroups')->willReturn(
+        $dependencies->apiClient->expects($this->once())->method('getGroups')->willReturn(
             [[
                 'id' => 123456,
                 'name' => 'group_name',
@@ -353,8 +353,8 @@ class CleverReachTypeStorageTestDependencies
     /** @var SubscriberInterface|MockObject */
     public $subscriber;
 
-    /** @var ApiManager|MockObject */
-    public $apiManager;
+    /** @var ApiClient|MockObject */
+    public $apiClient;
 
     /** @var EventDispatcherInterface|MockObject */
     public $eventDispatcher;
@@ -362,18 +362,10 @@ class CleverReachTypeStorageTestDependencies
 
 class CleverReachClientMock extends CleverReachClient
 {
-    public $_apiManager;
+    public $_apiClient;
 
-    protected function getApiManager(): ApiManager
+    protected function createApiClient(): ApiClient
     {
-        return $this->_apiManager;
-    }
-}
-
-class CleverReachSymfonyHttpMock extends SymfonyAdapter
-{
-    public function authorize(string $clientId, string $clientSecret)
-    {
-        return false;
+        return $this->_apiClient;
     }
 }

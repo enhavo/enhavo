@@ -15,25 +15,23 @@ composer require enhavo/cleverreach
 
 ## Usage
 
-**Initialize an API manager**
+**Create a client**
 
 ```php
-use Enhavo\Component\CleverReach\ApiManager;
-use Enhavo\Component\CleverReach\Http\SymfonyAdapter;
+use Enhavo\Component\CleverReach\Client\CleverReachClient;
+use Symfony\Component\HttpClient\HttpClient;
 
-$adapter = new SymfonyAdapter();
+// Pass any Symfony HTTP client, e.g. the "http_client" service
+$client = new CleverReachClient(HttpClient::create());
 
 // Authorize your app by credentials
-$adapter->authorize('<CLIENT_ID>', '<CLIENT_SECRET>');
-
-// Create the API manager
-$apiManager = new ApiManager($adapter);
+$client->authorize('<CLIENT_ID>', '<CLIENT_SECRET>');
 ```
 
 **Create an inactive subscriber**
 
 ```php
-$response = $apiManager->createSubscriber(
+$response = $client->createSubscriber(
     '<EMAIL>',
     '<GROUP_ID>',
     false, // not activated
@@ -52,7 +50,7 @@ if (isset($response['id'])) {
 **Trigger Double-Opt-In email for an inactive subscriber**
 
 ```php
-$response = $apiManager->triggerDoubleOptInEmail('<EMAIL>', '<FORM_ID>');
+$response = $client->triggerDoubleOptInEmail('<EMAIL>', '<FORM_ID>');
 
 if (isset($response['success'])) {
     // ...
@@ -62,7 +60,7 @@ if (isset($response['success'])) {
 **Trigger Double-Opt-Out email for an active subscriber**
 
 ```php
-$response = $apiManager->triggerDoubleOptOutEmail('<EMAIL>', '<FORM_ID>');
+$response = $client->triggerDoubleOptOutEmail('<EMAIL>', '<FORM_ID>');
 
 if (isset($response['success'])) {
     // ...
@@ -72,7 +70,7 @@ if (isset($response['success'])) {
 **Get subscriber**
 
 ```php
-$response = $apiManager->getSubscriber('<EMAIL>', '<GROUP_ID>');
+$response = $client->getSubscriber('<EMAIL>', '<GROUP_ID>');
 
 if (isset($response['id'])) {
     // ...
@@ -82,7 +80,7 @@ if (isset($response['id'])) {
 **Set active status of a subscriber**
 
 ```php
-$response = $apiManager->getSubscriber('<EMAIL>', '<GROUP_ID>', '<TRUE_OR_FALSE>');
+$response = $client->setSubscriberStatus('<EMAIL>', '<GROUP_ID>', '<TRUE_OR_FALSE>');
 
 if (true === $response) {
     // ...
@@ -92,7 +90,7 @@ if (true === $response) {
 **Delete subscriber**
 
 ```php
-$response = $apiManager->deleteSubscriber('<EMAIL>', '<GROUP_ID>');
+$response = $client->deleteSubscriber('<EMAIL>', '<GROUP_ID>');
 
 if (true === $response) {
     // ...
