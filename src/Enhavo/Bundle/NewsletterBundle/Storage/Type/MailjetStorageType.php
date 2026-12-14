@@ -61,7 +61,7 @@ class MailjetStorageType extends AbstractStorageType
         $this->client->init($options['client_key'], $options['client_secret']);
 
         if ($options['gdpr_delete']) {
-            $this->client->gdprDelete($subscriber, $options['client_key'], $options['client_secret']);
+            $this->client->gdprDelete($subscriber);
         } else {
             foreach ($groups as $group) {
                 if (!$this->client->exists($subscriber->confirmationToken, $group)) {

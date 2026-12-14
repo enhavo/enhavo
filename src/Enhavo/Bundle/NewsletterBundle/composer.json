@@ -20,7 +20,7 @@
     "symfony/http-client": "^8.2",
     "enhavo/cleverreach": "^0.16",
     "enhavo/mailchimp": "^0.16",
-    "mailjet/mailjet-apiv3-php": "^1.5"
+    "enhavo/mailjet": "^0.16"
   },
   "autoload": {
     "psr-4": { "Enhavo\\Bundle\\NewsletterBundle\\": "" }

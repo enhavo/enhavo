@@ -205,6 +205,10 @@ subtrees:
         url: 'git@github.com:enhavo/mailchimp.git'
         prefix: 'src/Enhavo/Component/Mailchimp'
         package: 'enhavo/mailchimp'
+    Mailjet:
+        url: 'git@github.com:enhavo/mailjet.git'
+        prefix: 'src/Enhavo/Component/Mailjet'
+        package: 'enhavo/mailjet'
     Metadata:
         url: 'git@github.com:enhavo/Metadata'
         prefix: 'src/Enhavo/Component/Metadata'
