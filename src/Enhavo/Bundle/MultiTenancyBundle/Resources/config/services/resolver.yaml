@@ -1,8 +1,4 @@
 services:
-    Enhavo\Bundle\MultiTenancyBundle\Routing\ConditionResolver:
-        arguments:
-            - '@enhavo_multi_tenancy.resolver'
-
     Enhavo\Bundle\MultiTenancyBundle\Resolver\HostResolver:
         arguments:
             - '@enhavo_multi_tenancy.provider'

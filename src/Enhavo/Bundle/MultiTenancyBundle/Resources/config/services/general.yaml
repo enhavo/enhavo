@@ -18,12 +18,13 @@ services:
         tags:
             - { name: enhavo_resource.filter }
 
-    Enhavo\Bundle\MultiTenancyBundle\Column\Type\TenantAwareUrlType:
-        public: true
-        calls:
-            - [setContainer, ['@service_container']]
+    Enhavo\Bundle\MultiTenancyBundle\Column\Type\TenantAwareUrlColumnType:
+        arguments:
+            - '@Enhavo\Bundle\RoutingBundle\Router\Router'
+            - '@request_stack'
+            - '@Enhavo\Bundle\MultiTenancyBundle\Tenant\TenantManager'
         tags:
-            - { name: enhavo.column, alias: tenant_aware_url }
+            - { name: enhavo_resource.column }
 
     Enhavo\Bundle\MultiTenancyBundle\Locale\TenantLocaleResolver:
         arguments:

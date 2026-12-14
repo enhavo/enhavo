@@ -11,42 +11,49 @@
 
 namespace Enhavo\Bundle\MultiTenancyBundle\Column\Type;
 
+use Enhavo\Bundle\ApiBundle\Data\Data;
 use Enhavo\Bundle\MultiTenancyBundle\Model\TenantAwareInterface;
 use Enhavo\Bundle\MultiTenancyBundle\Tenant\TenantManager;
+use Enhavo\Bundle\ResourceBundle\Column\AbstractColumnType;
 use Enhavo\Bundle\RoutingBundle\Column\Type\UrlColumnType;
 use Enhavo\Bundle\RoutingBundle\Router\Router;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\Routing\Generator\UrlGenerator;
+use Symfony\Component\HttpFoundation\RequestStack;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
-class TenantAwareUrlColumnType extends UrlColumnType
+class TenantAwareUrlColumnType extends AbstractColumnType
 {
-    public function createResourceViewData(array $options, $resource)
-    {
-        $resolverType = $this->getOption('resolver_type', $options, 'default');
-
-        /** @var Router $router */
-        $router = $this->container->get('enhavo_routing.router');
-        /** @var Request $request */
-        $request = $this->container->get('request_stack')->getMainRequest();
-        /** @var TenantManager $tenantManager */
-        $tenantManager = $this->container->get('enhavo_multi_tenancy.manager');
-
-        $url = $router->generate($resource, [], UrlGenerator::ABSOLUTE_PATH, $resolverType);
-        if ($resource instanceof TenantAwareInterface) {
-            $domain = $tenantManager->getTenant($resource->tenant)->baseUrl;
-        } else {
-            $domain = $request->getHost();
-        }
-
-        return [
-            'component' => 'open-action',
-            'target' => $options['target'],
-            'icon' => $options['icon'],
-            'url' => sprintf('%s://%s%s', $request->getScheme(), $domain, $url),
-        ];
+    public function __construct(
+        private readonly Router $router,
+        private readonly RequestStack $requestStack,
+        private readonly TenantManager $tenantManager,
+    ) {
     }
 
-    public function getType()
+    public function createResourceViewData(array $options, object $resource, Data $data): void
+    {
+        $url = $this->router->generate($resource, [], UrlGeneratorInterface::ABSOLUTE_PATH, $options['resolver_type']);
+        $request = $this->requestStack->getMainRequest();
+
+        if ($resource instanceof TenantAwareInterface) {
+            $domain = $this->tenantManager->getTenant($resource->tenant)?->baseUrl;
+        } else {
+            $domain = $request?->getHost();
+        }
+
+        if ($domain !== null) {
+            $url = sprintf('%s://%s%s', $request?->getScheme() ?? 'https', $domain, $url);
+        }
+
+        $data->set('url', $url);
+        $data->set('target', $options['target']);
+    }
+
+    public static function getParentType(): ?string
+    {
+        return UrlColumnType::class;
+    }
+
+    public static function getName(): ?string
     {
         return 'tenant_aware_url';
     }
