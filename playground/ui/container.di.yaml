@@ -1,6 +1,6 @@
 imports:
     - path: '@enhavo/app/services/*'
-    - path: '@enhavo/ui/services/s*'
+    - path: '@enhavo/ui/services/*'
 
 compiler_pass:
     vue_routes:

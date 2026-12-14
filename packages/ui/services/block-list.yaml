@@ -1,0 +1,12 @@
+services:
+    '@enhavo/ui/block-list/components/EBlockList.vue':
+        static: true
+        chunk: 'app'
+        tags:
+            - { name: vue.component, component: 'e-block-list' }
+
+    '@enhavo/ui/block-list/components/EBlockCompose.vue':
+        static: true
+        chunk: 'app'
+        tags:
+            - { name: vue.component, component: 'e-block-compose' }

@@ -1,0 +1,8 @@
+.e-chat-history {
+  .actions {display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap;
+  }
+  @container (width < 120px) {
+    * {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  }
+}
+

@@ -1,0 +1,7 @@
+.e-link-list {display:flex;flex-direction:column;gap:15px;
+  .list-item {display:block;padding:6px 8px;border-radius:6px;color:inherit;text-decoration:none;
+    &:hover {background:rgba(#000, 0.05);}
+    &.is-active {background:rgba(#000, 0.1);}
+  }
+  .list-label {padding-left:4px;margin-bottom:4px;font-size:1.2rem;color:#666;}
+}

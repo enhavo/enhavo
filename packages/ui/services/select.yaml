@@ -1,1 +1,6 @@
 services:
+    '@enhavo/ui/select/components/ESelect.vue':
+        static: true
+        chunk: 'app'
+        tags:
+            - { name: vue.component, component: 'e-select' }

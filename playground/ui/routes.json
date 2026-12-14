@@ -2,5 +2,7 @@
   { "path": "/", "name": "index", "component": "page-index" },
   { "path": "/application", "name": "application", "component": "page-application" },
   { "path": "/select", "name": "select", "component": "page-select" },
-  { "path": "/datepicker", "name": "datepicker", "component": "page-datepicker" }
+  { "path": "/datepicker", "name": "datepicker", "component": "page-datepicker" },
+  { "path": "/block-list", "name": "block-list", "component": "page-block-list" },
+  { "path": "/chat", "name": "chat", "component": "page-chat" }
 ]

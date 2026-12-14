@@ -6,6 +6,7 @@
     "dev": "vite"
   },
   "devDependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
     "@enhavo/app": "workspace:*",
     "@enhavo/framework": "workspace:*",
     "@vitejs/plugin-vue": "^6.0.0",

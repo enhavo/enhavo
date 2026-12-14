@@ -1,0 +1,13 @@
+.e-chat {display:flex;flex-direction:column;height:100%;
+  .message {display:flex;flex-direction:column;gap:8px;
+    &.is-user {align-self:flex-end;max-width:80%;padding:10px 12px;border:1px solid #ddd;border-radius:6px;background:#f5f5f5;}
+  }
+  .messages {display:flex;flex-direction:column;gap:16px;flex:1;overflow:auto;padding:16px;}
+
+  .prompt {margin:12px;padding:10px;border:1px solid #ddd;border-radius:6px;margin-top:auto;
+    textarea {width:100%;border:none;resize:none;font:inherit;outline:none;}
+  }
+  .prompt-bar {display:flex;align-items:center;gap:6px;
+    .spacer {flex:1;}
+  }
+}
