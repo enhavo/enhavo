@@ -13,63 +13,46 @@ namespace Enhavo\Bundle\NewsletterBundle\Client;
 
 use Enhavo\Bundle\NewsletterBundle\Event\StorageEvent;
 use Enhavo\Bundle\NewsletterBundle\Model\SubscriberInterface;
-use GuzzleHttp\Exception\GuzzleException;
-use MailchimpMarketing\ApiClient;
+use Enhavo\Component\Mailchimp\ApiManager;
+use Enhavo\Component\Mailchimp\ApiManagerInterface;
+use Enhavo\Component\Mailchimp\Exception\RequestException;
+use Psr\Log\LoggerInterface;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\PropertyAccess\PropertyAccessor;
+use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 class MailChimpClient
 {
-    /** @var ApiClient */
-    private $mailchimpClient;
+    private ?ApiManagerInterface $apiManager = null;
 
-    /** @var string */
-    private $user;
+    private array $bodyParameters = [];
 
-    /** @var string */
-    private $password;
-
-    /** @var string */
-    private $apiKey;
-
-    /** @var array */
-    private $bodyParameters;
-
-    /** @var bool */
-    private $initialized = false;
-
-    /**
-     * @var EventDispatcherInterface
-     */
-    private $eventDispatcher;
-
-    /**
-     * MailChimpClient constructor.
-     */
-    public function __construct(EventDispatcherInterface $eventDispatcher)
-    {
-        $this->eventDispatcher = $eventDispatcher;
+    public function __construct(
+        private readonly EventDispatcherInterface $eventDispatcher,
+        private readonly ?HttpClientInterface $httpClient = null,
+        private readonly ?LoggerInterface $logger = null,
+    ) {
     }
 
+    /**
+     * @throws RequestException
+     */
     public function init(string $serverPrefix, string $apiKey, array $bodyParameters)
     {
-        if (!$this->initialized) {
+        if (null === $this->apiManager) {
             $this->bodyParameters = $bodyParameters;
-
-            $this->mailchimpClient = new ApiClient();
-            $this->mailchimpClient->setConfig([
-                'apiKey' => $apiKey,
-                'server' => $serverPrefix,
-            ]);
-
-            $response = $this->mailchimpClient->ping->get();
-
-            $this->initialized = true;
+            $this->apiManager = $this->createApiManager($serverPrefix, $apiKey);
+            $this->apiManager->ping();
         }
     }
 
+    protected function createApiManager(string $serverPrefix, string $apiKey): ApiManagerInterface
+    {
+        return new ApiManager($apiKey, $serverPrefix, $this->httpClient, $this->logger);
+    }
+
     /**
-     * @throws GuzzleException
+     * @throws RequestException
      */
     public function saveSubscriber(SubscriberInterface $subscriber, string $groupId)
     {
@@ -77,29 +60,18 @@ class MailChimpClient
 
         $event = new StorageEvent(StorageEvent::EVENT_MAILCHIMP_PRE_STORE, $subscriber, []);
         $this->eventDispatcher->dispatch($event);
-        $memberID = md5(strtolower($subscriber->email));
-        $response = $this->mailchimpClient->lists->setListMember($groupId, $memberID, [
+        $this->apiManager->setListMember($groupId, $subscriber->email, [
             'email_address' => $subscriber->email,
             'status_if_new' => 'subscribed',
         ]);
     }
 
     /**
-     * @throws GuzzleException
-     *
-     * @return bool
+     * @throws RequestException
      */
-    public function exists($email, string $groupId)
+    public function exists($email, string $groupId): bool
     {
-        $memberID = md5(strtolower($email));
-
-        try {
-            $response = $this->mailchimpClient->lists->getListMember($groupId, $memberID);
-        } catch (\Exception $exception) {
-            return false;
-        }
-
-        return true;
+        return null !== $this->apiManager->getListMember($groupId, $email);
     }
 
     private function createBodyParameters(SubscriberInterface $subscriber, array $bodyParameters)

@@ -17,7 +17,7 @@ use Enhavo\Bundle\NewsletterBundle\Exception\NoGroupException;
 use Enhavo\Bundle\NewsletterBundle\Model\GroupAwareInterface;
 use Enhavo\Bundle\NewsletterBundle\Model\SubscriberInterface;
 use Enhavo\Bundle\NewsletterBundle\Storage\AbstractStorageType;
-use GuzzleHttp\Exception\GuzzleException;
+use Enhavo\Component\Mailchimp\Exception\RequestException;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class MailChimpStorageType extends AbstractStorageType
@@ -34,7 +34,7 @@ class MailChimpStorageType extends AbstractStorageType
     }
 
     /**
-     * @throws GuzzleException
+     * @throws RequestException
      * @throws NoGroupException
      */
     public function saveSubscriber(SubscriberInterface $subscriber, array $options)
@@ -52,7 +52,7 @@ class MailChimpStorageType extends AbstractStorageType
     }
 
     /**
-     * @throws GuzzleException
+     * @throws RequestException
      * @throws NoGroupException
      */
     public function exists(SubscriberInterface $subscriber, array $options): bool

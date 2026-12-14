@@ -19,8 +19,8 @@
     "symfony/lock": "^8.2",
     "symfony/http-client": "^8.2",
     "enhavo/cleverreach": "^0.16",
-    "mailjet/mailjet-apiv3-php": "^1.5",
-    "mailchimp/marketing": "^3.0"
+    "enhavo/mailchimp": "^0.16",
+    "mailjet/mailjet-apiv3-php": "^1.5"
   },
   "autoload": {
     "psr-4": { "Enhavo\\Bundle\\NewsletterBundle\\": "" }

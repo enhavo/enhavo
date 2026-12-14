@@ -201,6 +201,10 @@ subtrees:
         url: 'git@github.com:enhavo/cleverreach'
         prefix: 'src/Enhavo/Component/CleverReach'
         package: 'enhavo/cleverreach'
+    Mailchimp:
+        url: 'git@github.com:enhavo/mailchimp.git'
+        prefix: 'src/Enhavo/Component/Mailchimp'
+        package: 'enhavo/mailchimp'
     Metadata:
         url: 'git@github.com:enhavo/Metadata'
         prefix: 'src/Enhavo/Component/Metadata'
