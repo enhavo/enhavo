@@ -16,6 +16,7 @@ use Enhavo\Bundle\ApiBundle\Documentation\Model\Method;
 use Enhavo\Bundle\ApiBundle\Documentation\Model\Path;
 use Enhavo\Bundle\ApiBundle\Endpoint\AbstractEndpointType;
 use Enhavo\Bundle\ApiBundle\Endpoint\Context;
+use Enhavo\Bundle\ResourceBundle\Endpoint\Trait\ResourceApiTrait;
 use Enhavo\Bundle\ResourceBundle\Resource\ResourceManager;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -53,7 +54,7 @@ class ResourceApiCreateEndpointType extends AbstractEndpointType
     public function describe($options, Path $path): void
     {
         $method = $this->describeMethod($path, $options, Method::POST, 'Create resource');
-        $this->describeRequestBody($method, $this->describeResourceSchema($path, $options, $options['write_groups']));
+        $this->describeRequestBody($method, $this->describeResourceSchema($path, $options, $options['populate_groups']));
         $this->describeResourceResponse($method, 'Resource created', $this->describeResourceSchema($path, $options, $options['groups']));
         $this->describePermission($method, $options);
     }

@@ -79,11 +79,11 @@ class ResourceApiCreateEndpointTypeTest extends TestCase
         ], $output['components']['schemas']['app.foo.endpoint']['properties']);
         $this->assertEquals([
             'title' => ['type' => 'string', 'nullable' => true],
-        ], $output['components']['schemas']['app.foo.endpoint.write']['properties']);
+        ], $output['components']['schemas']['app.foo.endpoint.populate']['properties']);
 
         $post = $output['paths']['/foo/create']['post'];
         $this->assertEquals(['app.foo'], $post['tags']);
-        $this->assertEquals('#/components/schemas/app.foo.endpoint.write', $post['requestBody']['content']['application/json']['schema']['$ref']);
+        $this->assertEquals('#/components/schemas/app.foo.endpoint.populate', $post['requestBody']['content']['application/json']['schema']['$ref']);
         $this->assertEquals('#/components/schemas/app.foo.endpoint', $post['responses']['200']['content']['application/json']['schema']['properties']['resource']['$ref']);
         $this->assertArrayHasKey('400', $post['responses']);
         $this->assertArrayNotHasKey('403', $post['responses']);

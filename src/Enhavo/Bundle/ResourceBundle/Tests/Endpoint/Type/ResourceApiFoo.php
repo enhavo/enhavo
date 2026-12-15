@@ -18,7 +18,7 @@ class ResourceApiFoo
     #[Groups(['endpoint'])]
     public ?int $id = null;
 
-    #[Groups(['endpoint', 'endpoint.write'])]
+    #[Groups(['endpoint', 'endpoint.populate'])]
     public ?string $title = null;
 
     public ?string $secret = null;

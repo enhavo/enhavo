@@ -75,7 +75,7 @@ class ResourceApiUpdateEndpointTypeTest extends TestCase
 
         $post = $output['paths']['/foo/{id}/update']['post'];
         $this->assertEquals('id', $post['parameters'][0]['name']);
-        $this->assertEquals('#/components/schemas/app.foo.endpoint.write', $post['requestBody']['content']['application/json']['schema']['$ref']);
+        $this->assertEquals('#/components/schemas/app.foo.endpoint.populate', $post['requestBody']['content']['application/json']['schema']['$ref']);
         $this->assertEquals('#/components/schemas/app.foo.endpoint', $post['responses']['200']['content']['application/json']['schema']['properties']['resource']['$ref']);
         $this->assertArrayHasKey('400', $post['responses']);
         $this->assertArrayHasKey('404', $post['responses']);

@@ -31,7 +31,7 @@ trait ResourceApiTestTrait
     private const OPTIONS = [
         'resource' => 'app.foo',
         'groups' => ['endpoint'],
-        'write_groups' => ['endpoint.write'],
+        'populate_groups' => ['endpoint.populate'],
         'permission' => null,
     ];
 

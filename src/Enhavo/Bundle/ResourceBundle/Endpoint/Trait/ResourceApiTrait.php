@@ -9,7 +9,7 @@
  * file that was distributed with this source code.
  */
 
-namespace Enhavo\Bundle\ResourceBundle\Endpoint\Type;
+namespace Enhavo\Bundle\ResourceBundle\Endpoint\Trait;
 
 use Enhavo\Bundle\ApiBundle\Data\Data;
 use Enhavo\Bundle\ApiBundle\Documentation\Model\Method;
@@ -47,7 +47,7 @@ trait ResourceApiTrait
     {
         $this->denormalize($request->getPayload()->all(), $this->resourceManager->getMetadata($options['resource'])->getModelClass(), null, [
             AbstractNormalizer::OBJECT_TO_POPULATE => $resource,
-            AbstractNormalizer::GROUPS => $options['write_groups'],
+            AbstractNormalizer::GROUPS => $options['populate_groups'],
         ]);
 
         $violations = $this->resourceManager->validate($resource);
@@ -73,15 +73,15 @@ trait ResourceApiTrait
         return $this->normalize($resource, null, ['groups' => $options['groups']]);
     }
 
-    private function configureResourceOptions(OptionsResolver $resolver, bool $write = false): void
+    private function configureResourceOptions(OptionsResolver $resolver, bool $populate = false): void
     {
         $resolver->setDefaults([
             'groups' => ['endpoint'],
             'permission' => null,
         ]);
 
-        if ($write) {
-            $resolver->setDefault('write_groups', ['endpoint.write']);
+        if ($populate) {
+            $resolver->setDefault('populate_groups', ['endpoint.populate']);
         }
 
         $resolver->setRequired('resource');

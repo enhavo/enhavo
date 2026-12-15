@@ -71,6 +71,6 @@ class ResourceApiReadEndpointTypeTest extends TestCase
         $this->assertArrayHasKey('403', $get['responses']);
         $this->assertArrayHasKey('404', $get['responses']);
         $this->assertArrayNotHasKey('requestBody', $get);
-        $this->assertArrayNotHasKey('app.foo.endpoint.write', $output['components']['schemas']);
+        $this->assertArrayNotHasKey('app.foo.endpoint.populate', $output['components']['schemas']);
     }
 }
