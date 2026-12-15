@@ -1,0 +1,62 @@
+.e-select {position:relative;font-size:1rem;color:#222;max-width:400px;
+
+  // The native select stays in place for labels and form validation
+  [data-select-native] {position:absolute;inset:auto 0 0 0;width:100%;height:1px;opacity:0;pointer-events:none;}
+
+  .has-term {
+    .select-value {visibility:hidden;}
+  }
+
+  .is-disabled {
+    .select-control {border-color:#ddd;background:#f5f5f5;color:#767676;cursor:not-allowed;}
+  }
+
+  .is-error {
+    .select-status {color:#b91c1c;cursor:pointer;}
+  }
+
+  .is-open {
+    .select-arrow {margin-top:4px;transform:rotate(225deg);}
+  }
+
+  .select-arrow {flex-shrink:0;width:8px;height:8px;margin:-4px 4px 0;border:solid #555;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);}
+
+  .select-control {display:flex;align-items:center;gap:6px;min-height:38px;padding:4px 10px;border:1px solid #ccc;border-radius:6px;background:#fff;cursor:pointer;transition:border-color 0.15s, box-shadow 0.15s;
+    &:hover {border-color:#999;}
+    &:focus-within {border-color:#2563eb;box-shadow:0 0 0 3px rgba(37, 99, 235, 0.2);}
+  }
+
+  .select-dropdown {z-index:1000;padding:0;overflow:hidden;border:1px solid #ccc;border-radius:6px;background:#fff;color:inherit;box-shadow:0 6px 20px rgba(0, 0, 0, 0.12);}
+
+  .select-group {padding:8px 12px 4px;font-size:12px;font-weight:600;color:#666;}
+
+  .select-input {flex:1;min-width:60px;height:28px;border:0;outline:0;background:transparent;font:inherit;color:inherit;cursor:inherit;
+    &::placeholder {color:#767676;opacity:1;}
+  }
+
+  .select-option {padding:8px 12px;cursor:pointer;
+    &[aria-selected="true"] {font-weight:600;color:#1d4ed8;}
+    &[aria-disabled="true"] {color:#999;cursor:not-allowed;}
+    &.is-highlighted {background:#eef2f7;}
+  }
+
+  .select-remove, .select-clear {flex-shrink:0;width:24px;height:24px;border:0;border-radius:4px;background:transparent;font:inherit;line-height:1;color:#555;cursor:pointer;
+    &::before {content:'×';font-size:16px;}
+    &:hover {color:#b91c1c;}
+  }
+
+  .select-status {padding:8px 12px;color:#666;}
+
+  .select-tag {display:inline-flex;align-items:center;max-width:100%;border-radius:4px;background:#e8eefc;cursor:default;
+    .select-label {padding:4px 0 4px 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  }
+
+  // Single: the value lies behind the input and makes room while typing
+  .select-value {position:absolute;inset:0;display:flex;align-items:center;pointer-events:none;
+    .select-label {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  }
+
+  .select-values {position:relative;display:flex;flex:1;flex-wrap:wrap;align-items:center;gap:4px;min-width:0;}
+
+  [hidden] {display:none;}
+}

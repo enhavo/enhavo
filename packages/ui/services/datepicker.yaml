@@ -1,1 +1,6 @@
 services:
+    '@enhavo/ui/datepicker/components/EDatepicker.vue':
+        static: true
+        chunk: 'app'
+        tags:
+            - { name: vue.component, component: 'e-datepicker' }

@@ -1,0 +1,9 @@
+.e-user-account {display:flex;align-items:center;gap:8px;padding-top:8px;border-top:1px solid #ddd;
+  .avatar {display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#e5e7eb;font-size:1.1rem;}
+  .spacer {flex:1;}
+  @container (width < 120px) {gap:2px;
+    button {padding:0px 4px;}
+    .avatar {width:24px;height:24px;}
+    .name {display:none;}
+  }
+}

@@ -6,6 +6,8 @@
                 <li><router-link :to="{name: 'application'}">Application</router-link></li>
                 <li><router-link :to="{name: 'select'}">Select</router-link></li>
                 <li><router-link :to="{name: 'datepicker'}">Datepicker</router-link></li>
+                <li><router-link :to="{name: 'block-list'}">Block list</router-link></li>
+                <li><router-link :to="{name: 'chat'}">Chat</router-link></li>
             </ul>
         </nav>
         <main class="playground__content">

@@ -1,0 +1,6 @@
+.e-preview {display:flex;flex-direction:column;gap:12px;
+  .preview-content {background:#fff;border:1px solid #ddd;}
+  .preview-toolbar {display:flex;gap:6px;
+    .spacer {flex:1;}
+  }
+}

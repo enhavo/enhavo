@@ -1,8 +1,25 @@
-@use "reset";
-@use "./components/e-app";
-@use "./components/e-toolbar";
-@use "./components/e-breadcrumb";
-@use "./components/e-menubar";
-@use "./components/e-menu-item";
-@use "./components/e-menu-item-list";
-@use "./components/e-frames";
+@use "sass:meta";
+@layer enhavo;
+@layer enhavo {
+  @include meta.load-css('reset');
+  @include meta.load-css('./theme/default');
+  @include meta.load-css('./components/e-app');
+  @include meta.load-css('./components/e-block-compose');
+  @include meta.load-css('./components/e-block-list');
+  @include meta.load-css('./components/e-breadcrumb');
+  @include meta.load-css('./components/e-chat');
+  @include meta.load-css('./components/e-chat-history');
+  @include meta.load-css('./components/e-datepicker');
+  @include meta.load-css('./components/e-form');
+  @include meta.load-css('./components/e-frames');
+  @include meta.load-css('./components/e-grid');
+  @include meta.load-css('./components/e-link-list');
+  @include meta.load-css('./components/e-menu-item');
+  @include meta.load-css('./components/e-menu-item-list');
+  @include meta.load-css('./components/e-menubar');
+  @include meta.load-css('./components/e-preview');
+  @include meta.load-css('./components/e-select');
+  @include meta.load-css('./components/e-toolbar');
+  @include meta.load-css('./components/e-top-bar');
+  @include meta.load-css('./components/e-user-account');
+}
