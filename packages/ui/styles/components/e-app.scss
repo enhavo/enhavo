@@ -1,4 +1,27 @@
 .e-app {
-
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  grid-template-rows: 50px 1fr;
+  grid-template-areas:
+    "toolbar toolbar"
+    "menu content";
   height: 100vh;
+
+  > .e-toolbar {
+    grid-area: toolbar;
+  }
+
+  > .e-menubar {
+    grid-area: menu;
+  }
+
+  > .e-frames {
+    grid-area: content;
+    min-height: 0;
+
+    > * {
+      flex: 1;
+      overflow: auto;
+    }
+  }
 }

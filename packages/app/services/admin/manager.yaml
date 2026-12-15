@@ -3,9 +3,6 @@ services:
         chunk: 'app'
         import: MainManager
         arguments:
-            - '@enhavo/app/frame/FrameStackSubscriber'
-            - '@enhavo/app/frame/FrameStateManager'
-            - '@enhavo/app/frame/FrameManager'
             - '@enhavo/app/menu/MenuManager'
             - '@enhavo/app/toolbar/ToolbarWidgetManager'
             - '@enhavo/framework/routing/Router'

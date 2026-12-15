@@ -2,8 +2,6 @@ enhavo_app_admin_index:
     path: /
     defaults:
         _expose: admin
-        _vue:
-            component: main-main
-            groups: admin
-        _endpoint:
-            type: admin
+        _controller: Symfony\Bundle\FrameworkBundle\Controller\RedirectController::redirectAction
+        route: '%enhavo_app.admin.start_route%'
+        permanent: false

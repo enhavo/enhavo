@@ -31,6 +31,7 @@ class EnhavoAppExtension extends Extension implements PrependExtensionInterface
         $container->setParameter('enhavo_app.branding', $config['branding']);
         $container->setParameter('enhavo_app.login.route', $config['login']['route']);
         $container->setParameter('enhavo_app.login.route_parameters', $config['login']['route_parameters']);
+        $container->setParameter('enhavo_app.admin.start_route', $config['admin']['start_route']);
         $container->setParameter('enhavo_app.roles', $config['roles']);
         $container->setParameter('enhavo_app.form_themes', $config['form_themes'] ?? []);
         $container->setParameter('enhavo_app.toolbar_widget.primary', $config['toolbar_widget']['primary']);

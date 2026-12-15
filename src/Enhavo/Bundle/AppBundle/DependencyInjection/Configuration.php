@@ -44,7 +44,9 @@ class Configuration implements ConfigurationInterface
         $node
             ->children()
                 ->arrayNode('admin')
+                    ->addDefaultsIfNotSet()
                     ->children()
+                        ->scalarNode('start_route')->defaultValue('enhavo_dashboard_admin_index')->end()
                         ->arrayNode('form_mapping')
                             ->normalizeKeys(false)
                             ->variablePrototype()

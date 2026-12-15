@@ -24,28 +24,32 @@
 
         <div class="e-menubar">
             <div class="menubar-main">
-                <div class="menu-item-list">
-                    <div class="e-menu-item">Dashboard</div>
-                    <div class="e-menu-item-list">
-                        <div class="menu-item">Articles</div>
-                        <div class="menu-item-list-container is-expanded">
-                            <div class="e-menu-item">Tag</div>
-                            <div class="e-menu-item">Category</div>
+                <div class="menu-item-list" v-if="menuManager && menuManager.menuItems">
+                    <template v-for="item in menuManager.menuItems" :key="item.key">
+                        <div v-if="item.component === 'e-menu-item-list'" class="e-menu-item-list">
+                            <div :class="['menu-item', {'is-active': item.isActive()}]" @click="item.open()">{{ item.label }}</div>
+                            <div :class="['menu-item-list-container', {'is-expanded': item.expanded}]">
+                                <a v-for="child in item.children" :key="child.key" :href="child.url"
+                                   :class="['e-menu-item', {'is-active': child.isActive()}]"
+                                   @click.prevent="child.open()">{{ child.label }}</a>
+                            </div>
                         </div>
-                    </div>
+                        <a v-else :href="item.url"
+                           :class="['e-menu-item', {'is-active': item.isActive()}]"
+                           @click.prevent="item.open()">{{ item.label }}</a>
+                    </template>
                 </div>
             </div>
             <div class="menu-bottom"></div>
         </div>
 
         <div class="e-frames">
-            <div class="frame"></div>
+            <RouterView />
         </div>
     </div>
 </template>
 
 <script setup lang="ts">
-import { ref, reactive } from 'vue'
 import { useAsyncService, useWhenReady } from "@enhavo/framework/composables/service"
 import { MainManager } from "@enhavo/app/manager/MainManager"
 import { MenuManager } from "@enhavo/app/menu/MenuManager"
@@ -56,108 +60,4 @@ const menuManager = useAsyncService<MenuManager>('menuManager')
 useWhenReady([mainManager], (mainManager) => {
     mainManager.load()
 })
-
-
-// import {MainManager} from "@enhavo/app/manager/MainManager";
-// import {MenuManager} from "../../menu/MenuManager";
-// import FrameStackMobileDropdown from "../frame/FrameStackMobileDropdown.vue";
-// import FlashMessages from "@enhavo/app/components/flash-message/FlashMessages.vue";
-//
-// const mainManager = inject<MainManager>('mainManager');
-// const menuManager = inject<MenuManager>('menuManager');
-//
-// mainManager.load();
-//
-// function getBrandingImageStyles()
-// {
-//     if (mainManager.branding && mainManager.branding.logo) {
-//         return {
-//             backgroundImage: 'url(' + mainManager.branding.logo + ')',
-//         }
-//     }
-//     return {};
-// }
-//
-// function home()
-// {
-//     window.location.href = '/admin/'
-// }
-
-const menuCollapsed = ref(false)
-
-const menuPage = reactive({
-    "key": "page",
-    "label": "Page",
-    "component": "e-menu-item",
-    "open": () => {
-        console.log('open page');
-    },
-});
-
-const menuArticle = reactive({
-    "key": "article",
-    "label": "Article",
-    "component": "e-menu-item",
-    "expanded": false,
-    "open": function() {
-        this.expanded = !this.expanded;
-    },
-    children: [
-        {
-            "key": "category",
-            "label": "Category",
-            "component": "e-menu-item",
-            "open": () => {
-                console.log('open category');
-            }
-        }
-    ]
-});
-
-const menuUser = reactive({
-    "key": "user",
-    "label": "User",
-    "component": "e-menu-item",
-    "open": () => {
-        console.log('open user');
-    }
-});
-
-const frameOne = reactive({
-    "id": "b9f3cbd2-b7b8-4f08-afb2-3799bfa7a07f",
-    "component": "e-frame-iframe",
-    "url": "/admin/dashboard/dashboard",
-    "parent": null,
-    "label": "Dashboard",
-    "wait": true,
-    "keepAlive": false,
-    "display": true,
-    "closeable": true,
-    "minimize": false,
-    "position": 0,
-    "width": 30,
-    "loaded": true,
-    "keepMinimized": false,
-    "focus": false,
-    "removed": false
-});
-
-const frameTwo = reactive({
-    "id": "cb028e50-0555-4753-b5ca-bfba6e79fdbb",
-    "component": "e-frame",
-    "parent": null,
-    "label": "cb028e50-0555-4753-b5ca-bfba6e79fdbb",
-    "wait": true,
-    "keepAlive": false,
-    "display": true,
-    "closeable": true,
-    "minimize": false,
-    "position": 1,
-    "width": null,
-    "loaded": true,
-    "keepMinimized": false,
-    "focus": true,
-    "removed": false
-});
-
 </script>

@@ -15,8 +15,7 @@ services:
         import: BaseMenuItem
         chunk: 'app'
         arguments:
-            - '@enhavo/app/frame/FrameStack'
-            - '@enhavo/app/frame/FrameManager'
+            - '@enhavo/framework/vue/VueRouterFactory'
         tags:
             - { name: 'enhavo_app.menu_item' }
 
