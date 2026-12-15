@@ -17,6 +17,46 @@ services:
             - { name: enhavo_api.endpoint }
             - { name: container.service_subscriber }
 
+    Enhavo\Bundle\ResourceBundle\Endpoint\Type\ResourceApiCreateEndpointType:
+        arguments:
+            - '@Enhavo\Bundle\ResourceBundle\Resource\ResourceManager'
+            - '@serializer.mapping.class_metadata_factory'
+        calls:
+            - [setContainer, ['@Psr\Container\ContainerInterface']]
+        tags:
+            - { name: enhavo_api.endpoint }
+            - { name: container.service_subscriber }
+
+    Enhavo\Bundle\ResourceBundle\Endpoint\Type\ResourceApiReadEndpointType:
+        arguments:
+            - '@Enhavo\Bundle\ResourceBundle\Resource\ResourceManager'
+            - '@serializer.mapping.class_metadata_factory'
+        calls:
+            - [setContainer, ['@Psr\Container\ContainerInterface']]
+        tags:
+            - { name: enhavo_api.endpoint }
+            - { name: container.service_subscriber }
+
+    Enhavo\Bundle\ResourceBundle\Endpoint\Type\ResourceApiUpdateEndpointType:
+        arguments:
+            - '@Enhavo\Bundle\ResourceBundle\Resource\ResourceManager'
+            - '@serializer.mapping.class_metadata_factory'
+        calls:
+            - [setContainer, ['@Psr\Container\ContainerInterface']]
+        tags:
+            - { name: enhavo_api.endpoint }
+            - { name: container.service_subscriber }
+
+    Enhavo\Bundle\ResourceBundle\Endpoint\Type\ResourceApiDeleteEndpointType:
+        arguments:
+            - '@Enhavo\Bundle\ResourceBundle\Resource\ResourceManager'
+            - '@serializer.mapping.class_metadata_factory'
+        calls:
+            - [setContainer, ['@Psr\Container\ContainerInterface']]
+        tags:
+            - { name: enhavo_api.endpoint }
+            - { name: container.service_subscriber }
+
     Enhavo\Bundle\ResourceBundle\Endpoint\Type\ResourceCreateEndpointType:
         arguments:
             - '@Enhavo\Bundle\ResourceBundle\Input\InputFactory'

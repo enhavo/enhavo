@@ -271,4 +271,9 @@ trait EndpointTrait
     {
         return $this->container->get('serializer')->normalize($object, $format, $context);
     }
+
+    protected function denormalize(mixed $data, string $type, ?string $format = null, array $context = [])
+    {
+        return $this->container->get('serializer')->denormalize($data, $type, $format, $context);
+    }
 }
