@@ -1,0 +1,27 @@
+Enhavo\Bundle\AiBundle\Entity\Session:
+    attributes:
+        id:
+            groups: ['endpoint']
+        title:
+            groups: ['endpoint', 'endpoint.populate']
+        agent:
+            groups: ['endpoint', 'endpoint.populate']
+        createdAt:
+            groups: ['endpoint']
+        updatedAt:
+            groups: ['endpoint']
+
+Enhavo\Bundle\AiBundle\Entity\Message:
+    attributes:
+        id:
+            groups: ['endpoint']
+        role:
+            groups: ['endpoint']
+        content:
+            groups: ['endpoint', 'endpoint.populate']
+        reasoning:
+            groups: ['endpoint']
+        model:
+            groups: ['endpoint']
+        createdAt:
+            groups: ['endpoint']

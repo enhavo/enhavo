@@ -13,7 +13,9 @@
   ],
   "require": {
     "php": "^8.4",
-    "symfony/ai-bundle": "^0.14"
+    "enhavo/resource-bundle": "^0.16",
+    "symfony/ai-bundle": "^0.14",
+    "symfony/ai-agent": "^0.14"
   },
   "autoload": {
     "psr-4": { "Enhavo\\Bundle\\AiBundle\\": "" }

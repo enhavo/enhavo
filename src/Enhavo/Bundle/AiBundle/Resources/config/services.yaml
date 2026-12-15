@@ -2,26 +2,12 @@ services:
     Enhavo\Bundle\AiBundle\Endpoint\Type\MessageAddEndpointType:
         arguments:
             - '@Enhavo\Bundle\ResourceBundle\Resource\ResourceManager'
+            - '@Enhavo\Bundle\AiBundle\Manager\AiManager'
         calls:
             - [setContainer, ['@Psr\Container\ContainerInterface']]
         tags:
             - { name: enhavo_api.endpoint }
-
-    Enhavo\Bundle\AiBundle\Endpoint\Type\MessageDeleteEndpointType:
-        arguments:
-            - '@Enhavo\Bundle\ResourceBundle\Resource\ResourceManager'
-        calls:
-            - [setContainer, ['@Psr\Container\ContainerInterface']]
-        tags:
-            - { name: enhavo_api.endpoint }
-
-    Enhavo\Bundle\AiBundle\Endpoint\Type\MessageHistoryEndpointType:
-        arguments:
-            - '@Enhavo\Bundle\ResourceBundle\Resource\ResourceManager'
-        calls:
-            - [setContainer, ['@Psr\Container\ContainerInterface']]
-        tags:
-            - { name: enhavo_api.endpoint }
+            - { name: container.service_subscriber }
 
     Enhavo\Bundle\AiBundle\Endpoint\Type\SessionListEndpointType:
         arguments:
@@ -30,3 +16,9 @@ services:
             - [setContainer, ['@Psr\Container\ContainerInterface']]
         tags:
             - { name: enhavo_api.endpoint }
+            - { name: container.service_subscriber }
+
+    Enhavo\Bundle\AiBundle\Manager\AiManager:
+        arguments:
+            - !tagged_locator { tag: 'ai.agent', index_by: 'name' }
+            - !tagged_locator { tag: 'ai.toolbox', index_by: 'name' }

@@ -1,0 +1,4 @@
+Enhavo\Bundle\AiBundle\Entity\Message:
+    properties:
+        content:
+            - NotBlank: ~

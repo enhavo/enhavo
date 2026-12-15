@@ -12,13 +12,13 @@
 namespace Enhavo\Bundle\AiBundle\Model;
 
 use Doctrine\Common\Collections\Collection;
+use Enhavo\Bundle\ResourceBundle\Model\Timestampable;
 
-interface SessionInterface
+interface SessionInterface extends Timestampable
 {
     public ?int $id { get; }
     public ?string $title { get; set; }
-    public ?\DateTime $createdAt { get; set; }
-    public ?\DateTime $updatedAt { get; set; }
+    public ?string $agent { get; set; }
 
     /** @var Collection<int, MessageInterface> */
     public Collection $messages { get; }

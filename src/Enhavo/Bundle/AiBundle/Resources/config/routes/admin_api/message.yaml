@@ -12,12 +12,5 @@ enhavo_ai_admin_api_message_delete:
     defaults:
         _expose: admin_api
         _endpoint:
-            type: ai_message_delete
-
-enhavo_ai_admin_api_message_history:
-    path: /session/{id}/message/history
-    methods: [GET]
-    defaults:
-        _expose: admin_api
-        _endpoint:
-            type: ai_message_history
+            type: resource_api_delete
+            resource: enhavo_ai.message

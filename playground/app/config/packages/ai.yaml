@@ -1,0 +1,15 @@
+parameters:
+    env(AI_BASE_URL): 'https://api.openai.com'
+    env(AI_API_KEY): ''
+    env(AI_MODEL): 'gpt-4o-mini'
+
+ai:
+    platform:
+        generic:
+            default:
+                base_url: '%env(AI_BASE_URL)%'
+                api_key: '%env(AI_API_KEY)%'
+    agent:
+        default:
+            platform: 'ai.platform.generic.default'
+            model: '%env(AI_MODEL)%'

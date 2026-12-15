@@ -11,15 +11,15 @@
 
 namespace Enhavo\Bundle\AiBundle\Model;
 
-interface MessageInterface
+use Enhavo\Bundle\ResourceBundle\Model\Timestampable;
+
+interface MessageInterface extends Timestampable
 {
     public const ROLE_SYSTEM = 'system';
     public const ROLE_USER = 'user';
     public const ROLE_ASSISTANT = 'assistant';
 
-    public ?int $id { get; }
     public ?SessionInterface $session { get; set; }
     public ?string $role { get; set; }
     public ?string $content { get; set; }
-    public ?\DateTime $createdAt { get; set; }
 }

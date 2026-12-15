@@ -11,60 +11,72 @@
 
 namespace Enhavo\Bundle\AiBundle\Endpoint\Type;
 
+use Enhavo\Bundle\AiBundle\Manager\AiManager;
 use Enhavo\Bundle\AiBundle\Model\MessageInterface;
 use Enhavo\Bundle\AiBundle\Model\SessionInterface;
 use Enhavo\Bundle\ApiBundle\Data\Data;
 use Enhavo\Bundle\ApiBundle\Endpoint\AbstractEndpointType;
 use Enhavo\Bundle\ApiBundle\Endpoint\Context;
+use Enhavo\Bundle\ResourceBundle\Endpoint\Trait\ResourceApiTrait;
 use Enhavo\Bundle\ResourceBundle\Resource\ResourceManager;
+use Symfony\AI\Platform\Message\Message;
+use Symfony\AI\Platform\Message\MessageBag;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class MessageAddEndpointType extends AbstractEndpointType
 {
-    use MessageDataTrait;
+    use ResourceApiTrait;
 
     public function __construct(
         private readonly ResourceManager $resourceManager,
+        private readonly AiManager $aiManager,
     ) {
     }
 
     public function handleRequest($options, Request $request, Data $data, Context $context): void
     {
-        /** @var SessionInterface|null $session */
-        $session = $this->resourceManager->getRepository($options['session'])->find($request->attributes->get('id'));
-        if (null === $session) {
-            throw $this->createNotFoundException();
-        }
+        /** @var SessionInterface $session */
+        $session = $this->findResource(['resource' => 'enhavo_ai.session'], $request);
 
-        $content = trim((string) $request->getPayload()->get('content'));
-        if ('' === $content) {
-            $context->setStatusCode(400);
-            $data['success'] = false;
-            $data['message'] = 'Message content is empty';
+        /** @var MessageInterface $message */
+        $message = $this->resourceManager->getFactory('enhavo_ai.message')->createNew();
+        $message->role = MessageInterface::ROLE_USER;
 
+        if (!$this->populateResource($message, ['resource' => 'enhavo_ai.message', 'populate_groups' => ['endpoint.populate']], $request, $data, $context)) {
             return;
         }
 
-        /** @var MessageInterface $message */
-        $message = $this->resourceManager->getFactory($options['message'])->createNew();
-        $message->role = MessageInterface::ROLE_USER;
-        $message->content = $content;
-        $message->createdAt = new \DateTime();
         $session->addMessage($message);
+        $this->resourceManager->save($session);
 
-        $this->resourceManager->save($message);
+        $result = $this->aiManager->getAgent($session->agent ?? 'default')->call($this->createMessageBag($session))->getResult();
 
-        $data['success'] = true;
-        $data['message'] = $this->getMessageData($message);
+        /** @var MessageInterface $reply */
+        $reply = $this->resourceManager->getFactory('enhavo_ai.message')->createNew();
+        $reply->role = MessageInterface::ROLE_ASSISTANT;
+        $content = $result->getContent();
+        $reply->content = null === $content || is_string($content) ? $content : json_encode($content);
+
+        $session->addMessage($reply);
+        $this->resourceManager->save($session);
+
+        $data['message'] = $this->normalize($message, null, ['groups' => ['endpoint']]);
+        $data['reply'] = $this->normalize($reply, null, ['groups' => ['endpoint']]);
     }
 
-    public function configureOptions(OptionsResolver $resolver): void
+    private function createMessageBag(SessionInterface $session): MessageBag
     {
-        $resolver->setDefaults([
-            'session' => 'enhavo_ai.session',
-            'message' => 'enhavo_ai.message',
-        ]);
+        $bag = new MessageBag();
+        foreach ($session->messages as $message) {
+            match ($message->role) {
+                MessageInterface::ROLE_SYSTEM => $bag->add(Message::forSystem((string) $message->content)),
+                MessageInterface::ROLE_USER => $bag->add(Message::ofUser((string) $message->content)),
+                MessageInterface::ROLE_ASSISTANT => $bag->add(Message::ofAssistant((string) $message->content)),
+                default => null,
+            };
+        }
+
+        return $bag;
     }
 
     public static function getName(): ?string

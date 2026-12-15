@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping">
+    <entity name="Enhavo\Bundle\AiBundle\Entity\Message" table="ai_message" repository-class="Enhavo\Bundle\AiBundle\Repository\MessageRepository">
+        <id name="id" type="integer" column="id">
+            <generator />
+        </id>
+
+        <field name="role" length="32" nullable="true" />
+        <field name="content" type="text" nullable="true" />
+        <field name="reasoning" type="text" nullable="true" />
+        <field name="model" nullable="true" />
+
+        <many-to-one field="session" target-entity="Enhavo\Bundle\AiBundle\Model\SessionInterface" inversed-by="messages">
+            <join-column on-delete="CASCADE" />
+        </many-to-one>
+    </entity>
+</doctrine-mapping>

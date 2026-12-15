@@ -5,3 +5,39 @@ enhavo_ai_admin_api_session_list:
         _expose: admin_api
         _endpoint:
             type: ai_session_list
+
+enhavo_ai_admin_api_session_create:
+    path: /session/create
+    methods: [POST]
+    defaults:
+        _expose: admin_api
+        _endpoint:
+            type: resource_api_create
+            resource: enhavo_ai.session
+
+enhavo_ai_admin_api_session_read:
+    path: /session/{id}
+    methods: [GET]
+    defaults:
+        _expose: admin_api
+        _endpoint:
+            type: resource_api_read
+            resource: enhavo_ai.session
+
+enhavo_ai_admin_api_session_update:
+    path: /session/{id}/update
+    methods: [POST]
+    defaults:
+        _expose: admin_api
+        _endpoint:
+            type: resource_api_update
+            resource: enhavo_ai.session
+
+enhavo_ai_admin_api_session_delete:
+    path: /session/{id}/delete
+    methods: [DELETE]
+    defaults:
+        _expose: admin_api
+        _endpoint:
+            type: resource_api_delete
+            resource: enhavo_ai.session

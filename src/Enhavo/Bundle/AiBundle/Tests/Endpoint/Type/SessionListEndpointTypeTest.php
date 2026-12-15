@@ -15,7 +15,6 @@ use Enhavo\Bundle\AiBundle\Endpoint\Type\SessionListEndpointType;
 use Enhavo\Bundle\AiBundle\Entity\Session;
 use Enhavo\Bundle\ApiBundle\Data\Data;
 use Enhavo\Bundle\ApiBundle\Endpoint\Context;
-use Enhavo\Bundle\ApiBundle\Tests\EndpointTestTrait;
 use Enhavo\Bundle\ResourceBundle\Repository\EntityRepository;
 use Enhavo\Bundle\ResourceBundle\Resource\ResourceManager;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -24,9 +23,9 @@ use Symfony\Component\HttpFoundation\Request;
 
 class SessionListEndpointTypeTest extends TestCase
 {
-    use EndpointTestTrait;
+    use SerializerTestTrait;
 
-    private const OPTIONS = ['session' => 'enhavo_ai.session'];
+    private const OPTIONS = [];
 
     private ResourceManager|MockObject $resourceManager;
     private EntityRepository|MockObject $repository;
@@ -36,13 +35,13 @@ class SessionListEndpointTypeTest extends TestCase
         $this->repository = $this->getMockBuilder(EntityRepository::class)->disableOriginalConstructor()->getMock();
 
         $this->resourceManager = $this->getMockBuilder(ResourceManager::class)->disableOriginalConstructor()->getMock();
-        $this->resourceManager->method('getRepository')->willReturn($this->repository);
+        $this->resourceManager->method('getRepository')->with('enhavo_ai.session')->willReturn($this->repository);
     }
 
     private function createInstance(): SessionListEndpointType
     {
         $instance = new SessionListEndpointType($this->resourceManager);
-        $this->enhanceEndpoint($instance);
+        $this->enhanceSerializer($instance);
 
         return $instance;
     }

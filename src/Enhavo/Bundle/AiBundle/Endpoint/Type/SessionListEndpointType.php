@@ -17,7 +17,6 @@ use Enhavo\Bundle\ApiBundle\Endpoint\AbstractEndpointType;
 use Enhavo\Bundle\ApiBundle\Endpoint\Context;
 use Enhavo\Bundle\ResourceBundle\Resource\ResourceManager;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class SessionListEndpointType extends AbstractEndpointType
 {
@@ -29,21 +28,9 @@ class SessionListEndpointType extends AbstractEndpointType
     public function handleRequest($options, Request $request, Data $data, Context $context): void
     {
         /** @var SessionInterface[] $sessions */
-        $sessions = $this->resourceManager->getRepository($options['session'])->findBy([], ['updatedAt' => 'DESC', 'id' => 'DESC']);
+        $sessions = $this->resourceManager->getRepository('enhavo_ai.session')->findBy([], ['updatedAt' => 'DESC', 'id' => 'DESC']);
 
-        $data['sessions'] = array_map(fn (SessionInterface $session) => [
-            'id' => $session->id,
-            'title' => $session->title,
-            'createdAt' => $session->createdAt?->format(\DateTimeInterface::ATOM),
-            'updatedAt' => $session->updatedAt?->format(\DateTimeInterface::ATOM),
-        ], $sessions);
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'session' => 'enhavo_ai.session',
-        ]);
+        $data['sessions'] = $this->normalize($sessions, null, ['groups' => ['endpoint']]);
     }
 
     public static function getName(): ?string

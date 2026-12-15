@@ -13,33 +13,21 @@ namespace Enhavo\Bundle\AiBundle\Entity;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
-use Doctrine\DBAL\Types\Types;
-use Doctrine\ORM\Mapping as ORM;
 use Enhavo\Bundle\AiBundle\Model\MessageInterface;
 use Enhavo\Bundle\AiBundle\Model\SessionInterface;
-use Enhavo\Bundle\AiBundle\Repository\SessionRepository;
+use Enhavo\Bundle\ResourceBundle\Entity\IdentifiableTrait;
+use Enhavo\Bundle\ResourceBundle\Entity\TimestampableTrait;
 
-#[ORM\Entity(repositoryClass: SessionRepository::class)]
-#[ORM\Table(name: 'ai_session')]
 class Session implements SessionInterface
 {
-    #[ORM\Id]
-    #[ORM\GeneratedValue]
-    #[ORM\Column(type: Types::INTEGER)]
-    public ?int $id = null;
+    use IdentifiableTrait;
+    use TimestampableTrait;
 
-    #[ORM\Column(type: Types::STRING, nullable: true)]
     public ?string $title = null;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
-    public ?\DateTime $createdAt = null;
-
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
-    public ?\DateTime $updatedAt = null;
+    public ?string $agent = 'default';
 
     /** @var Collection<int, MessageInterface> */
-    #[ORM\OneToMany(targetEntity: MessageInterface::class, mappedBy: 'session', cascade: ['persist', 'remove', 'refresh'], orphanRemoval: true)]
-    #[ORM\OrderBy(['createdAt' => 'ASC'])]
     public Collection $messages;
 
     public function __construct()
