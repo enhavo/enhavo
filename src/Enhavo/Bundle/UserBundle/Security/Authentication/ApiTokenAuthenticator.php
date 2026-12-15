@@ -12,6 +12,7 @@
 namespace Enhavo\Bundle\UserBundle\Security\Authentication;
 
 use Enhavo\Bundle\UserBundle\Repository\UserRepository;
+use Enhavo\Bundle\UserBundle\Security\Authentication\Badge\ApiTokenBadge;
 use Enhavo\Bundle\UserBundle\Security\Authentication\Badge\CsrfDisableFormProtectionBadge;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -52,6 +53,7 @@ class ApiTokenAuthenticator extends AbstractAuthenticator
 
         return new SelfValidatingPassport(new UserBadge($userIdentifier), [
             new CsrfDisableFormProtectionBadge(),
+            new ApiTokenBadge(),
         ]);
     }
 

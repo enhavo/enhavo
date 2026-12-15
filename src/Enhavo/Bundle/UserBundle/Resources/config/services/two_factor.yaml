@@ -34,3 +34,5 @@ services:
             - '@translator'
         tags:
             - { name: scheb_two_factor.provider, alias: enhavo_email_two_factor_provider }
+
+    Enhavo\Bundle\UserBundle\TwoFactor\ApiTokenTwoFactorCondition: ~

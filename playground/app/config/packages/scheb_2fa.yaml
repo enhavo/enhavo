@@ -1,1 +1,2 @@
 scheb_two_factor:
+    two_factor_condition: Enhavo\Bundle\UserBundle\TwoFactor\ApiTokenTwoFactorCondition
