@@ -11,10 +11,10 @@
 
 namespace Enhavo\Bundle\ResourceBundle\Tests\EventListener;
 
-use Enhavo\Bundle\FrameworkBundle\Entity\TimestampableTrait;
-use Enhavo\Bundle\FrameworkBundle\Model\Timestampable;
+use Enhavo\Bundle\ResourceBundle\Entity\TimestampableTrait;
 use Enhavo\Bundle\ResourceBundle\Event\ResourceEvent;
 use Enhavo\Bundle\ResourceBundle\EventListener\TimestampableSubscriber;
+use Enhavo\Bundle\ResourceBundle\Model\Timestampable;
 use PHPUnit\Framework\TestCase;
 
 class TimestampableSubscriberTest extends TestCase

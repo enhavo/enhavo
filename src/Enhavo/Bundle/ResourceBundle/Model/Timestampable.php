@@ -9,11 +9,10 @@
  * file that was distributed with this source code.
  */
 
-namespace Enhavo\Bundle\FrameworkBundle\Entity;
+namespace Enhavo\Bundle\ResourceBundle\Model;
 
-trait TimestampableTrait
+interface Timestampable
 {
-    public ?\DateTime $createdAt = null;
-
-    public ?\DateTime $updatedAt = null;
+    public ?\DateTime $createdAt { get; set; }
+    public ?\DateTime $updatedAt { get; set; }
 }

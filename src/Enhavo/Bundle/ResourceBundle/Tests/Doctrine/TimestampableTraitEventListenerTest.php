@@ -9,13 +9,13 @@
  * file that was distributed with this source code.
  */
 
-namespace Enhavo\Bundle\FrameworkBundle\Tests\EventListener;
+namespace Enhavo\Bundle\ResourceBundle\Tests\Doctrine;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Event\LoadClassMetadataEventArgs;
 use Doctrine\ORM\Mapping\ClassMetadata;
-use Enhavo\Bundle\FrameworkBundle\Entity\TimestampableTrait;
-use Enhavo\Bundle\FrameworkBundle\EventListener\TimestampableTraitEventListener;
+use Enhavo\Bundle\ResourceBundle\Doctrine\TimestampableTraitEventListener;
+use Enhavo\Bundle\ResourceBundle\Entity\TimestampableTrait;
 use PHPUnit\Framework\TestCase;
 
 class TimestampableTraitEventListenerTest extends TestCase

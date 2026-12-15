@@ -9,7 +9,7 @@
  * file that was distributed with this source code.
  */
 
-namespace Enhavo\Bundle\FrameworkBundle\EventListener;
+namespace Enhavo\Bundle\ResourceBundle\Doctrine;
 
 use Doctrine\ORM\Event\LoadClassMetadataEventArgs;
 use Doctrine\ORM\Mapping\ClassMetadata;
@@ -17,9 +17,13 @@ use Doctrine\ORM\Mapping\ClassMetadata;
 /**
  * Maps the fields of an entity trait, so an entity using the trait needs no mapping for its fields,
  * whatever mapping driver it uses. A field the entity maps itself (or inherits) is left as it is.
+ * Subclasses may also fill the values of the fields on lifecycle events.
  */
 abstract class AbstractEntityTraitEventListener
 {
+    /** @var array<string, bool> */
+    private array $usesTrait = [];
+
     public function loadClassMetadata(LoadClassMetadataEventArgs $args): void
     {
         /** @var ClassMetadata $metadata */
@@ -28,7 +32,7 @@ abstract class AbstractEntityTraitEventListener
             return;
         }
 
-        if (!isset($this->getTraits($metadata->getName())[$this->getTrait()])) {
+        if (!$this->usesTrait($metadata->getName())) {
             return;
         }
 
@@ -53,6 +57,13 @@ abstract class AbstractEntityTraitEventListener
             'type' => $type,
             'nullable' => true,
         ], $options));
+    }
+
+    protected function usesTrait(object|string $class): bool
+    {
+        $class = is_object($class) ? $class::class : $class;
+
+        return $this->usesTrait[$class] ??= isset($this->getTraits($class)[$this->getTrait()]);
     }
 
     /**

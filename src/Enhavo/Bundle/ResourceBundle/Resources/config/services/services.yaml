@@ -85,6 +85,15 @@ services:
         tags:
             - { name: doctrine.event_listener, event: loadClassMetadata, method: loadClassMetadata }
 
+    Enhavo\Bundle\ResourceBundle\Doctrine\IdentifiableTraitEventListener:
+        tags:
+            - { name: doctrine.event_listener, event: loadClassMetadata }
+            - { name: doctrine.event_listener, event: prePersist }
+
+    Enhavo\Bundle\ResourceBundle\Doctrine\TimestampableTraitEventListener:
+        tags:
+            - { name: doctrine.event_listener, event: loadClassMetadata }
+
     Enhavo\Bundle\ResourceBundle\Maker\MakeFilter:
         tags:
             - { name: 'maker.command' }

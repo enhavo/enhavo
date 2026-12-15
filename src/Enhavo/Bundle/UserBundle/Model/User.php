@@ -12,7 +12,7 @@
 namespace Enhavo\Bundle\UserBundle\Model;
 
 use Doctrine\Common\Collections\ArrayCollection;
-use Enhavo\Bundle\FrameworkBundle\Entity\TimestampableTrait;
+use Enhavo\Bundle\ResourceBundle\Entity\TimestampableTrait;
 
 class User implements UserInterface, ApiTokenAwareInterface, TwoFactorInterface
 {

@@ -9,14 +9,15 @@
  * file that was distributed with this source code.
  */
 
-namespace Enhavo\Bundle\FrameworkBundle\Tests\EventListener;
+namespace Enhavo\Bundle\ResourceBundle\Tests\Doctrine;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Event\LoadClassMetadataEventArgs;
+use Doctrine\ORM\Event\PrePersistEventArgs;
 use Doctrine\ORM\Id\IdentityGenerator;
 use Doctrine\ORM\Mapping\ClassMetadata;
-use Enhavo\Bundle\FrameworkBundle\Entity\IdentifiableTrait;
-use Enhavo\Bundle\FrameworkBundle\EventListener\IdentifiableTraitEventListener;
+use Enhavo\Bundle\ResourceBundle\Doctrine\IdentifiableTraitEventListener;
+use Enhavo\Bundle\ResourceBundle\Entity\IdentifiableTrait;
 use PHPUnit\Framework\TestCase;
 
 class IdentifiableTraitEventListenerTest extends TestCase
@@ -63,6 +64,36 @@ class IdentifiableTraitEventListenerTest extends TestCase
 
         $this->assertSame('bigint', $metadata->getFieldMapping('id')->type);
         $this->assertTrue($metadata->hasField('uuid'));
+    }
+
+    private function prePersist(object $entity): void
+    {
+        (new IdentifiableTraitEventListener())->prePersist(new PrePersistEventArgs($entity, $this->createStub(EntityManagerInterface::class)));
+    }
+
+    public function testPrePersistGeneratesUuid(): void
+    {
+        $entity = new IdentifiableTraitEventListenerEntity();
+        $this->prePersist($entity);
+
+        $this->assertMatchesRegularExpression('/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/', $entity->uuid);
+    }
+
+    public function testPrePersistKeepsUuid(): void
+    {
+        $entity = new IdentifiableTraitEventListenerEntity();
+        $entity->uuid = 'existing';
+        $this->prePersist($entity);
+
+        $this->assertSame('existing', $entity->uuid);
+    }
+
+    public function testPrePersistIgnoresClassWithoutTrait(): void
+    {
+        $entity = new \stdClass();
+        $this->prePersist($entity);
+
+        $this->assertFalse(isset($entity->uuid));
     }
 }
 

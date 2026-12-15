@@ -98,11 +98,3 @@ services:
     Enhavo\Bundle\FrameworkBundle\Translation\TranslationDumper:
         arguments:
             - [] # pass empty array, this will be replaced by TranslationDumperCompilerPass
-
-    Enhavo\Bundle\FrameworkBundle\EventListener\IdentifiableTraitEventListener:
-        tags:
-            - { name: doctrine.event_listener, event: loadClassMetadata }
-
-    Enhavo\Bundle\FrameworkBundle\EventListener\TimestampableTraitEventListener:
-        tags:
-            - { name: doctrine.event_listener, event: loadClassMetadata }

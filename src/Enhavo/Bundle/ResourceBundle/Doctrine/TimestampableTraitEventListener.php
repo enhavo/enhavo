@@ -9,11 +9,11 @@
  * file that was distributed with this source code.
  */
 
-namespace Enhavo\Bundle\FrameworkBundle\EventListener;
+namespace Enhavo\Bundle\ResourceBundle\Doctrine;
 
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping\ClassMetadata;
-use Enhavo\Bundle\FrameworkBundle\Entity\TimestampableTrait;
+use Enhavo\Bundle\ResourceBundle\Entity\TimestampableTrait;
 
 class TimestampableTraitEventListener extends AbstractEntityTraitEventListener
 {

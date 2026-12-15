@@ -9,11 +9,10 @@
  * file that was distributed with this source code.
  */
 
-namespace Enhavo\Bundle\FrameworkBundle\Entity;
+namespace Enhavo\Bundle\ResourceBundle\Model;
 
-trait IdentifiableTrait
+interface Identifiable
 {
-    public ?int $id = null;
-
-    public ?string $uuid = null;
+    public ?int $id { get; }
+    public ?string $uuid { get; set; }
 }

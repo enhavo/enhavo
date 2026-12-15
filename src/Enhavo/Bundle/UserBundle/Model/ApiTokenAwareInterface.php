@@ -11,7 +11,7 @@
 
 namespace Enhavo\Bundle\UserBundle\Model;
 
-use Enhavo\Bundle\FrameworkBundle\Model\Timestampable;
+use Enhavo\Bundle\ResourceBundle\Model\Timestampable;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface as BaseUserInterface;
 

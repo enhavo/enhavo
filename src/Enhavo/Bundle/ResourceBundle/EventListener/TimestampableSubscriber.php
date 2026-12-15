@@ -13,13 +13,11 @@ namespace Enhavo\Bundle\ResourceBundle\EventListener;
 
 use Enhavo\Bundle\ResourceBundle\Event\ResourceEvent;
 use Enhavo\Bundle\ResourceBundle\Event\ResourceEvents;
+use Enhavo\Bundle\ResourceBundle\Model\Timestampable;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 class TimestampableSubscriber implements EventSubscriberInterface
 {
-    // referenced as string, so the framework bundle is not required
-    private const TIMESTAMPABLE = 'Enhavo\\Bundle\\FrameworkBundle\\Model\\Timestampable';
-
     public static function getSubscribedEvents(): array
     {
         return [
@@ -32,7 +30,7 @@ class TimestampableSubscriber implements EventSubscriberInterface
     {
         $resource = $event->getSubject();
 
-        if (is_a($resource, self::TIMESTAMPABLE)) {
+        if ($resource instanceof Timestampable) {
             $now = new \DateTime();
             $resource->updatedAt = $now;
             if (null === $resource->createdAt) {

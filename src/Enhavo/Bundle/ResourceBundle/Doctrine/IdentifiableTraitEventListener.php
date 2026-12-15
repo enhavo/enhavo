@@ -9,12 +9,14 @@
  * file that was distributed with this source code.
  */
 
-namespace Enhavo\Bundle\FrameworkBundle\EventListener;
+namespace Enhavo\Bundle\ResourceBundle\Doctrine;
 
 use Doctrine\DBAL\Types\Types;
+use Doctrine\ORM\Event\PrePersistEventArgs;
 use Doctrine\ORM\Id\IdentityGenerator;
 use Doctrine\ORM\Mapping\ClassMetadata;
-use Enhavo\Bundle\FrameworkBundle\Entity\IdentifiableTrait;
+use Enhavo\Bundle\ResourceBundle\Entity\IdentifiableTrait;
+use Symfony\Component\Uid\Uuid;
 
 class IdentifiableTraitEventListener extends AbstractEntityTraitEventListener
 {
@@ -37,5 +39,13 @@ class IdentifiableTraitEventListener extends AbstractEntityTraitEventListener
         }
 
         $this->mapField($metadata, 'uuid', Types::STRING, ['length' => 36, 'unique' => true]);
+    }
+
+    public function prePersist(PrePersistEventArgs $args): void
+    {
+        $entity = $args->getObject();
+        if ($this->usesTrait($entity) && null === $entity->uuid) {
+            $entity->uuid = Uuid::v4()->toRfc4122();
+        }
     }
 }
