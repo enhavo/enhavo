@@ -1,4 +1,5 @@
 /config/reference.php
+/config/schema.json
 /public/bundles/
 /public/build/*
 !/public/build/.gitignore

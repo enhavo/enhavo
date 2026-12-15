@@ -28,6 +28,7 @@
 /drivers
 /config/block/
 /config/reference.php
+/config/schema.json
 /.env.local
 /.env.*.local
 /var
