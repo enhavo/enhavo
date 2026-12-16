@@ -41,6 +41,7 @@ class EnhavoFrameworkExtension extends Extension implements PrependExtensionInte
         $container->setParameter('enhavo_framework.endpoint.template_url_prefix', $config['endpoint']['template_url_prefix'] ?? null);
         $container->setParameter('enhavo_framework.areas', $config['area'] ?? []);
         $container->setParameter('enhavo_framework.vite.builds', $config['vite']['builds'] ?? []);
+        $container->setParameter('enhavo_framework.tools', $config['tools'] ?? []);
 
         $loader = new YamlFileLoader($container, new FileLocator(__DIR__.'/../Resources/config'));
 
@@ -52,6 +53,7 @@ class EnhavoFrameworkExtension extends Extension implements PrependExtensionInte
         $loader->load('services/command.yaml');
         $loader->load('services/maker.yaml');
         $loader->load('services/twig.yaml');
+        $loader->load('services/tool.yaml');
     }
 
     public function prepend(ContainerBuilder $container): void

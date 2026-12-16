@@ -15,7 +15,11 @@ use Enhavo\Bundle\FrameworkBundle\DependencyInjection\Compiler\InitCompilerPass;
 use Enhavo\Bundle\FrameworkBundle\Init\InitInterface;
 use Enhavo\Bundle\FrameworkBundle\Template\TemplateResolverInterface;
 use Enhavo\Bundle\FrameworkBundle\Vue\RouteProvider\RouteProvider;
+use Enhavo\Bundle\FrameworkBundle\Tool\Tool;
+use Enhavo\Bundle\FrameworkBundle\Tool\ToolTypeExtensionInterface;
+use Enhavo\Bundle\FrameworkBundle\Tool\ToolTypeInterface;
 use Enhavo\Component\Type\TypeCompilerPass;
+use Enhavo\Component\Type\TypeExtensionCompilerPass;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\HttpKernel\Bundle\Bundle;
 use Enhavo\Bundle\FrameworkBundle\DependencyInjection\Compiler\LocaleResolverCompilerPass;
@@ -64,5 +68,21 @@ class EnhavoFrameworkBundle extends Bundle
         $container->addCompilerPass(
             new TypeCompilerPass('VueRouteProvider', 'enhavo_app.vue_route_provider', RouteProvider::class)
         );
+
+        $container->addCompilerPass(
+            new TypeCompilerPass('Tool', 'enhavo_framework.tool', Tool::class)
+        );
+
+        $container->addCompilerPass(
+            new TypeExtensionCompilerPass('Tool', 'enhavo_framework.tool_extension')
+        );
+
+        $container->registerForAutoconfiguration(ToolTypeInterface::class)
+            ->addTag('enhavo_framework.tool')
+        ;
+
+        $container->registerForAutoconfiguration(ToolTypeExtensionInterface::class)
+            ->addTag('enhavo_framework.tool_extension')
+        ;
     }
 }

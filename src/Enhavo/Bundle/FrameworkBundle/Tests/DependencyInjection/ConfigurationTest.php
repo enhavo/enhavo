@@ -124,4 +124,37 @@ class ConfigurationTest extends TestCase
             ],
         ], $config['area']);
     }
+
+    public function testToolsMerge()
+    {
+        $a = [
+            'tools' => [
+                'page_create' => ['type' => 'resource_create', 'input' => 'app.page'],
+                'page_update' => ['type' => 'resource_update', 'input' => 'app.page'],
+            ],
+        ];
+
+        $b = [
+            'tools' => [
+                'page_update' => ['type' => 'resource_update', 'input' => 'app.page', 'description' => 'Updates a page'],
+                'article_create' => ['type' => 'resource_create', 'input' => 'app.article'],
+            ],
+        ];
+
+        $configuration = new Configuration();
+        $config = $this->process($configuration, [$a, $b]);
+
+        $this->assertEquals([
+            'page_create' => ['type' => 'resource_create', 'input' => 'app.page'],
+            'page_update' => ['type' => 'resource_update', 'input' => 'app.page', 'description' => 'Updates a page'],
+            'article_create' => ['type' => 'resource_create', 'input' => 'app.article'],
+        ], $config['tools']);
+    }
+
+    public function testToolsDefault()
+    {
+        $config = $this->process(new Configuration(), []);
+
+        $this->assertEquals([], $config['tools']);
+    }
 }

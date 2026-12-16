@@ -36,6 +36,7 @@ class Configuration implements ConfigurationInterface
         $this->addMailSectionSection($rootNode);
         $this->addTemplatePathsSection($rootNode);
         $this->addLocaleSection($rootNode);
+        $this->addToolSection($rootNode);
 
         return $treeBuilder;
     }
@@ -174,6 +175,18 @@ class Configuration implements ConfigurationInterface
             ->end();
     }
 
+
+    private function addToolSection(ArrayNodeDefinition $node)
+    {
+        $node
+            ->children()
+                ->arrayNode('tools')
+                    ->useAttributeAsKey('name')
+                    ->variablePrototype()->end()
+                ->end()
+            ->end()
+        ;
+    }
 
     private function addLocaleSection(ArrayNodeDefinition $node)
     {
