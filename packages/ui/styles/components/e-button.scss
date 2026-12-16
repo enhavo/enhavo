@@ -1,0 +1,10 @@
+.e-button {border-radius:var(--e-radius);padding:7px 12px;color:currentColor;
+  &:not(.is-disabled) {cursor:pointer;}
+  &.has-icon {display:flex;gap:8px;align-items:center;}
+  &.is-primary {--local-color:var(--e-color-primary);background:var(--local-color);color:var(--e-color-primary-contrast);}
+  &.is-secondary {background:var(--e-color-secondary);color:var(--e-color-secondary-contrast);}
+  &.is-neutral {border-color:var(--e-color-neutral);background:var(--e-color-neutral-contrast);border-width:1px;border-style:solid;}
+  &.is-round {border-radius:50%;width:40px;height:40px;text-align:center;padding:0;line-height:40px;
+    &.is-small {width:30px;height:30px;line-height:30px;}
+  }
+}

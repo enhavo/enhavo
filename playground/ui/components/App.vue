@@ -4,6 +4,7 @@
             <h2><router-link :to="{name: 'index'}">UI Playground</router-link></h2>
             <ul>
                 <li><router-link :to="{name: 'application'}">Application</router-link></li>
+                <li><router-link :to="{name: 'button'}">Button</router-link></li>
                 <li><router-link :to="{name: 'select'}">Select</router-link></li>
                 <li><router-link :to="{name: 'datepicker'}">Datepicker</router-link></li>
                 <li><router-link :to="{name: 'block-list'}">Block list</router-link></li>

@@ -1,0 +1,9 @@
+.e-frameset {display:grid;grid-template-areas:"top top top" "left main right";grid-template-columns:auto minmax(320px, 1fr) minmax(0, 0fr);grid-template-rows:auto 1fr;transition:grid-template-columns 200ms;
+  &:has(.is-right) {grid-template-columns:auto minmax(320px, 1fr) minmax(0, 1.4fr);}
+  &-frame {grid-area:var(--grid-area);
+    &.is-top {--grid-area:top;border-bottom:1px solid var(--e-color-neutral);background:var(--e-color-surface);color:var(--e-color-text-soft);}
+    &.is-left {--grid-area:left;padding:16px;border-right:1px solid var(--e-color-neutral);background:var(--e-color-neutral-soft);color:var(--e-color-text-soft);}
+    &.is-main {--grid-area:main;padding:16px;}
+    &.is-right {--grid-area:right;min-width:0;overflow:hidden;padding:16px;border-left:1px solid var(--e-color-neutral);}
+  }
+}

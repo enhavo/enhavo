@@ -1,8 +1,8 @@
 <template>
     <div class="e-chat-history">
         <div class="actions">
-            <button type="button" v-if="allowCreate">+ New chat</button>
-            <button type="button">Search chats</button>
+            <button type="button" class="e-button is-neutral has-icon" v-if="allowCreate"><span class="icon">+</span><span class="label">New chat</span></button>
+            <button type="button" class="e-button is-neutral has-icon"><span class="icon e-icon e-icon-search"></span><span class="label">Search chats</span></button>
         </div>
         <e-link-list v-model="activeId" :groups="history"></e-link-list>
     </div>

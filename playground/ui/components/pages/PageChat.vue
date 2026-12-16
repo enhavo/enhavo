@@ -1,19 +1,19 @@
 <template>
-    <div class="page-chat is-enhavo-default-layout">
-        <header class="page-chat__top e-grid-element" style="--grid-area:top;">
-            <e-top-bar :title="title" @toggleMenu="sidebar = !sidebar"></e-top-bar>
+    <div class="page-chat e-frameset">
+        <header class="page-chat__top e-frameset-frame is-top">
+            <e-top-bar :title="title" @toggleMenu="sidebar = !sidebar" @togglePreview="preview = !preview"></e-top-bar>
         </header>
 
-        <aside class="page-chat__left e-grid-element" :class="{collapsed: !sidebar}" style="--grid-area:left;">
+        <aside class="page-chat__left e-frameset-frame is-left" :class="{'is-collapsed': !sidebar}">
             <e-chat-history @change="title = $event?.label"></e-chat-history>
             <e-user-account :user="'Johannes'"></e-user-account>
         </aside>
 
-        <main class="e-grid-element" style="--grid-area:main;">
+        <main class="e-frameset-frame is-main">
             <e-chat></e-chat>
         </main>
 
-        <section class="page-chat__right e-grid-element" style="--grid-area:right;">
+        <section v-if="preview" class="page-chat__right e-frameset-frame is-right">
             <e-preview></e-preview>
         </section>
     </div>
@@ -28,6 +28,7 @@ import EUserAccount from "../basic/EUserAccount.vue";
 import ETopBar from "../basic/ETopBar.vue";
 
 const sidebar = ref(true);
+const preview = ref(true);
 
 /** Label of the active chat, reported by e-chat-history */
 const title = ref<string>();

@@ -1,11 +1,12 @@
 <template>
     <div class="e-top-bar">
-        <div class="brand">enhavo</div>
-        <button type="button" title="Toggle sidebar" @click="$emit('toggleMenu')">☰</button>
-        <span class="switch">
-                <button type="button" title="Admin">▦</button>
-                <button type="button" class="is-active" title="Chat">✦</button>
-            </span>
+        <a href="/" class="brand">enhavo</a>
+        <button class="e-button is-neutral" type="button" title="Toggle sidebar" @click="$emit('toggleMenu')">☰</button>
+        <button class="e-button is-neutral" type="button" title="Toggle Preview" @click="$emit('togglePreview')">(Test) Toggle Preview</button>
+        <div class="e-segmented-control">
+            <button class="control" type="button" title="Admin">▦</button>
+            <button class="control is-active" type="button" title="Chat">✦</button>
+        </div>
         <strong class="title">{{ title }}</strong>
         <span class="spacer"></span>
         <button type="button">DE ▾</button>

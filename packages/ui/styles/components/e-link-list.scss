@@ -3,5 +3,5 @@
     &:hover {background:rgba(#000, 0.05);}
     &.is-active {background:rgba(#000, 0.1);}
   }
-  .list-label {padding-left:4px;margin-bottom:4px;font-size:1.2rem;color:#666;}
+  .list-label {padding-left:4px;margin-bottom:4px;font-size:1.2rem;color:var(--e-color-text-muted);}
 }

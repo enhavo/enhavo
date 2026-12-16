@@ -1,0 +1,26 @@
+:root {
+  --e-font-family: 'Inter Variable';
+
+  --e-color-primary: #22B2BC;
+  --e-color-primary-soft: #E0F4F5;
+  --e-color-primary-contrast: #ffffff;
+  --e-color-secondary: #0D0D0D;
+  --e-color-secondary-contrast: #ffffff;
+  --e-color-danger: #C42339;
+  --e-color-danger-soft: #FFE8EB;
+  --e-color-text: #0D0D0D;
+  --e-color-text-soft: #333333;
+  --e-color-text-muted: #666666;
+  --e-color-text-contrast: #ffffff;
+  --e-color-neutral: #f1f1f1;
+  --e-color-neutral-hard: #e1e1e1;
+  --e-color-neutral-soft: #fafafa;
+  --e-color-neutral-contrast: #fff;
+  --e-color-border: #dddddd;
+  --e-color-surface: #ffffff;
+
+  --e-radius: 8px;
+  --e-radius-small: 4px;
+  --e-radius-large: 10px;
+  --e-focus-ring: 0 0 0 4px color-mix(in srgb, var(--e-color-primary) 20%, transparent);
+}

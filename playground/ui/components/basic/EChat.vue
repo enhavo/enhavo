@@ -14,7 +14,7 @@
                 </ul>
                 <p>Noch nichts ist veröffentlicht. Soll ich auch Teaserbilder erzeugen?</p>
                 <div class="chips">
-                    <button v-for="action in dummyActions" :key="action" type="button">{{ action }}</button>
+                    <button v-for="action in dummyActions" :key="action" type="button" class="e-chip is-neutral">{{ action }}</button>
                 </div>
             </div>
         </div>
@@ -24,10 +24,7 @@
                 <button type="button" title="Attach">📎</button>
                 <button type="button" title="Dictate">🎤</button>
                 <span class="spacer"></span>
-                <select>
-                    <option>Opus 5.5</option>
-                    <option>Sonnet 5.5</option>
-                </select>
+                <e-select :options="[{id:1, text:'Opus'},{id:2, text:'Sonnet'}]" :model-value="1" :config="{search:false}"></e-select>
                 <button type="submit" class="is-primary" title="Send">↑</button>
             </div>
         </form>
@@ -35,6 +32,7 @@
 </template>
 
 <script lang="ts" setup>
+import {Ajax, ESelect, SelectItem, SelectOptionsInput, SelectPlugin, SelectQuery} from "@enhavo/ui/select";
 
 const dummyArticles = [
     'Die richtige Ernährung für Hunde jedes Alters',

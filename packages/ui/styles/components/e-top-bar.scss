@@ -1,9 +1,6 @@
-.e-top-bar {display:flex;align-items:center;gap:8px;padding:8px 12px;background:#2f3d45;color:#fff;
-  button {border-color:#4b5563;background:transparent;color:#fff;}
-  .brand {width:160px;font-weight:600;}
+.e-top-bar {display:flex;align-items:center;gap:8px;padding:8px 12px;
+  .brand {width:174px;font-weight:600;background-image:url('../../../app/assets/images/enhavo-alt.svg');background-size:contain;background-repeat:no-repeat;text-indent:-99999px;}
   .spacer {flex:1;}
-  .switch {display:inline-flex;gap:2px;
-    button.is-active {background:#4b5563;}
-  }
+  .switch {display:inline-flex;gap:2px;}
   .title {margin-left:8px;}
 }

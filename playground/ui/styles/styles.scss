@@ -66,12 +66,11 @@
 .page-block-list__json {width:360px;max-height:calc(100vh - 220px);overflow:auto;padding:12px;border-radius:8px;background:#1e293b;color:#e2e8f0;font-size:11px;}
 
 // Chat: top bar, history left, chat in the middle, preview right
-.page-chat {height:calc(100vh - 60px);border:1px solid #ddd;font-size:14px;
-  &__left {display:flex;flex-direction:column;gap:4px;width:240px;padding:12px;border-right:1px solid #ddd;background:#f8f8f8;container-type:inline-size;
-    &.collapsed {width:80px;}
+.page-chat {height:calc(100vh - 60px);border:1px solid var(--e-color-neutral);
+  &__left {display:flex;flex-direction:column;gap:4px;width:240px;container-type:inline-size;transition:width 200ms;
+    &.is-collapsed {width:80px;}
     .e-user-account {margin-top:auto;}
   }
-  &__right {padding:12px;background:#f8f8f8;border-left:1px solid #ddd;}
   .e-preview {
     .dummy-content {
       .site-article {padding:24px 36px;}

@@ -1,0 +1,11 @@
+.e-segmented-control {border-radius:var(--e-radius-large);background:var(--e-color-neutral);padding:4px;display:flex;gap:4px;
+  &:hover {
+    .control {
+      &:not(.is-active) {background:color-mix(in srgb, var(--e-color-surface) 60%, transparent);}
+    }
+  }
+  .control {border-radius:var(--e-radius);padding:4px 12px;
+    &:not(.is-active) {color:var(--e-color-text-muted);}
+    &.is-active {background:var(--e-color-surface);color:var(--e-color-text);box-shadow:1px 1px 4px color-mix(in srgb, var(--e-color-text) 10%, transparent);}
+  }
+}

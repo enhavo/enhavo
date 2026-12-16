@@ -3,7 +3,7 @@
         <span class="avatar">{{ initials }}</span>
         <span class="name">{{ user }}</span>
         <span class="spacer"></span>
-        <button type="button" title="More">⋯</button>
+        <button type="button" class="e-button is-neutral" title="More">⋯</button>
     </div>
 </template>
 
