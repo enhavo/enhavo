@@ -12,6 +12,7 @@
 namespace Enhavo\Bundle\MediaLibraryBundle\Media;
 
 use Doctrine\ORM\EntityManagerInterface;
+use Enhavo\Bundle\AppBundle\Util\TokenGeneratorInterface;
 use Enhavo\Bundle\MediaBundle\Model\FileInterface;
 use Enhavo\Bundle\MediaLibraryBundle\Entity\File;
 use Enhavo\Bundle\MediaLibraryBundle\Model\ItemInterface;
@@ -27,6 +28,7 @@ class MediaLibraryManager
         private readonly TermRepository $termRepository,
         private readonly TranslatorInterface $translator,
         private readonly EntityManagerInterface $entityManager,
+        private readonly TokenGeneratorInterface $tokenGenerator,
     ) {
     }
 
@@ -57,7 +59,7 @@ class MediaLibraryManager
         }
         foreach ($usedFiles as $usedFile) {
             $usedFile->setChecksum($file->getChecksum());
-            $usedFile->setToken($file->getToken());
+            $usedFile->setToken($this->tokenGenerator->generateToken(10));
             $usedFile->setContent($file->getContent());
             if ($usedFile instanceof File) {
                 $formats = $usedFile->getFormats();

@@ -7,6 +7,7 @@ services:
             - '@enhavo_taxonomy.term.repository'
             - '@translator'
             - '@doctrine.orm.entity_manager'
+            - '@enhavo_app.util.secure_url_token_generator'
 
     Enhavo\Bundle\MediaLibraryBundle\EventListener\ContentTypeSubscriber:
         arguments:
