@@ -6,6 +6,11 @@
 
 namespace Enhavo\Bundle\MediaLibraryBundle\Media;
 
+<<<<<<< HEAD
+=======
+use Doctrine\ORM\EntityManagerInterface;
+use Enhavo\Bundle\AppBundle\Util\TokenGeneratorInterface;
+>>>>>>> ac2bc4a (fix: generate unique tokens for used media library files (#2525))
 use Enhavo\Bundle\MediaBundle\Model\FileInterface;
 use Enhavo\Bundle\MediaLibraryBundle\Repository\FileRepository;
 use Enhavo\Bundle\TaxonomyBundle\Repository\TermRepository;
@@ -13,9 +18,21 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 class MediaLibraryManager
 {
+<<<<<<< HEAD
     private array $contentTypes;
     private FileRepository $fileRepository;
     private TermRepository $termRepository;
+=======
+    public function __construct(
+        private readonly array $contentTypes,
+        private readonly FactoryInterface $itemFactory,
+        private readonly TermRepository $termRepository,
+        private readonly TranslatorInterface $translator,
+        private readonly EntityManagerInterface $entityManager,
+        private readonly TokenGeneratorInterface $tokenGenerator,
+    ) {
+    }
+>>>>>>> ac2bc4a (fix: generate unique tokens for used media library files (#2525))
 
     private TranslatorInterface $translator;
 
@@ -33,6 +50,36 @@ class MediaLibraryManager
         $this->translator = $translator;
     }
 
+<<<<<<< HEAD
+=======
+    public function replaceFile(ItemInterface $item, FileInterface $file): void
+    {
+        $oldFile = $item->getFile();
+        $usedFiles = $item->getUsedFiles();
+
+        $oldFile->setChecksum($file->getChecksum());
+        $oldFile->setToken($file->getToken());
+        $oldFile->setContent($file->getContent());
+
+        if ($oldFile instanceof File) {
+            $formats = $oldFile->getFormats();
+            foreach ($formats as $format) {
+                $this->entityManager->remove($format);
+            }
+        }
+        foreach ($usedFiles as $usedFile) {
+            $usedFile->setChecksum($file->getChecksum());
+            $usedFile->setToken($this->tokenGenerator->generateToken(10));
+            $usedFile->setContent($file->getContent());
+            if ($usedFile instanceof File) {
+                $formats = $usedFile->getFormats();
+                foreach ($formats as $format) {
+                    $this->entityManager->remove($format);
+                }
+            }
+        }
+    }
+>>>>>>> ac2bc4a (fix: generate unique tokens for used media library files (#2525))
 
     public function getTags()
     {

@@ -6,6 +6,11 @@ services:
             - '@enhavo_media.repository.file'
             - '@enhavo_taxonomy.repository.term'
             - '@translator'
+<<<<<<< HEAD
+=======
+            - '@doctrine.orm.entity_manager'
+            - '@enhavo_app.util.secure_url_token_generator'
+>>>>>>> ac2bc4a (fix: generate unique tokens for used media library files (#2525))
 
     Enhavo\Bundle\MediaLibraryBundle\EventListener\ContentTypeSubscriber:
         arguments:
