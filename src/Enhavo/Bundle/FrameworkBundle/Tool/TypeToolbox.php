@@ -25,14 +25,17 @@ use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
  */
 class TypeToolbox extends AbstractToolbox
 {
-    /** @var ToolMetadata[]|null */
-    private ?array $metadata = null;
+    /** Name of the tool that returns the full schema of a tool with a lazy schema */
+    public const string SCHEMA_TOOL = 'tool_schema';
 
     /**
-     * @param Tool[] $tools indexed by name
+     * @param Tool[]              $tools    indexed by name
+     * @param ToolMetadata[]|null $metadata what the agent sees, prepared by the ToolManager (lazy parameters for
+     *                                      lazy schemas, the schema tool); null for the full parameters of every tool
      */
     public function __construct(
         private readonly array $tools,
+        private ?array $metadata = null,
         LoggerInterface $logger = new NullLogger(),
         ?EventDispatcherInterface $eventDispatcher = null,
     ) {
@@ -59,6 +62,10 @@ class TypeToolbox extends AbstractToolbox
 
     protected function getExecutable(ToolMetadata $metadata): object
     {
+        if (self::SCHEMA_TOOL === $metadata->getName()) {
+            return $this;
+        }
+
         return $this->tools[$metadata->getName()] ?? throw ToolNotFoundException::notFoundForReference($metadata->getReference());
     }
 
@@ -72,7 +79,23 @@ class TypeToolbox extends AbstractToolbox
 
     protected function invoke(object $tool, ToolMetadata $metadata, array $arguments): mixed
     {
+        if ($tool === $this) {
+            return $this->getToolSchema($arguments['name'] ?? null);
+        }
+
         /* @var Tool $tool */
         return $tool->execute($arguments);
+    }
+
+    /**
+     * The full JSON schema of a tool, as string: an array would be serialized by Symfony AI and lose the "{}"
+     */
+    private function getToolSchema(mixed $name): string
+    {
+        if (!is_string($name) || !isset($this->tools[$name])) {
+            return sprintf('Unknown tool "%s", use one of: %s', is_scalar($name) ? $name : '', implode(', ', array_keys($this->tools)));
+        }
+
+        return json_encode($this->tools[$name]->getDefinition()->getParameters(), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
     }
 }

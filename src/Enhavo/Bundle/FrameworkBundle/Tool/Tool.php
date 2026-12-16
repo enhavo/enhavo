@@ -32,6 +32,11 @@ class Tool extends AbstractContainerType
         return $this->options;
     }
 
+    public function getType(): ToolTypeInterface
+    {
+        return $this->type;
+    }
+
     public function getGroups(): string|array|bool|null
     {
         return $this->type->getGroups($this->options);

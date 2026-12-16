@@ -22,6 +22,7 @@ class TestToolType extends AbstractToolType
     public bool $stop = false;
     public mixed $permission = null;
     public ?\Throwable $exception = null;
+    public bool $lazySchema = false;
 
     public function getPermission($options): mixed
     {
@@ -46,6 +47,7 @@ class TestToolType extends AbstractToolType
     public function describe($options, ToolDefinition $definition): void
     {
         $definition->addParameter('name', ['type' => 'string']);
+        $definition->lazySchema = $this->lazySchema;
     }
 
     public function configureOptions(OptionsResolver $resolver): void

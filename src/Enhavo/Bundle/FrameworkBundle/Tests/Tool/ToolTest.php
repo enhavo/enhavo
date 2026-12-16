@@ -137,4 +137,21 @@ class ToolTest extends TestCase
 
         $this->assertEquals(['name'], array_keys((array) $definition->getParameters()['properties']));
     }
+
+    public function testDefinitionWithSharedSchemas()
+    {
+        $definition = new ToolDefinition('test');
+        $definition->addParameter('block', ['$ref' => '#/$defs/TextBlock']);
+        $definition->definitions['TextBlock'] = ['type' => 'object', 'properties' => ['text' => ['type' => 'string']]];
+
+        $parameters = $definition->getParameters();
+        $this->assertEquals(['TextBlock'], array_keys($parameters['$defs']));
+        $this->assertEquals('#/$defs/TextBlock', ((array) $parameters['properties'])['block']['$ref']);
+        $this->assertArrayNotHasKey('$defs', (new ToolDefinition('empty'))->getParameters());
+    }
+
+    public function testLazySchemaIsOffByDefault()
+    {
+        $this->assertFalse((new ToolDefinition('page_create'))->lazySchema);
+    }
 }

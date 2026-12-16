@@ -95,7 +95,7 @@ class TypeToolboxTest extends TestCase
             $events[] = 'succeeded';
         });
 
-        $toolbox = new TypeToolbox(['greet' => $this->createTool('greet')], new NullLogger(), $dispatcher);
+        $toolbox = new TypeToolbox(['greet' => $this->createTool('greet')], logger: new NullLogger(), eventDispatcher: $dispatcher);
         $toolbox->execute(new ToolCall('call_1', 'greet', ['name' => 'Peter']));
 
         $this->assertEquals(['requested', 'succeeded'], $events);
@@ -106,9 +106,28 @@ class TypeToolboxTest extends TestCase
         $dispatcher = new EventDispatcher();
         $dispatcher->addListener(ToolCallRequested::class, fn (ToolCallRequested $event) => $event->deny('Not now'));
 
-        $toolbox = new TypeToolbox(['greet' => $this->createTool('greet')], new NullLogger(), $dispatcher);
+        $toolbox = new TypeToolbox(['greet' => $this->createTool('greet')], logger: new NullLogger(), eventDispatcher: $dispatcher);
         $result = $toolbox->execute(new ToolCall('call_1', 'greet', ['name' => 'Peter']));
 
         $this->assertEquals('Not now', $result->getResult());
+    }
+
+    public function testSchemaToolOnlyWithMetadata()
+    {
+        $toolbox = new TypeToolbox(['greet' => $this->createTool('greet')]);
+
+        // without metadata of the ToolManager the schema tool is not offered, so it can not be called
+        $this->expectException(ToolNotFoundException::class);
+
+        $toolbox->execute(new ToolCall('call_1', TypeToolbox::SCHEMA_TOOL, ['name' => 'greet']));
+    }
+
+    public function testGivenMetadataIsUsed()
+    {
+        $metadata = [new \Symfony\AI\Platform\Tool\Tool(new \Symfony\AI\Platform\Tool\ExecutionReference(Tool::class, 'execute'), 'greet', 'Short', ['type' => 'object'])];
+        $toolbox = new TypeToolbox(['greet' => $this->createTool('greet')], $metadata);
+
+        $this->assertSame($metadata, $toolbox->getTools());
+        $this->assertEquals('Hello Peter', $toolbox->execute(new ToolCall('call_1', 'greet', ['name' => 'Peter']))->getResult()['message'], 'The tool still gets the full arguments');
     }
 }

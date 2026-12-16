@@ -12,6 +12,7 @@
 namespace Enhavo\Bundle\FrameworkBundle\Tests\Tool;
 
 use Enhavo\Bundle\FrameworkBundle\Tool\Tool;
+use Enhavo\Bundle\FrameworkBundle\Tool\ToolDefinition;
 use Enhavo\Bundle\FrameworkBundle\Tool\ToolManager;
 use Enhavo\Bundle\FrameworkBundle\Tool\Type\BaseToolType;
 use Enhavo\Bundle\FrameworkBundle\Tool\TypeToolbox;
@@ -25,6 +26,8 @@ use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 
 class ToolManagerTest extends TestCase
 {
+    private bool $lazy = false;
+
     /**
      * @param string[] $grantedPermissions
      */
@@ -32,7 +35,9 @@ class ToolManagerTest extends TestCase
     {
         $container = new Container();
         $container->set(BaseToolType::class, new BaseToolType());
-        $container->set(TestToolType::class, new TestToolType());
+        $type = new TestToolType();
+        $type->lazySchema = $this->lazy;
+        $container->set(TestToolType::class, $type);
 
         $registry = new Registry('Tool');
         $registry->setContainer($container);
@@ -138,5 +143,81 @@ class ToolManagerTest extends TestCase
             'unknown group' => ['other', ['everywhere']],
             'true selects all' => [true, ['everywhere', 'admin', 'chat', 'none']],
         ];
+    }
+
+    public function testWithoutLazySchemaNoSchemaTool()
+    {
+        $toolbox = $this->createManager(['greet' => ['type' => 'test']])->getToolbox();
+
+        $this->assertEquals(['greet'], $this->getToolNames($toolbox));
+        $this->assertEquals(['type' => 'string'], ((array) $toolbox->getTools()[0]->getParameters()['properties'])['name']);
+    }
+
+    public function testLazySchema()
+    {
+        $this->lazy = true;
+        $toolbox = $this->createManager([
+            'greet' => ['type' => 'test', 'description' => 'Greets someone'],
+        ])->getToolbox();
+
+        $this->assertEquals(['greet', TypeToolbox::SCHEMA_TOOL], $this->getToolNames($toolbox));
+
+        [$greet, $schemaTool] = $toolbox->getTools();
+        $this->assertStringStartsWith('Greets someone The parameters are only summarized here: call tool_schema with name "greet"', $greet->getDescription());
+        $this->assertEquals(['greet'], $schemaTool->getParameters()['properties']['name']['enum']);
+
+        // the schema comes with the second call, the tool itself works with the full arguments
+        $schema = json_decode($toolbox->execute(new ToolCall('call_1', TypeToolbox::SCHEMA_TOOL, ['name' => 'greet']))->getResult(), true);
+        $this->assertEquals(['name'], $schema['required']);
+        $this->assertEquals('Hello Peter', $toolbox->execute(new ToolCall('call_2', 'greet', ['name' => 'Peter']))->getResult()['message']);
+    }
+
+    public function testSchemaToolResult()
+    {
+        $this->lazy = true;
+        $toolbox = $this->createManager(['greet' => ['type' => 'test']])->getToolbox();
+
+        $result = $toolbox->execute(new ToolCall('call_1', TypeToolbox::SCHEMA_TOOL, ['name' => 'greet']))->getResult();
+        $this->assertIsString($result, 'A string, so Symfony AI does not serialize it again');
+
+        $unknown = $toolbox->execute(new ToolCall('call_2', TypeToolbox::SCHEMA_TOOL, ['name' => 'other']))->getResult();
+        $this->assertEquals('Unknown tool "other", use one of: greet', $unknown);
+    }
+
+    public function testSchemaToolNameIsReserved()
+    {
+        $manager = $this->createManager([TypeToolbox::SCHEMA_TOOL => ['type' => 'test']]);
+
+        $this->expectException(\LogicException::class);
+
+        $manager->getToolbox();
+    }
+
+    public function testLazyParameters()
+    {
+        $definition = new ToolDefinition('page_update');
+        $definition->addParameter('id', ['type' => 'integer', 'description' => 'Id of the page']);
+        $definition->addParameter('data', ['type' => 'object', 'description' => 'Form values', 'properties' => ['content' => ['$ref' => '#/$defs/Block']]]);
+        $definition->addParameter('note', ['type' => 'string'], false);
+        $definition->definitions['Block'] = ['type' => 'object'];
+
+        $this->assertEquals([
+            'type' => 'object',
+            'properties' => [
+                'id' => ['type' => 'integer', 'description' => 'Id of the page'],
+                'data' => ['type' => 'object', 'description' => 'Form values'],
+                'note' => ['type' => 'string'],
+            ],
+            'required' => ['id', 'data'],
+        ], json_decode(json_encode($this->createManager([])->getLazyParameters($definition)), true));
+    }
+
+    public function testLazyDescription()
+    {
+        $definition = new ToolDefinition('page_create');
+        $definition->description = "Creates a page.\n";
+
+        $this->assertEquals('Creates a page. The parameters are only summarized here: call tool_schema with name "page_create" for the full JSON schema before calling this tool.', $this->createManager([])->getLazyDescription($definition));
+        $this->assertStringStartsWith('page_create The parameters', $this->createManager([])->getLazyDescription(new ToolDefinition('page_create')), 'Falls back to the name');
     }
 }

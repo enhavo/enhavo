@@ -31,3 +31,10 @@ services:
         tags:
             - { name: console.command }
 
+    Enhavo\Bundle\FrameworkBundle\Command\AiToolDescribeCommand:
+        arguments:
+            - '%enhavo_framework.tools%'
+            - '@Enhavo\Component\Type\FactoryInterface[Tool]'
+            - '@Enhavo\Bundle\FrameworkBundle\Tool\ToolManager'
+        tags:
+            - { name: console.command }

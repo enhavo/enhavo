@@ -24,6 +24,15 @@ class ToolDefinition
     /** @var string[] Names of the required parameters */
     public array $required = [];
 
+    /** @var array<string, array> Shared JSON schemas, referenced from the parameters with "#/$defs/<name>" */
+    public array $definitions = [];
+
+    /**
+     * Set by types with big schemas: the agent first gets only the lazy description and parameters and fetches
+     * the full schema with a separate call when it needs the tool.
+     */
+    public bool $lazySchema = false;
+
     public function __construct(
         public readonly string $name,
     ) {
@@ -60,6 +69,10 @@ class ToolDefinition
 
         if (count($this->required) > 0) {
             $parameters['required'] = $this->required;
+        }
+
+        if (count($this->definitions) > 0) {
+            $parameters['$defs'] = $this->definitions;
         }
 
         return $parameters;
