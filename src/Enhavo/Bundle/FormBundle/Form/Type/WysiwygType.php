@@ -47,6 +47,6 @@ class WysiwygType extends AbstractType implements FormTypeDescribeAwareInterface
     public function describe($options, FormTypeInterface $form, Schema $schema)
     {
         $schema->string()
-            ->format('html');
+            ->contentMediaType('text/html');
     }
 }

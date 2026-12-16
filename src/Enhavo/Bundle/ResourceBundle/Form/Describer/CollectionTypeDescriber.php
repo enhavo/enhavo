@@ -32,7 +32,7 @@ class CollectionTypeDescriber implements FormTypeDescriberInterface
 
         $schema->array()
             ->items()
-                ->ref(sprintf('#/components/schemas/%s', $schemaName));
+                ->ref($schema->getDocumentation()->components()->ref($schemaName));
     }
 
     public static function getFormTypes(): array

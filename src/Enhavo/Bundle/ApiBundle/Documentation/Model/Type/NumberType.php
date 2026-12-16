@@ -19,6 +19,8 @@ use Enhavo\Bundle\ApiBundle\Documentation\Model\Schema;
  */
 class NumberType extends Node
 {
+    use NullableTrait;
+
     public function __construct(
         array &$data,
         $parent,
@@ -50,7 +52,7 @@ class NumberType extends Node
 
     public function enum(array $values): self
     {
-        $this->data['enum'] = $values;
+        $this->data['enum'] = $this->normalizeEnum($values);
 
         return $this;
     }
@@ -62,16 +64,9 @@ class NumberType extends Node
         return $this;
     }
 
-    public function nullable(bool $value = true): self
-    {
-        $this->data['nullable'] = $value;
-
-        return $this;
-    }
-
     public function example($value): self
     {
-        $this->data['example'] = $value;
+        $this->data['examples'] = [$value];
 
         return $this;
     }

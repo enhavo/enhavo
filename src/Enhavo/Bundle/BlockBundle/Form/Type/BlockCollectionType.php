@@ -160,7 +160,7 @@ class BlockCollectionType extends AbstractType implements FormTypeDescribeAwareI
             }
             $entryType = $entryTypeOption['block_type'];
             $schemaName = str_replace('\\', '', $entryType);
-            $typeNames[$key] = sprintf('#/components/schemas/%s', $schemaName);
+            $typeNames[$key] = $schema->getDocumentation()->components()->ref($schemaName);
             if ($schema->getDocumentation()->components()->hasSchema($schemaName)) {
                 continue;
             }
@@ -175,14 +175,20 @@ class BlockCollectionType extends AbstractType implements FormTypeDescribeAwareI
             ->property('position', 'number')->end()
             ->property('uuid', 'string')->end()
             ->property('name', 'string')
-                ->description('Name need to match block key, check discriminator of block')
+                ->enum(array_keys($typeNames))
+                ->description('Key of the block type, it decides the schema of "block"')
+            ->end()
+            ->property('block', 'object')
+                ->description('Data of the block, its schema depends on "name"')
             ->end()
         ;
 
-        $blockObject = $object->property('block', 'object');
-        foreach ($typeNames as $typeName) {
-            $blockObject->oneOf()->ref($typeName);
+        // one variant per block type: the name decides which schema the block has
+        foreach ($typeNames as $key => $typeName) {
+            $object->oneOf()->object()
+                ->property('name', 'string')->const((string) $key)->end()
+                ->property('block', 'schema')->ref($typeName)->end()
+            ;
         }
-        $blockObject->discriminator('name', $typeNames);
     }
 }

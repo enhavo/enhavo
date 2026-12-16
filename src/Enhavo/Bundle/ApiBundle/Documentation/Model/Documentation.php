@@ -17,6 +17,19 @@ class Documentation
 {
     private array $data = [];
 
+    /**
+     * @param string $schemaRefPrefix where references to component schemas point to, e.g. "#/$defs/" for a standalone JSON schema
+     */
+    public function __construct(
+        private readonly string $schemaRefPrefix = '#/components/schemas/',
+    ) {
+    }
+
+    public function getSchemaRefPrefix(): string
+    {
+        return $this->schemaRefPrefix;
+    }
+
     public function path($url): Path
     {
         if (!isset($this->data['paths'])) {
@@ -123,7 +136,62 @@ class Documentation
 
     public function getOutput(): array
     {
-        return $this->data;
+        $output = $this->data;
+        if (isset($output['components']['schemas'])) {
+            $output['components']['schemas'] = array_map(fn ($schema) => self::normalizeSchema($schema), $output['components']['schemas']);
+        }
+        if (isset($output['paths'])) {
+            $output['paths'] = self::normalizeSchemas($output['paths']);
+        }
+
+        return $output;
+    }
+
+    /**
+     * An empty schema or an empty properties map must be encoded as JSON object "{}", not as list "[]"
+     */
+    public static function normalizeSchema(array|\stdClass $schema): array|\stdClass
+    {
+        if ($schema instanceof \stdClass || [] === $schema) {
+            return new \stdClass();
+        }
+
+        foreach (['properties', 'patternProperties', '$defs'] as $mapKey) {
+            if (isset($schema[$mapKey]) && is_array($schema[$mapKey])) {
+                $schema[$mapKey] = [] === $schema[$mapKey]
+                    ? new \stdClass()
+                    : array_map(fn ($child) => is_array($child) ? self::normalizeSchema($child) : $child, $schema[$mapKey]);
+            }
+        }
+
+        foreach (['items', 'additionalProperties', 'not', 'contains'] as $schemaKey) {
+            if (isset($schema[$schemaKey]) && is_array($schema[$schemaKey])) {
+                $schema[$schemaKey] = self::normalizeSchema($schema[$schemaKey]);
+            }
+        }
+
+        foreach (['oneOf', 'anyOf', 'allOf', 'prefixItems'] as $listKey) {
+            if (isset($schema[$listKey]) && is_array($schema[$listKey])) {
+                $schema[$listKey] = array_map(fn ($child) => is_array($child) ? self::normalizeSchema($child) : $child, $schema[$listKey]);
+            }
+        }
+
+        return $schema;
+    }
+
+    /**
+     * Normalizes every "schema" inside paths (parameters, request bodies and responses)
+     */
+    private static function normalizeSchemas(array $node): array
+    {
+        foreach ($node as $key => $value) {
+            if (!is_array($value)) {
+                continue;
+            }
+            $node[$key] = 'schema' === $key ? self::normalizeSchema($value) : self::normalizeSchemas($value);
+        }
+
+        return $node;
     }
 
     public function getDocumentation(): Documentation

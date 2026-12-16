@@ -79,6 +79,7 @@ class DateType extends AbstractType implements FormTypeDescribeAwareInterface
 
     public function describe($options, FormTypeInterface $form, Schema $schema)
     {
-        $schema->string()->format($options['format']);
+        // the ICU pattern of the form is no JSON schema format
+        $schema->string()->description(sprintf('Format: %s', $options['format']));
     }
 }

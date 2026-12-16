@@ -30,7 +30,7 @@ class Schema extends Node
 
     public function object(): ObjectType
     {
-        if (isset($this->data['type']) && 'object' === $this->data['type']) {
+        if (isset($this->data['type']) && in_array('object', (array) $this->data['type'], true)) {
             return new ObjectType($this->data, $this);
         }
 

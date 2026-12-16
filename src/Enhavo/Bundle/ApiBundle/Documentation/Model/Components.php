@@ -13,6 +13,14 @@ namespace Enhavo\Bundle\ApiBundle\Documentation\Model;
 
 class Components extends Node
 {
+    /**
+     * Reference to the schema $name, use it for "$ref" instead of a hard-coded path
+     */
+    public function ref(string $name): string
+    {
+        return $this->getDocumentation()->getSchemaRefPrefix().$name;
+    }
+
     public function schema($name): Schema
     {
         if (!array_key_exists('schemas', $this->data)) {

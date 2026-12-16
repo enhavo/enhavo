@@ -147,7 +147,7 @@ class ResourceUpdateEndpointType extends AbstractEndpointType
                 ->content()
                     ->schema()
                         ->object()
-                            ->property('data', 'object')->ref(sprintf('#/components/schemas/%s', $schemaName))->end()
+                            ->property('data', 'object')->ref($path->getDocumentation()->components()->ref($schemaName))->end()
                         ->end()
                     ->end()
                 ->end()

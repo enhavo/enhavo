@@ -105,7 +105,7 @@ trait ResourceApiTrait
             }
         }
 
-        return '#/components/schemas/'.$name;
+        return $path->getDocumentation()->components()->ref($name);
     }
 
     /**

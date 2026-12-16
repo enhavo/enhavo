@@ -11,6 +11,7 @@
 
 namespace Enhavo\Bundle\FormBundle\Tests\Form\Type;
 
+use Enhavo\Bundle\ApiBundle\Documentation\Model\Documentation;
 use Enhavo\Bundle\FormBundle\Form\Type\WysiwygType;
 use Symfony\Component\Form\PreloadedExtension;
 use Symfony\Component\Form\Test\TypeTestCase;
@@ -33,6 +34,15 @@ class WysiwygTypeTest extends TypeTestCase
         $form->setData('old text');
         $form->submit('new text');
         $this->assertEquals('new text', $form->getData());
+    }
+
+    public function testDescribe()
+    {
+        $type = new WysiwygType('entrypoint', 'build');
+        $documentation = new Documentation();
+        $type->describe([], $type, $documentation->components()->schema('Text'));
+
+        $this->assertEquals(['type' => 'string', 'contentMediaType' => 'text/html'], $documentation->getOutput()['components']['schemas']['Text']);
     }
 
     //    public function testEditorCssData()

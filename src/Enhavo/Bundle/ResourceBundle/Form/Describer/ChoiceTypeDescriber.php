@@ -22,9 +22,11 @@ class ChoiceTypeDescriber implements FormTypeDescriberInterface
             }
         }
 
-        $schema->string()
-            ->enum(is_array($choices) ? array_values($choices) : [])
-            ->nullable(!!$options['placeholder']);
+        $string = $schema->string()->nullable((bool) $options['placeholder']);
+        // an empty enum would allow no value at all
+        if (is_array($choices) && count($choices) > 0) {
+            $string->enum(array_values($choices));
+        }
     }
 
     public function choicesAsNumbers($options, Schema $schema): void

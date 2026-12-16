@@ -19,6 +19,8 @@ use Enhavo\Bundle\ApiBundle\Documentation\Model\Schema;
  */
 class StringType extends Node
 {
+    use NullableTrait;
+
     public function __construct(
         array &$data,
               $parent,
@@ -34,9 +36,33 @@ class StringType extends Node
         return $this;
     }
 
+    public function const(string $value): self
+    {
+        $this->data['const'] = $value;
+
+        return $this;
+    }
+
+    /**
+     * Media type of the string content, e.g. text/html or application/octet-stream (binary) as of OpenAPI 3.1
+     */
+    public function contentMediaType(string $value): self
+    {
+        $this->data['contentMediaType'] = $value;
+
+        return $this;
+    }
+
+    public function contentEncoding(string $value): self
+    {
+        $this->data['contentEncoding'] = $value;
+
+        return $this;
+    }
+
     public function enum(array $values): self
     {
-        $this->data['enum'] = $values;
+        $this->data['enum'] = $this->normalizeEnum($values);
 
         return $this;
     }
@@ -69,16 +95,9 @@ class StringType extends Node
         return $this;
     }
 
-    public function nullable(bool $value = true): self
-    {
-        $this->data['nullable'] = $value;
-
-        return $this;
-    }
-
     public function example($value): self
     {
-        $this->data['example'] = $value;
+        $this->data['examples'] = [$value];
 
         return $this;
     }

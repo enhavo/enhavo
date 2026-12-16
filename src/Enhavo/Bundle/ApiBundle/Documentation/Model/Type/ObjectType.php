@@ -19,6 +19,8 @@ use Enhavo\Bundle\ApiBundle\Documentation\Model\Schema;
  */
 class ObjectType extends Node
 {
+    use NullableTrait;
+
     public function __construct(
         array &$data,
         $parent,
@@ -101,16 +103,9 @@ class ObjectType extends Node
         return $this;
     }
 
-    public function nullable(bool $value = true): self
-    {
-        $this->data['nullable'] = $value;
-
-        return $this;
-    }
-
     public function example($value): self
     {
-        $this->data['example'] = $value;
+        $this->data['examples'] = [$value];
 
         return $this;
     }
