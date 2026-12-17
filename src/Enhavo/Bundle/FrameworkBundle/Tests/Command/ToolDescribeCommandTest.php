@@ -11,7 +11,7 @@
 
 namespace Enhavo\Bundle\FrameworkBundle\Tests\Command;
 
-use Enhavo\Bundle\FrameworkBundle\Command\AiToolDescribeCommand;
+use Enhavo\Bundle\FrameworkBundle\Command\ToolDescribeCommand;
 use Enhavo\Bundle\FrameworkBundle\Tests\Tool\TestToolType;
 use Enhavo\Bundle\FrameworkBundle\Tests\Tool\TestToolTypeExtension;
 use Enhavo\Bundle\FrameworkBundle\Tool\Tool;
@@ -25,7 +25,7 @@ use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\DependencyInjection\Container;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 
-class AiToolDescribeCommandTest extends TestCase
+class ToolDescribeCommandTest extends TestCase
 {
     private function createTester(array $config, bool $lazySchema = false): CommandTester
     {
@@ -46,7 +46,7 @@ class AiToolDescribeCommandTest extends TestCase
         $factory = new Factory(Tool::class, $registry);
         $toolManager = new ToolManager($config, $factory, $this->createMock(AuthorizationCheckerInterface::class));
 
-        return new CommandTester(new AiToolDescribeCommand($config, $toolManager));
+        return new CommandTester(new ToolDescribeCommand($config, $toolManager));
     }
 
     public function testDescribe()
@@ -69,10 +69,8 @@ class AiToolDescribeCommandTest extends TestCase
         $this->assertStringContainsString('"required": [', $display);
         $this->assertStringContainsString('"loud"', $display, 'Parameters added by the extension are shown');
         $this->assertMatchesRegularExpression('/Lazy schema\s+no/', $display);
-        $this->assertStringNotContainsString('Lazy description', $display);
-        $this->assertMatchesRegularExpression('/Parameters, sent with every request\s+\d+/', $display);
-        $this->assertStringNotContainsString('Full schema, returned by', $display);
-        $this->assertStringNotContainsString('Lazy parameters, sent with every request', $display);
+        $this->assertMatchesRegularExpression('/Description\s+14/', $display);
+        $this->assertMatchesRegularExpression('/Parameters\s+\d+/', $display);
     }
 
     public function testLazySchema()
@@ -83,12 +81,9 @@ class AiToolDescribeCommandTest extends TestCase
         $display = $tester->getDisplay();
 
         $this->assertMatchesRegularExpression('/Lazy schema\s+yes/', $display);
-        $this->assertStringContainsString('call tool_schema with name "greet"', $display, 'The lazy description is shown');
-        $this->assertMatchesRegularExpression('/\(\d+ chars\)/', $display);
-        $this->assertMatchesRegularExpression('/Lazy parameters, sent with every request\s+\d+/', $display);
-        $this->assertMatchesRegularExpression('/Full schema\s+\d+/', $display);
-        $this->assertStringContainsString('Lazy parameters, sent with every request', $display);
-        $this->assertStringContainsString('Full Parameters  (JSON schema)', $display);
+        $this->assertStringNotContainsString('tool_schema', $display, 'The lazy description belongs to the AI toolbox');
+        $this->assertStringContainsString('Parameters (JSON schema)', $display);
+        $this->assertStringContainsString('"required": [', $display, 'The full schema is shown');
     }
 
     public function testList()

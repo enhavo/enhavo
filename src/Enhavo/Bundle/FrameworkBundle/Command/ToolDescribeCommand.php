@@ -11,9 +11,7 @@
 
 namespace Enhavo\Bundle\FrameworkBundle\Command;
 
-use Enhavo\Bundle\FrameworkBundle\Tool\Tool;
 use Enhavo\Bundle\FrameworkBundle\Tool\ToolManager;
-use Symfony\AI\Platform\Tool\Tool as ToolMetadata;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Completion\CompletionInput;
@@ -24,15 +22,15 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
 /**
- * Shows a tool of enhavo_framework.tools as the AI agent sees it, plus its type and options.
+ * Shows a tool of enhavo_framework.tools with its definition, type and options.
  * Groups, permission and enabled are shown but not applied, so every configured tool can be described.
  * Without a key, all configured tools are listed with their groups, permission and enabled.
  */
 #[AsCommand(
-    name: 'enhavo:ai:tool',
+    name: 'enhavo:tool:describe',
     description: 'List the configured tools, or show the definition, type and options of one',
 )]
-class AiToolDescribeCommand extends Command
+class ToolDescribeCommand extends Command
 {
     public function __construct(
         private readonly array $config,
@@ -73,37 +71,25 @@ class AiToolDescribeCommand extends Command
         $definition = $tool->getDefinition();
         $type = $tool->getType();
 
-        // what the agent gets with every request, from a toolbox with only this tool, whether enabled and granted or not
-        $metadata = $this->getMetadata($key, $tool);
-        $sentDescription = $metadata->getDescription();
-        $sentParameters = $metadata->getParameters() ?? [];
+        $description = null !== $definition->description ? trim($definition->description) : null;
+        $parameters = $definition->getParameters();
 
-        $summary = [
+        $io->title(sprintf('Tool "%s"', $key));
+        $io->definitionList(
             ['Name' => $definition->name],
-            ['Description' => null !== $definition->description ? trim($definition->description) : '-'],
+            ['Description' => $description ?? '-'],
             ['Type' => sprintf('%s (%s)', $type::getName() ?? '-', $type::class)],
             ['Groups' => $this->format($tool->getGroups())],
             ['Permission' => $this->format($tool->getPermission())],
             ['Enabled' => $this->format($tool->isEnabled())],
             ['Lazy schema' => $definition->lazySchema ? 'yes' : 'no'],
-        ];
-        if ($definition->lazySchema) {
-            $summary[] = ['Lazy description' => sprintf("%s\n(%d chars)", $sentDescription, mb_strlen($sentDescription))];
-        }
-
-        $io->title(sprintf('Tool "%s"', $key));
-        $io->definitionList(...$summary);
+        );
 
         $io->section('Size (characters)');
-        $rows = [
-            ['Description, sent with every request', mb_strlen($sentDescription)],
-            [$definition->lazySchema ? 'Lazy parameters, sent with every request' : 'Parameters, sent with every request', mb_strlen($this->encode($sentParameters))],
-            ['Total with every request', mb_strlen($sentDescription) + mb_strlen($this->encode($sentParameters))],
-        ];
-        if ($definition->lazySchema) {
-            $rows[] = ['Full schema', mb_strlen($this->encode($definition->getParameters()))];
-        }
-        $io->table(['Part', 'Characters'], $rows);
+        $io->table(['Part', 'Characters'], [
+            ['Description', mb_strlen($description ?? '')],
+            ['Parameters', mb_strlen($this->encode($parameters))],
+        ]);
 
         $io->section('Options');
         $io->table(['Option', 'Value'], array_map(
@@ -112,26 +98,10 @@ class AiToolDescribeCommand extends Command
             $tool->getOptions(),
         ));
 
-        if ($definition->lazySchema) {
-            $io->section('Lazy parameters, sent with every request');
-            $output->writeln(json_encode($sentParameters, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
-        }
-
-        $io->section($definition->lazySchema ? 'Full Parameters  (JSON schema)' : 'Parameters (JSON schema)');
-        $output->writeln(json_encode($definition->getParameters(), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+        $io->section('Parameters (JSON schema)');
+        $output->writeln(json_encode($parameters, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
 
         return Command::SUCCESS;
-    }
-
-    private function getMetadata(string $name, Tool $tool): ToolMetadata
-    {
-        foreach ($this->toolManager->createToolbox([$name => $tool])->getTools() as $metadata) {
-            if ($metadata->getName() === $name) {
-                return $metadata;
-            }
-        }
-
-        throw new \LogicException(sprintf('Tool "%s" is missing in its toolbox.', $name));
     }
 
     private function list(SymfonyStyle $io): int
@@ -161,7 +131,7 @@ class AiToolDescribeCommand extends Command
     }
 
     /**
-     * JSON as it is sent to the model, without pretty print
+     * JSON without pretty print
      */
     private function encode(array $value): string
     {

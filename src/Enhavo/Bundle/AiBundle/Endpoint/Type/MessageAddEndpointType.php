@@ -14,6 +14,7 @@ namespace Enhavo\Bundle\AiBundle\Endpoint\Type;
 use Enhavo\Bundle\AiBundle\Manager\AiManager;
 use Enhavo\Bundle\AiBundle\Model\MessageInterface;
 use Enhavo\Bundle\AiBundle\Model\SessionInterface;
+use Enhavo\Bundle\AiBundle\Tool\ToolboxFactory;
 use Enhavo\Bundle\ApiBundle\Data\Data;
 use Enhavo\Bundle\ApiBundle\Endpoint\AbstractEndpointType;
 use Enhavo\Bundle\ApiBundle\Endpoint\Context;
@@ -22,6 +23,7 @@ use Enhavo\Bundle\ResourceBundle\Resource\ResourceManager;
 use Symfony\AI\Platform\Message\Message;
 use Symfony\AI\Platform\Message\MessageBag;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class MessageAddEndpointType extends AbstractEndpointType
 {
@@ -30,6 +32,7 @@ class MessageAddEndpointType extends AbstractEndpointType
     public function __construct(
         private readonly ResourceManager $resourceManager,
         private readonly AiManager $aiManager,
+        private readonly ToolboxFactory $toolboxFactory,
     ) {
     }
 
@@ -49,7 +52,8 @@ class MessageAddEndpointType extends AbstractEndpointType
         $session->addMessage($message);
         $this->resourceManager->save($session);
 
-        $result = $this->aiManager->getAgent($session->agent ?? 'default')->call($this->createMessageBag($session))->getResult();
+        $toolbox = $this->toolboxFactory->getToolbox($options['tool_groups'], $options['tools']);
+        $result = $this->aiManager->call($session->agent ?? 'default', $this->createMessageBag($session), $toolbox);
 
         /** @var MessageInterface $reply */
         $reply = $this->resourceManager->getFactory('enhavo_ai.message')->createNew();
@@ -77,6 +81,16 @@ class MessageAddEndpointType extends AbstractEndpointType
         }
 
         return $bag;
+    }
+
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $resolver->setDefaults([
+            'tool_groups' => null,
+            'tools' => null,
+        ]);
+        $resolver->setAllowedTypes('tool_groups', ['null', 'string', 'string[]', 'bool']);
+        $resolver->setAllowedTypes('tools', ['null', 'string[]']);
     }
 
     public static function getName(): ?string

@@ -31,7 +31,7 @@ services:
         tags:
             - { name: console.command }
 
-    Enhavo\Bundle\FrameworkBundle\Command\AiToolDescribeCommand:
+    Enhavo\Bundle\FrameworkBundle\Command\ToolDescribeCommand:
         arguments:
             - '%enhavo_framework.tools%'
             - '@Enhavo\Bundle\FrameworkBundle\Tool\ToolManager'

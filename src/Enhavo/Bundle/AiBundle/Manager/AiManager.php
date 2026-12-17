@@ -11,15 +11,41 @@
 
 namespace Enhavo\Bundle\AiBundle\Manager;
 
+use Enhavo\Bundle\AiBundle\Tool\CurrentToolbox;
 use Psr\Container\ContainerInterface;
 use Symfony\AI\Agent\AgentInterface;
+use Symfony\AI\Agent\Toolbox\FaultTolerantToolbox;
+use Symfony\AI\Agent\Toolbox\ToolboxInterface;
+use Symfony\AI\Platform\Message\MessageBag;
+use Symfony\AI\Platform\Result\ResultInterface;
 
 class AiManager
 {
     public function __construct(
         private readonly ContainerInterface $agents,
         private readonly ?ContainerInterface $toolboxes = null,
+        private readonly CurrentToolbox $currentToolbox = new CurrentToolbox(),
     ) {
+    }
+
+    /**
+     * Calls the agent and waits for its result. The tools of $toolbox are offered to the agent for this call only,
+     * next to the tools configured for it.
+     */
+    public function call(string $name, MessageBag $messages, ?ToolboxInterface $toolbox = null, array $options = []): ResultInterface
+    {
+        $agent = $this->getAgent($name);
+
+        $previous = $this->currentToolbox->toolbox;
+        // a failing tool is reported to the model ("An error occurred while executing tool ...") instead of
+        // failing the whole call; the TypeToolbox still logs it and dispatches ToolCallFailed
+        $this->currentToolbox->toolbox = null !== $toolbox ? new FaultTolerantToolbox($toolbox) : null;
+        try {
+            // the execution is lazy and runs the tool calls while the result is read, so read it inside
+            return $agent->call($messages, $options)->getResult();
+        } finally {
+            $this->currentToolbox->toolbox = $previous;
+        }
     }
 
     public function hasAgent(string $name = 'default'): bool

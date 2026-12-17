@@ -16,8 +16,6 @@
     "enhavo/type": "^0.16",
     "enhavo/api-bundle": "^0.16",
     "nikic/php-parser": "^5.0",
-    "symfony/ai-agent": "^0.14",
-    "symfony/ai-platform": "^0.14",
     "symfony/console": "^8.2",
     "symfony/expression-language": "^8.2",
     "symfony/filesystem": "^8.2",

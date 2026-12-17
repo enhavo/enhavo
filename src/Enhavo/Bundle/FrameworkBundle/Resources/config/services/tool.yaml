@@ -4,8 +4,6 @@ services:
             - '%enhavo_framework.tools%'
             - '@Enhavo\Component\Type\FactoryInterface[Tool]'
             - '@security.authorization_checker'
-            - '@logger'
-            - '@?event_dispatcher'
 
     Enhavo\Bundle\FrameworkBundle\Tool\Type\BaseToolType:
         tags:
