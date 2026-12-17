@@ -11,6 +11,7 @@
 
 namespace Enhavo\Bundle\ResourceBundle\Grid;
 
+use Enhavo\Bundle\ApiBundle\Documentation\Model\Schema;
 use Enhavo\Bundle\ResourceBundle\Collection\ResourceItems;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
@@ -25,4 +26,9 @@ interface GridInterface
     public function getItems(array $context = []): ResourceItems;
 
     public function handleAction(string $action, array $payload): void;
+
+    /**
+     * Describes the context getItems() accepts (e.g. filters, sorting, pagination) as object schema
+     */
+    public function describe(Schema $schema): void;
 }

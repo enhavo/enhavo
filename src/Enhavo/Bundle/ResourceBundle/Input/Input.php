@@ -190,15 +190,24 @@ class Input extends AbstractInput implements ConfigMergeInterface
         ];
     }
 
+    /**
+     * Context "fields" restricts the view data to these keys, e.g. ['resource'] only serializes the resource
+     */
     public function getViewData(?object $resource = null, array $context = []): array
     {
-        return [
-            'actions' => $this->getActionViewData($resource),
-            'actionsSecondary' => $this->getActionsSecondaryViewData($resource),
-            'tabs' => $this->getTabsViewData(),
-            'resource' => $resource && $resource->getId() ? $this->normalize($resource, null, ['groups' => $this->options['serialization_groups']]) : null,
-            'metadata' => $this->getMetadataViewData($resource),
+        $fields = [
+            'actions' => fn () => $this->getActionViewData($resource),
+            'actionsSecondary' => fn () => $this->getActionsSecondaryViewData($resource),
+            'tabs' => fn () => $this->getTabsViewData(),
+            'resource' => fn () => $resource && $resource->getId() ? $this->normalize($resource, null, ['groups' => $this->options['serialization_groups']]) : null,
+            'metadata' => fn () => $this->getMetadataViewData($resource),
         ];
+
+        if (isset($context['fields'])) {
+            $fields = array_intersect_key($fields, array_flip($context['fields']));
+        }
+
+        return array_map(fn (callable $field) => $field(), $fields);
     }
 
     public function createForm(mixed $data = null, array $context = []): ?FormInterface
@@ -208,7 +217,7 @@ class Input extends AbstractInput implements ConfigMergeInterface
                 'validation_groups' => $this->options['validation_groups'],
             ];
 
-            return $this->container->get('form.factory')->createNamed('data', $this->options['form'], $data, array_merge($options, $this->options['form_options']));
+            return $this->container->get('form.factory')->createNamed('data', $this->options['form'], $data, array_merge($options, $this->options['form_options'], $context['form_options'] ?? []));
         }
 
         return null;

@@ -12,6 +12,7 @@
 namespace Enhavo\Bundle\ResourceBundle\Collection;
 
 use Doctrine\ORM\EntityRepository;
+use Enhavo\Bundle\ApiBundle\Documentation\Model\Schema;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 interface CollectionInterface
@@ -33,4 +34,9 @@ interface CollectionInterface
     public function getViewData(array $context = []): array;
 
     public function handleAction(string $action, array $payload): void;
+
+    /**
+     * Describe what getItems() reads from the context
+     */
+    public function describe(Schema $schema): void;
 }

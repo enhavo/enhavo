@@ -1,0 +1,25 @@
+services:
+    Enhavo\Bundle\ResourceBundle\Tool\Type\ResourceCreateToolType:
+        arguments:
+            - '@Enhavo\Bundle\ResourceBundle\Input\InputFactory'
+            - '@Enhavo\Bundle\ResourceBundle\Resource\ResourceManager'
+            - '@Enhavo\Bundle\ResourceBundle\Form\FormErrorNormalizer'
+            - '@Enhavo\Bundle\ResourceBundle\Form\FormDescriberInterface'
+        tags:
+            - { name: 'enhavo_framework.tool' }
+
+    Enhavo\Bundle\ResourceBundle\Tool\Type\ResourceUpdateToolType:
+        arguments:
+            - '@Enhavo\Bundle\ResourceBundle\Input\InputFactory'
+            - '@Enhavo\Bundle\ResourceBundle\Resource\ResourceManager'
+            - '@security.authorization_checker'
+            - '@Enhavo\Bundle\ResourceBundle\Form\FormErrorNormalizer'
+            - '@Enhavo\Bundle\ResourceBundle\Form\FormDescriberInterface'
+        tags:
+            - { name: 'enhavo_framework.tool' }
+
+    Enhavo\Bundle\ResourceBundle\Tool\Type\ResourceListToolType:
+        arguments:
+            - '@Enhavo\Bundle\ResourceBundle\Grid\GridFactory'
+        tags:
+            - { name: 'enhavo_framework.tool' }

@@ -12,6 +12,8 @@
 namespace Enhavo\Bundle\ResourceBundle\Collection;
 
 use Doctrine\ORM\EntityRepository;
+use Enhavo\Bundle\ApiBundle\Documentation\Model\Schema;
+use Enhavo\Bundle\ResourceBundle\Column\Column;
 use Enhavo\Bundle\ResourceBundle\ExpressionLanguage\ResourceExpressionLanguage;
 use Enhavo\Bundle\ResourceBundle\Filter\FilterQuery;
 use Enhavo\Bundle\ResourceBundle\Filter\FilterQueryFactory;
@@ -57,9 +59,9 @@ class TableCollection extends AbstractCollection
             'component' => $this->evaluateExpressionLanguage($this->options['component']),
             'model' => $this->evaluateExpressionLanguage($this->options['model']),
             'paginated' => $this->evaluateExpressionLanguage($this->options['paginated']),
-            'page' => $this->evaluateExpressionLanguage($this->options['paginated']) ? $context['page'] ?? 1 : false,
+            'page' => $this->evaluateExpressionLanguage($this->options['paginated']) ? $this->getContextPositiveInt($context, 'page', 1) : false,
             'paginationSteps' => $this->options['pagination_steps'],
-            'paginationStep' => $this->evaluateExpressionLanguage($this->options['paginated']) ? $context['limit'] ?? $this->evaluateExpressionLanguage($this->options['limit']) : false,
+            'paginationStep' => $this->evaluateExpressionLanguage($this->options['paginated']) ? $this->getContextPositiveInt($context, 'limit', $this->evaluateExpressionLanguage($this->options['limit'])) : false,
         ];
     }
 
@@ -93,8 +95,8 @@ class TableCollection extends AbstractCollection
         }
 
         if ($resources instanceof Pagerfanta) {
-            $resources->setMaxPerPage($context['limit'] ?? $this->options['limit']);
-            $resources->setCurrentPage($context['page'] ?? 1);
+            $resources->setMaxPerPage($this->getContextPositiveInt($context, 'limit', $this->options['limit']));
+            $resources->setCurrentPage($this->getContextPositiveInt($context, 'page', 1));
 
             $result = new ResourceItems($this->createItems($resources->getIterator(), $context));
             $result->getMeta()->set('page', $resources->getCurrentPage());
@@ -112,9 +114,9 @@ class TableCollection extends AbstractCollection
         $filterQuery = $this->filterQueryFactory->create(
             $this->repository->getClassName(),
             $this->filters,
-            $context['filters'] ?? [],
+            $this->getContextArray($context, 'filters'),
             $this->columns,
-            $context['sorting'] ?? [],
+            $this->getContextArray($context, 'sorting'),
             $this->getCriteria(),
             $this->options['sorting'],
             $this->isPaginated($context),
@@ -147,9 +149,7 @@ class TableCollection extends AbstractCollection
         $data = [];
 
         if ($this->isHydrate('data', $context)) {
-            foreach ($this->columns as $column) {
-                $data[] = $column->createResourceViewData($resource);
-            }
+            $data = $this->createItemData($resource, $context);
         }
 
         $item = new ResourceItem($data, $resource);
@@ -241,5 +241,26 @@ class TableCollection extends AbstractCollection
 
     public function handleAction(string $action, array $payload): void
     {
+    }
+
+    public function describe(Schema $schema): void
+    {
+        $object = $schema->object();
+
+        $sortable = [];
+        foreach ($this->columns as $key => $column) {
+            if ($column->createColumnViewData()['sortable'] ?? false) {
+                $sortable[] = $key;
+            }
+        }
+        if (count($sortable) > 0) {
+            $sorting = $object->property('sorting', 'object')->description('Sort direction keyed by column');
+            foreach ($sortable as $key) {
+                $sorting->property($key, 'string')->enum([Column::SORTING_DIRECTION_ASC, Column::SORTING_DIRECTION_DESC]);
+            }
+        }
+
+        $object->property('page', 'integer')->description('Page, if the list is paginated');
+        $object->property('limit', 'integer')->description('Items per page, if the list is paginated');
     }
 }

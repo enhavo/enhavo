@@ -11,6 +11,7 @@
 
 namespace Enhavo\Bundle\ResourceBundle\Grid;
 
+use Enhavo\Bundle\ApiBundle\Documentation\Model\Schema;
 use Enhavo\Bundle\ResourceBundle\Authorization\Permission;
 use Enhavo\Bundle\ResourceBundle\Batch\Batch;
 use Enhavo\Bundle\ResourceBundle\Collection\CollectionInterface;
@@ -286,5 +287,24 @@ class Grid extends AbstractGrid implements ConfigMergeInterface
     public function handleAction(string $action, array $payload): void
     {
         $this->getCollection()->handleAction($action, $payload);
+    }
+
+    public function describe(Schema $schema): void
+    {
+        $object = $schema->object();
+
+        $filters = $this->getFilters();
+        if (count($filters) > 0) {
+            $filtersObject = $object->property('filters', 'object')->description('Filter values keyed by filter');
+            foreach ($filters as $key => $filter) {
+                $viewData = $filter->createViewData();
+                $filtersObject->property($key, 'schema')->add([
+                    'description' => sprintf('%s (%s)', $viewData['label'] ?? $key, $viewData['component'] ?? 'filter'),
+                ]);
+            }
+        }
+
+        // the collection describes what else it reads from the context, e.g. sorting and pagination
+        $this->getCollection()->describe($schema);
     }
 }

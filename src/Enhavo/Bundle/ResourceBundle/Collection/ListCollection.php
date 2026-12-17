@@ -13,6 +13,7 @@ namespace Enhavo\Bundle\ResourceBundle\Collection;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Enhavo\Bundle\ApiBundle\Data\Data;
+use Enhavo\Bundle\ApiBundle\Documentation\Model\Schema;
 use Enhavo\Bundle\ResourceBundle\Authorization\Permission;
 use Enhavo\Bundle\ResourceBundle\ExpressionLanguage\ResourceExpressionLanguage;
 use Enhavo\Bundle\ResourceBundle\Filter\FilterQuery;
@@ -93,7 +94,7 @@ class ListCollection extends AbstractCollection
         $filterQuery = $this->filterQueryFactory->create(
             $this->repository->getClassName(),
             $this->filters,
-            $context['filters'] ?? [],
+            $this->getContextArray($context, 'filters'),
             $this->columns,
             [],
             $this->getCriteria($context),
@@ -125,7 +126,7 @@ class ListCollection extends AbstractCollection
 
     private function isFiltered($context = [])
     {
-        return isset($context['filters']) && count($context['filters']) > 0;
+        return count($this->getContextArray($context, 'filters')) > 0;
     }
 
     private function getRepositoryArguments(array $options, FilterQuery $filterQuery, ?Request $request): array
@@ -155,9 +156,7 @@ class ListCollection extends AbstractCollection
             $data = [];
 
             if ($this->isHydrate('data', $context)) {
-                foreach ($this->columns as $column) {
-                    $data[] = $column->createResourceViewData($resource);
-                }
+                $data = $this->createItemData($resource, $context);
             }
 
             $item = new ListResourceItem($data, $resource);
@@ -235,6 +234,12 @@ class ListCollection extends AbstractCollection
         }
 
         return $viewData;
+    }
+
+    public function describe(Schema $schema): void
+    {
+        // a list (tree) only reads the filters and keeps its own order
+        $schema->object();
     }
 
     public function handleAction(string $action, array $payload): void

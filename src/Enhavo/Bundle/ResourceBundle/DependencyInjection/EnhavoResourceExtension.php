@@ -59,6 +59,7 @@ class EnhavoResourceExtension extends Extension implements PrependExtensionInter
         $loader->load('services/collection.yaml');
         $loader->load('services/input.yaml');
         $loader->load('services/tab.yaml');
+        $loader->load('services/tool.yaml');
     }
 
     protected function prependFiles(): array

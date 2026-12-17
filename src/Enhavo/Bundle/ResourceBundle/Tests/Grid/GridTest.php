@@ -11,6 +11,10 @@
 
 namespace Enhavo\Bundle\ResourceBundle\Tests\Grid;
 
+use Enhavo\Bundle\ApiBundle\Documentation\Model\Documentation;
+use Enhavo\Bundle\ApiBundle\Documentation\Model\Schema;
+use Enhavo\Bundle\ResourceBundle\Collection\CollectionInterface;
+use Enhavo\Bundle\ResourceBundle\Filter\Filter;
 use Enhavo\Bundle\ResourceBundle\Grid\Grid;
 use Enhavo\Bundle\ResourceBundle\RouteResolver\RouteResolverInterface;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -52,6 +56,41 @@ class GridTest extends TestCase
         ]);
 
         $this->assertIsArray($options['routes']);
+    }
+
+    public function testDescribeFiltersAndCollection()
+    {
+        $filter = $this->createMock(Filter::class);
+        $filter->method('createViewData')->willReturn(['label' => 'Title', 'component' => 'filter-text']);
+
+        $collection = $this->createMock(CollectionInterface::class);
+        $collection->expects($this->once())->method('describe')->willReturnCallback(function (Schema $schema) {
+            $schema->object()->property('page', 'integer');
+        });
+
+        $grid = $this->getMockBuilder(Grid::class)->onlyMethods(['getFilters', 'getCollection'])->getMock();
+        $grid->method('getFilters')->willReturn(['title' => $filter]);
+        $grid->method('getCollection')->willReturn($collection);
+
+        $documentation = new Documentation();
+        $grid->describe($documentation->components()->schema('Context'));
+        $schema = $documentation->getOutput()['components']['schemas']['Context'];
+
+        $this->assertEquals('object', $schema['type']);
+        $this->assertEquals(['description' => 'Title (filter-text)'], $schema['properties']['filters']['properties']['title']);
+        $this->assertEquals(['type' => 'integer'], $schema['properties']['page'], 'The collection adds to the same object');
+    }
+
+    public function testDescribeWithoutFilters()
+    {
+        $grid = $this->getMockBuilder(Grid::class)->onlyMethods(['getFilters', 'getCollection'])->getMock();
+        $grid->method('getFilters')->willReturn([]);
+        $grid->method('getCollection')->willReturn($this->createMock(CollectionInterface::class));
+
+        $documentation = new Documentation();
+        $grid->describe($documentation->components()->schema('Context'));
+
+        $this->assertArrayNotHasKey('properties', $documentation->getOutput()['components']['schemas']['Context']);
     }
 }
 

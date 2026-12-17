@@ -12,6 +12,7 @@
 namespace Enhavo\Bundle\ResourceBundle\Endpoint\Type;
 
 use Enhavo\Bundle\ApiBundle\Data\Data;
+use Enhavo\Bundle\ApiBundle\Documentation\Model\Path;
 use Enhavo\Bundle\ApiBundle\Endpoint\AbstractEndpointType;
 use Enhavo\Bundle\ApiBundle\Endpoint\Context;
 use Enhavo\Bundle\ResourceBundle\Authorization\Permission;
@@ -62,6 +63,42 @@ class ResourceListEndpointType extends AbstractEndpointType
         } catch (JsonException $exception) {
             return false;
         }
+    }
+
+    /**
+     * The request body is the context the grid describes itself (e.g. filters, sorting, pagination)
+     */
+    public function describe($options, Path $path): void
+    {
+        /** @var Grid $grid */
+        $grid = $this->gridFactory->create($options['grid']);
+
+        $schemaName = preg_replace('/[^A-Za-z0-9._-]/', '_', $options['grid']).'.list';
+        $components = $path->getDocumentation()->components();
+        if (!$components->hasSchema($schemaName)) {
+            $grid->describe($components->schema($schemaName));
+        }
+
+        $path->method('post')
+            ->tags([$grid->getResourceName()])
+            ->description('List resources, filtered, sorted and paginated by the request body')
+            ->requestBody()
+                ->content()
+                    ->schema()->ref($components->ref($schemaName))->end()
+                ->end()
+            ->end()
+            ->response('200')
+                ->description('Items and meta data, e.g. page and count')
+                ->content()
+                    ->schema()
+                        ->object()
+                            ->property('items', 'array')->items()->object()->end()->end()->end()
+                            ->property('meta', 'object')->end()
+                        ->end()
+                    ->end()
+                ->end()
+            ->end()
+        ;
     }
 
     public function configureOptions(OptionsResolver $resolver): void
