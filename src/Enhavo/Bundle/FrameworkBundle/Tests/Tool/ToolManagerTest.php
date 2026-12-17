@@ -27,6 +27,7 @@ use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 class ToolManagerTest extends TestCase
 {
     private bool $lazy = false;
+    private ?\Closure $describe = null;
 
     /**
      * @param string[] $grantedPermissions
@@ -37,6 +38,7 @@ class ToolManagerTest extends TestCase
         $container->set(BaseToolType::class, new BaseToolType());
         $type = new TestToolType();
         $type->lazySchema = $this->lazy;
+        $type->describe = $this->describe;
         $container->set(TestToolType::class, $type);
 
         $registry = new Registry('Tool');
@@ -195,29 +197,63 @@ class ToolManagerTest extends TestCase
 
     public function testLazyParameters()
     {
-        $definition = new ToolDefinition('page_update');
-        $definition->addParameter('id', ['type' => 'integer', 'description' => 'Id of the page']);
-        $definition->addParameter('data', ['type' => 'object', 'description' => 'Form values', 'properties' => ['content' => ['$ref' => '#/$defs/Block']]]);
-        $definition->addParameter('note', ['type' => 'string'], false);
-        $definition->definitions['Block'] = ['type' => 'object'];
+        $this->lazy = true;
+        $this->describe = function (ToolDefinition $definition) {
+            $definition->addParameter('id', ['type' => 'integer', 'description' => 'Id of the page']);
+            $definition->addParameter('data', ['type' => 'object', 'description' => 'Form values', 'properties' => ['content' => ['$ref' => '#/$defs/Block']]]);
+            $definition->addParameter('note', ['type' => 'string'], false);
+            $definition->definitions['Block'] = ['type' => 'object'];
+        };
+
+        $toolbox = $this->createManager(['page_update' => ['type' => 'test']])->getToolbox();
 
         $this->assertEquals([
             'type' => 'object',
             'properties' => [
+                'name' => ['type' => 'string'],
                 'id' => ['type' => 'integer', 'description' => 'Id of the page'],
                 'data' => ['type' => 'object', 'description' => 'Form values'],
                 'note' => ['type' => 'string'],
             ],
-            'required' => ['id', 'data'],
-        ], json_decode(json_encode($this->createManager([])->getLazyParameters($definition)), true));
+            'required' => ['name', 'id', 'data'],
+        ], json_decode(json_encode($toolbox->getTools()[0]->getParameters()), true));
     }
 
     public function testLazyDescription()
     {
-        $definition = new ToolDefinition('page_create');
-        $definition->description = "Creates a page.\n";
+        $this->lazy = true;
+        $manager = $this->createManager([
+            'page_create' => ['type' => 'test', 'description' => "Creates a page.\n"],
+            'page_delete' => ['type' => 'test'],
+        ]);
 
-        $this->assertEquals('Creates a page. The parameters are only summarized here: call tool_schema with name "page_create" for the full JSON schema before calling this tool.', $this->createManager([])->getLazyDescription($definition));
-        $this->assertStringStartsWith('page_create The parameters', $this->createManager([])->getLazyDescription(new ToolDefinition('page_create')), 'Falls back to the name');
+        [$create, $delete] = $manager->getToolbox()->getTools();
+        $this->assertEquals('Creates a page. The parameters are only summarized here: call tool_schema with name "page_create" for the full JSON schema before calling this tool.', $create->getDescription());
+        $this->assertStringStartsWith('page_delete The parameters', $delete->getDescription(), 'Falls back to the name');
+    }
+
+    public function testGetToolAndCreateToolbox()
+    {
+        $manager = $this->createManager([
+            'greet' => ['type' => 'test', 'permission' => 'ROLE_ADMIN'],
+            'welcome' => ['type' => 'test', 'enabled' => false],
+        ]);
+
+        $this->assertEquals([], $this->getToolNames($manager->getToolbox(true)));
+
+        $greet = $manager->getTool('greet');
+        $this->assertEquals('ROLE_ADMIN', $greet->getPermission());
+        $this->assertSame($greet, $manager->getTool('greet'), 'A tool is created once');
+        $this->assertFalse($manager->getTool('welcome')->isEnabled());
+
+        $toolbox = $manager->createToolbox(['greet' => $greet, 'welcome' => $manager->getTool('welcome')]);
+        $this->assertEquals(['greet', 'welcome'], $this->getToolNames($toolbox));
+    }
+
+    public function testGetUnknownTool()
+    {
+        $this->expectException(\InvalidArgumentException::class);
+
+        $this->createManager(['greet' => ['type' => 'test']])->getTool('other');
     }
 }

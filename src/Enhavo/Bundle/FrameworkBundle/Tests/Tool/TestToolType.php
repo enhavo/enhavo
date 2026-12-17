@@ -23,6 +23,8 @@ class TestToolType extends AbstractToolType
     public mixed $permission = null;
     public ?\Throwable $exception = null;
     public bool $lazySchema = false;
+    /** Changes the definition after the default parameter was added */
+    public ?\Closure $describe = null;
 
     public function getPermission($options): mixed
     {
@@ -48,6 +50,10 @@ class TestToolType extends AbstractToolType
     {
         $definition->addParameter('name', ['type' => 'string']);
         $definition->lazySchema = $this->lazySchema;
+
+        if (null !== $this->describe) {
+            ($this->describe)($definition);
+        }
     }
 
     public function configureOptions(OptionsResolver $resolver): void

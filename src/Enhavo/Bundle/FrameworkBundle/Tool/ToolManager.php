@@ -50,13 +50,41 @@ class ToolManager
     {
         $selected = [];
         foreach ($tools ?? array_keys($this->config) as $name) {
-            $tool = $this->createTool($name);
+            $tool = $this->getTool($name);
             if ($this->isGroupSelected($tool->getGroups(), $groups) && $this->isAvailable($tool)) {
                 $selected[$name] = $tool;
             }
         }
 
-        return new TypeToolbox($selected, $this->createMetadata($selected), $this->logger, $this->eventDispatcher);
+        return $this->createToolbox($selected);
+    }
+
+    /**
+     * Returns a toolbox with exactly the given tools, without checking groups, enabled or permission
+     *
+     * @param Tool[] $tools indexed by name
+     */
+    public function createToolbox(array $tools): TypeToolbox
+    {
+        return new TypeToolbox($tools, $this->createMetadata($tools), $this->logger, $this->eventDispatcher);
+    }
+
+    /**
+     * Returns a configured tool, whether it is enabled and granted or not
+     *
+     * @throws \InvalidArgumentException if the tool is not configured
+     */
+    public function getTool(string $name): Tool
+    {
+        if (TypeToolbox::SCHEMA_TOOL === $name) {
+            throw new \LogicException(sprintf('The tool name "%s" is reserved for the schema of tools with a lazy schema.', $name));
+        }
+
+        if (!isset($this->config[$name])) {
+            throw new \InvalidArgumentException(sprintf('Tool "%s" does not exist. Configured tools: "%s"', $name, implode('", "', array_keys($this->config))));
+        }
+
+        return $this->tools[$name] ??= $this->factory->create($this->config[$name], $name);
     }
 
     /**
@@ -110,7 +138,7 @@ class ToolManager
     /**
      * The description the agent gets for a tool with a lazy schema: the description plus the note to fetch the full schema
      */
-    public function getLazyDescription(ToolDefinition $definition): string
+    private function getLazyDescription(ToolDefinition $definition): string
     {
         return sprintf(
             '%s The parameters are only summarized here: call %s with name "%s" for the full JSON schema before calling this tool.',
@@ -124,7 +152,7 @@ class ToolManager
      * The parameters the agent gets for a tool with a lazy schema: only the name, type and description of each
      * parameter, without nested schemas and shared definitions
      */
-    public function getLazyParameters(ToolDefinition $definition): array
+    private function getLazyParameters(ToolDefinition $definition): array
     {
         $properties = [];
         foreach ($definition->properties as $name => $schema) {
@@ -141,19 +169,6 @@ class ToolManager
         }
 
         return $parameters;
-    }
-
-    private function createTool(string $name): Tool
-    {
-        if (TypeToolbox::SCHEMA_TOOL === $name) {
-            throw new \LogicException(sprintf('The tool name "%s" is reserved for the schema of tools with a lazy schema.', $name));
-        }
-
-        if (!isset($this->config[$name])) {
-            throw new \InvalidArgumentException(sprintf('Tool "%s" does not exist. Configured tools: "%s"', $name, implode('", "', array_keys($this->config))));
-        }
-
-        return $this->tools[$name] ??= $this->factory->create($this->config[$name], $name);
     }
 
     private function isAvailable(Tool $tool): bool

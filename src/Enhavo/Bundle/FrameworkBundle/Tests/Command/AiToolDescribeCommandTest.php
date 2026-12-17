@@ -46,7 +46,7 @@ class AiToolDescribeCommandTest extends TestCase
         $factory = new Factory(Tool::class, $registry);
         $toolManager = new ToolManager($config, $factory, $this->createMock(AuthorizationCheckerInterface::class));
 
-        return new CommandTester(new AiToolDescribeCommand($config, $factory, $toolManager));
+        return new CommandTester(new AiToolDescribeCommand($config, $toolManager));
     }
 
     public function testDescribe()
@@ -82,13 +82,36 @@ class AiToolDescribeCommandTest extends TestCase
         $this->assertEquals(Command::SUCCESS, $tester->execute(['key' => 'greet']));
         $display = $tester->getDisplay();
 
-        $this->assertStringContainsString('yes, the agent fetches the full schema with tool_schema', $display);
+        $this->assertMatchesRegularExpression('/Lazy schema\s+yes/', $display);
         $this->assertStringContainsString('call tool_schema with name "greet"', $display, 'The lazy description is shown');
         $this->assertMatchesRegularExpression('/\(\d+ chars\)/', $display);
         $this->assertMatchesRegularExpression('/Lazy parameters, sent with every request\s+\d+/', $display);
-        $this->assertMatchesRegularExpression('/Full schema, returned by tool_schema\s+\d+/', $display);
+        $this->assertMatchesRegularExpression('/Full schema\s+\d+/', $display);
         $this->assertStringContainsString('Lazy parameters, sent with every request', $display);
-        $this->assertStringContainsString('Parameters (JSON schema, returned by tool_schema)', $display);
+        $this->assertStringContainsString('Full Parameters  (JSON schema)', $display);
+    }
+
+    public function testList()
+    {
+        $tester = $this->createTester([
+            'greet' => ['type' => 'test', 'permission' => 'ROLE_ADMIN', 'groups' => ['chat']],
+            'welcome' => ['type' => 'test', 'enabled' => false],
+        ]);
+
+        $this->assertEquals(Command::SUCCESS, $tester->execute([]));
+        $display = $tester->getDisplay();
+
+        $this->assertMatchesRegularExpression('/greet\s+\["chat"\]\s+ROLE_ADMIN\s+true/', $display);
+        $this->assertMatchesRegularExpression('/welcome\s+.+\s+false/', $display);
+        $this->assertStringNotContainsString('Parameters', $display);
+    }
+
+    public function testListWithoutTools()
+    {
+        $tester = $this->createTester([]);
+
+        $this->assertEquals(Command::SUCCESS, $tester->execute([]));
+        $this->assertStringContainsString('(no tools configured)', $tester->getDisplay());
     }
 
     public function testUnknownTool()
