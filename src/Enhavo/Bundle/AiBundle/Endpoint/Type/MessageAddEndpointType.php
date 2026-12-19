@@ -11,10 +11,9 @@
 
 namespace Enhavo\Bundle\AiBundle\Endpoint\Type;
 
-use Enhavo\Bundle\AiBundle\Manager\AiManager;
+use Enhavo\Bundle\AiBundle\Agent\AgentFactory;
 use Enhavo\Bundle\AiBundle\Model\MessageInterface;
 use Enhavo\Bundle\AiBundle\Model\SessionInterface;
-use Enhavo\Bundle\AiBundle\Tool\ToolboxFactory;
 use Enhavo\Bundle\ApiBundle\Data\Data;
 use Enhavo\Bundle\ApiBundle\Endpoint\AbstractEndpointType;
 use Enhavo\Bundle\ApiBundle\Endpoint\Context;
@@ -31,8 +30,7 @@ class MessageAddEndpointType extends AbstractEndpointType
 
     public function __construct(
         private readonly ResourceManager $resourceManager,
-        private readonly AiManager $aiManager,
-        private readonly ToolboxFactory $toolboxFactory,
+        private readonly AgentFactory $agentFactory,
     ) {
     }
 
@@ -52,8 +50,9 @@ class MessageAddEndpointType extends AbstractEndpointType
         $session->addMessage($message);
         $this->resourceManager->save($session);
 
-        $toolbox = $this->toolboxFactory->getToolbox($options['tool_groups'], $options['tools']);
-        $result = $this->aiManager->call($session->agent ?? 'default', $this->createMessageBag($session), $toolbox);
+        $agent = $this->agentFactory->create($session->agent, $options['agent_options']);
+        // the execution is lazy and runs the tool calls while the result is read
+        $result = $agent->call($this->createMessageBag($session))->getResult();
 
         /** @var MessageInterface $reply */
         $reply = $this->resourceManager->getFactory('enhavo_ai.message')->createNew();
@@ -86,11 +85,9 @@ class MessageAddEndpointType extends AbstractEndpointType
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
-            'tool_groups' => null,
-            'tools' => null,
+            'agent_options' => [],
         ]);
-        $resolver->setAllowedTypes('tool_groups', ['null', 'string', 'string[]', 'bool']);
-        $resolver->setAllowedTypes('tools', ['null', 'string[]']);
+        $resolver->setAllowedTypes('agent_options', 'array');
     }
 
     public static function getName(): ?string

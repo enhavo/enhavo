@@ -12,14 +12,13 @@
 namespace Enhavo\Bundle\AiBundle\Tests\Endpoint\Type;
 
 use Enhavo\Bundle\AiBundle\Entity\Message;
-use Enhavo\Bundle\AiBundle\Manager\AiManager;
 use Enhavo\Bundle\AiBundle\Tests\Mock\FakeAgent;
+use Enhavo\Bundle\AiBundle\Tests\Mock\FakeAgentFactory;
 use Enhavo\Bundle\ResourceBundle\Factory\FactoryInterface;
 use Enhavo\Bundle\ResourceBundle\Repository\EntityRepository;
 use Enhavo\Bundle\ResourceBundle\Resource\Metadata;
 use Enhavo\Bundle\ResourceBundle\Resource\ResourceManager;
 use PHPUnit\Framework\MockObject\MockObject;
-use Symfony\Component\DependencyInjection\ServiceLocator;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Validator\ConstraintViolationList;
 
@@ -46,9 +45,9 @@ trait MessageEndpointTestTrait
         $this->resourceManager->method('validate')->willReturnCallback(fn () => $this->violations);
     }
 
-    private function createAiManager(FakeAgent $agent): AiManager
+    private function createAgentFactory(FakeAgent $agent): FakeAgentFactory
     {
-        return new AiManager(new ServiceLocator(['default' => fn () => $agent]));
+        return new FakeAgentFactory($agent);
     }
 
     private function createRequest(array $payload): Request

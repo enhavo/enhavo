@@ -1,0 +1,9 @@
+mcp:
+    servers:
+        enhavo:
+            description: 'Tools of the enhavo CMS'
+            transports:
+                http: true
+                stdio: false
+            registry:
+                tools: '*'

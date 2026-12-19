@@ -1,0 +1,6 @@
+enhavo_ai:
+    agents:
+        default:
+            platform: 'ai.platform.generic.default'
+            model: '%env(AI_MODEL)%'
+            tools: true

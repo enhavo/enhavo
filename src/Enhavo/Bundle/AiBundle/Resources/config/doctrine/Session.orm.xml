@@ -16,6 +16,7 @@
             </cascade>
             <order-by>
                 <order-by-field name="createdAt" direction="ASC" />
+                <order-by-field name="id" direction="ASC" />
             </order-by>
         </one-to-many>
     </entity>

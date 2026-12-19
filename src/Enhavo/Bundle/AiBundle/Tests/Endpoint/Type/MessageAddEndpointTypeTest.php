@@ -15,6 +15,7 @@ use Enhavo\Bundle\AiBundle\Endpoint\Type\MessageAddEndpointType;
 use Enhavo\Bundle\AiBundle\Entity\Session;
 use Enhavo\Bundle\AiBundle\Model\MessageInterface;
 use Enhavo\Bundle\AiBundle\Tests\Mock\FakeAgent;
+use Enhavo\Bundle\AiBundle\Tests\Mock\FakeAgentFactory;
 use Enhavo\Bundle\ApiBundle\Data\Data;
 use Enhavo\Bundle\ApiBundle\Endpoint\Context;
 use PHPUnit\Framework\TestCase;
@@ -28,9 +29,12 @@ class MessageAddEndpointTypeTest extends TestCase
 {
     use MessageEndpointTestTrait;
 
-    private function createInstance(FakeAgent $agent): MessageAddEndpointType
+    private const OPTIONS = ['agent_options' => []];
+
+    private function createInstance(FakeAgent|FakeAgentFactory $agent): MessageAddEndpointType
     {
-        $instance = new MessageAddEndpointType($this->resourceManager, $this->createAiManager($agent));
+        $factory = $agent instanceof FakeAgentFactory ? $agent : $this->createAgentFactory($agent);
+        $instance = new MessageAddEndpointType($this->resourceManager, $factory);
         $this->enhanceSerializer($instance);
 
         return $instance;
@@ -45,7 +49,7 @@ class MessageAddEndpointTypeTest extends TestCase
 
         $request = $this->createRequest(['content' => 'Hello', 'role' => 'assistant', 'id' => 99]);
         $data = new Data();
-        $this->createInstance($agent)->handleRequest([], $request, $data, new Context($request));
+        $this->createInstance($agent)->handleRequest(self::OPTIONS, $request, $data, new Context($request));
 
         $this->assertCount(2, $session->messages);
         $message = $session->messages->first();
@@ -69,7 +73,7 @@ class MessageAddEndpointTypeTest extends TestCase
 
         foreach (['First', 'Second'] as $content) {
             $request = $this->createRequest(['content' => $content]);
-            $instance->handleRequest([], $request, new Data(), new Context($request));
+            $instance->handleRequest(self::OPTIONS, $request, new Data(), new Context($request));
         }
 
         $messages = $agent->calls[1]['input']->getMessages();
@@ -92,7 +96,7 @@ class MessageAddEndpointTypeTest extends TestCase
         $request = $this->createRequest(['content' => '']);
         $data = new Data();
         $context = new Context($request);
-        $this->createInstance($agent)->handleRequest([], $request, $data, $context);
+        $this->createInstance($agent)->handleRequest(self::OPTIONS, $request, $data, $context);
 
         $this->assertEquals(400, $context->getStatusCode());
         $this->assertEquals([['property' => 'content', 'message' => 'This value should not be blank.']], $data['errors']);
@@ -107,6 +111,19 @@ class MessageAddEndpointTypeTest extends TestCase
         $this->expectException(NotFoundHttpException::class);
 
         $request = $this->createRequest(['content' => 'Hello']);
-        $this->createInstance(new FakeAgent())->handleRequest([], $request, new Data(), new Context($request));
+        $this->createInstance(new FakeAgent())->handleRequest(self::OPTIONS, $request, new Data(), new Context($request));
+    }
+
+    public function testCreatesTheAgentOfTheSessionWithTheAgentOptions()
+    {
+        $session = new Session();
+        $session->agent = 'editor';
+        $this->repository->method('find')->willReturn($session);
+        $factory = $this->createAgentFactory(new FakeAgent(new TextResult('Done')));
+
+        $request = $this->createRequest(['content' => 'Create a page']);
+        $this->createInstance($factory)->handleRequest(['agent_options' => ['tools' => true]], $request, new Data(), new Context($request));
+
+        $this->assertEquals([['name' => 'editor', 'options' => ['tools' => true]]], $factory->creates);
     }
 }

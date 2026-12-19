@@ -2,7 +2,7 @@ services:
     Enhavo\Bundle\AiBundle\Endpoint\Type\MessageAddEndpointType:
         arguments:
             - '@Enhavo\Bundle\ResourceBundle\Resource\ResourceManager'
-            - '@Enhavo\Bundle\AiBundle\Manager\AiManager'
+            - '@Enhavo\Bundle\AiBundle\Agent\AgentFactory'
         calls:
             - [setContainer, ['@Psr\Container\ContainerInterface']]
         tags:
@@ -18,7 +18,32 @@ services:
             - { name: enhavo_api.endpoint }
             - { name: container.service_subscriber }
 
-    Enhavo\Bundle\AiBundle\Manager\AiManager:
+    enhavo_ai.symfony_toolbox:
+        parent: ai.toolbox.abstract
+
+    Enhavo\Bundle\AiBundle\Agent\AgentFactory:
         arguments:
-            - !tagged_locator { tag: 'ai.agent', index_by: 'name' }
-            - !tagged_locator { tag: 'ai.toolbox', index_by: 'name' }
+            $agents: []
+            $platforms: !tagged_locator { tag: 'ai.platform', index_by: 'name' }
+            $toolManager: '@Enhavo\Bundle\FrameworkBundle\Tool\ToolManager'
+            $toolFactory: '@Enhavo\Component\Type\FactoryInterface[Tool]'
+            $symfonyToolbox: '@enhavo_ai.symfony_toolbox'
+            $logger: '@logger'
+            $eventDispatcher: '@?event_dispatcher'
+
+    Enhavo\Bundle\AiBundle\Tool\Type\SymfonyToolType:
+        arguments:
+            $instances: !tagged_locator { tag: 'ai.tool' }
+            $argumentResolver: '@ai.tool_call_argument_resolver'
+        tags:
+            - { name: 'enhavo_framework.tool' }
+
+    Enhavo\Bundle\AiBundle\Mcp\ToolLoader:
+        arguments:
+            - '@Enhavo\Bundle\FrameworkBundle\Tool\ToolManager'
+            - '%enhavo_ai.mcp.tool_groups%'
+            - '%enhavo_ai.mcp.tools%'
+            - '@logger'
+            - '@?event_dispatcher'
+        tags:
+            - { name: 'mcp.loader' }

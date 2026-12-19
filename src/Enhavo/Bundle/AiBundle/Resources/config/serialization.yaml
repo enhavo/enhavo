@@ -10,6 +10,8 @@ Enhavo\Bundle\AiBundle\Entity\Session:
             groups: ['endpoint']
         updatedAt:
             groups: ['endpoint']
+        messages:
+            groups: ['endpoint.session']
 
 Enhavo\Bundle\AiBundle\Entity\Message:
     attributes:
